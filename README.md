@@ -2,9 +2,9 @@
 
 *deStijl* is het stijlblad van de websites van [deIdee](https://deidee.nl/) en aanverwante projecten, zoals [deMail](https://demail.nl/) en [deChat](https://dechat.nl/).
 
-## Opensource
+## Rechten en bijdragen
 
-*deStijl* is sinds augustus 2018 opensource. Dit wil niet zeggen dat het vrijelijk gebruikt kan worden voor projecten buiten *deIdee*; het betreft immers de identiteit van het bedrijf, die we enigszins onderscheidend willen proberen te houden.
+De broncode van *deStijl* is sinds augustus 2018 openbaar raadpleegbaar. De huisstijl is eigendom van de maker en er wordt geen algemene opensourcelicentie verleend voor gebruik buiten *deIdee*. De destijds gepubliceerde bijdragebevoegdheden en eerder verleende toestemmingen blijven van kracht. Zie [RIGHTS.md](RIGHTS.md) voor de reikwijdte van deze rechtenverklaring.
 
 Het is wél toegestaan (en zelfs aangemoedigd) om een eigen aftakking (*fork*) van het project te maken om hier vervolgens wijzigingen in aan te brengen. Wijzigingen kunnen vervolgens middels een *pull request* aan *deIdee* worden voorgesteld. Het is vervolgens aan deIdee of deze wijzigingen worden overgenomen en gebruikt.
 
