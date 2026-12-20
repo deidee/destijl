@@ -27,6 +27,7 @@
   "private": true,
   "devDependencies": {
     "@deidee/deflex": "*",
+    "@deidee/dehalo": "github:deidee/dehalo",
     "@deidee/dejade": "*",
     "@deidee/desass": "*",
     "@deidee/hetpalet": "*",
