@@ -1,0 +1,97 @@
+// The brand is selected on the document element, independently of its domain.
+// Keep the original named palettes intact, even when another brand is active.
+
+:root {
+  --brand-color: var(--dejade);
+  --brand-color-t: var(--dejade-deselectie);
+  --brand-color-text: var(--dejade);
+}
+
+:root[data-brand="denous"] {
+  --brand-color: var(--dehalo);
+  --brand-color-t: var(--dehalo-t);
+  // Raw deHalo is too light for text on white or off-white.
+  --brand-color-ink: #493800;
+  --brand-color-text: var(--brand-color-ink);
+  --brand-color-surface: color-mix(in srgb, var(--brand-color) 35%, white);
+  --brand-color-on: #222;
+  accent-color: var(--brand-color-text);
+}
+
+// Honour the existing device / explicit light / explicit dark mode contract.
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="denous"] {
+    --brand-color-text: var(--brand-color);
+  }
+}
+
+:root[data-brand="denous"][data-mode~="dark"] {
+  --brand-color-text: var(--brand-color);
+}
+
+:root[data-brand="denous"][data-mode~="default"],
+:root[data-brand="denous"][data-mode~="light"] {
+  --brand-color-text: var(--brand-color-ink);
+}
+
+// Use a low-specificity scope so component-level and external brand rules work
+// as before. The existing aria-current and non-hover rules remain effective.
+:where(:root[data-brand="denous"]) a,
+:where(:root[data-brand="denous"]) a:hover {
+  color: var(--brand-color-text);
+}
+
+:where(:root[data-brand="denous"]) a:hover {
+  text-decoration: underline;
+}
+
+:where(:root[data-brand="denous"]) ::selection {
+  color: var(--brand-color-on);
+  background-color: var(--brand-color);
+}
+
+:where(:root[data-brand="denous"]) .alert {
+  background-color: var(--brand-color-surface);
+  border-color: var(--brand-color);
+  color: var(--brand-color-on);
+  --brand-color-text: var(--brand-color-ink);
+}
+
+:where(:root[data-brand="denous"]) :focus-visible {
+  outline: .125rem solid var(--brand-color-text);
+  outline-offset: .125rem;
+}
+
+// Semantic utilities. The named deJade and deHalo utilities remain available.
+.bg-brand {
+  background-color: var(--brand-color);
+}
+
+.border-brand {
+  border: .0625rem solid var(--brand-color);
+}
+
+.fill-brand {
+  fill: var(--brand-color);
+}
+
+.stroke-brand {
+  stroke: var(--brand-color);
+  stroke-width: .0625rem;
+}
+
+.text-brand {
+  color: var(--brand-color-text);
+}
+
+// Unlike bg-brand, this is always deHalo, regardless of the brand.
+.bg--dehalo {
+  background-color: var(--dehalo);
+  color: #222;
+  --brand-color-text: #493800;
+}
+
+:where(:root[data-brand="denous"]) .bg-brand {
+  color: var(--brand-color-on);
+  --brand-color-text: var(--brand-color-ink);
+}
