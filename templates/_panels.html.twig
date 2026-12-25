@@ -158,7 +158,9 @@
 
     </div>
 
-    <h3>Transparantie</h3>
+    <h3>Dekking en transparantie</h3>
+
+    <p>Van volledig transparant (0% dekking) tot volledig dekkend (100%).</p>
 
     <div style="
         display: grid;
@@ -254,37 +256,114 @@
 
     </div>
 
-    <h3>Ongekleurd glas</h3>
+    <h3>Materialen</h3>
 
-    <div style="
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
-        gap: 24px;
-        padding: 48px 24px;
-        background-image: repeating-linear-gradient(
-            45deg,
-            transparent 0 7px,
-            currentColor 7px 8px,
-            transparent 8px 16px
-        );
-    ">
+    <p>Vier materialen met hun eigen dekking en standaarddiffusie.</p>
 
-        <div class="hetglas"
-             style="--hetglas-color: transparent; padding: 24px;">
-            Helder
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); gap: 24px; padding: 48px 24px; background-image: repeating-linear-gradient(45deg, transparent 0 7px, currentColor 7px 8px, transparent 8px 16px);">
+
+        <div class="deruit"
+             data-hetglas-material="jade"
+             data-hetglas-jade="1"
+             style="padding: 24px;">
+            <h4>deJade</h4>
+            <code>50% · 4 px</code>
         </div>
 
-        <div class="hetglas"
-             style="--hetglas-color: rgb(255 255 255 / 25%); padding: 24px;">
-            Melkglas
+        <div class="deruit"
+             data-hetglas-material="clear"
+             style="padding: 24px;">
+            <h4>Helder glas</h4>
+            <code>0% · 0 px</code>
         </div>
 
-        <div class="hetglas"
-             style="--hetglas-color: rgb(0 0 0 / 25%); padding: 24px;">
-            Rookglas
+        <div class="deruit"
+             data-hetglas-material="milk"
+             style="padding: 24px;">
+            <h4>deMelk</h4>
+            <code>50% · 8 px</code>
+        </div>
+
+        <div class="deruit"
+             data-hetglas-material="smoke"
+             style="padding: 24px;">
+            <h4>deRook</h4>
+            <code>25% · 4 px</code>
         </div>
 
     </div>
+
+    <h3>Materialen in hetLoodnet</h3>
+
+    <div class="hetloodnet"
+         data-hetloodnet-layout="auto"
+         style="--hetloodnet-min-width: 9rem; background-image: repeating-linear-gradient(45deg, transparent 0 7px, currentColor 7px 8px, transparent 8px 16px);">
+
+        <div class="hetglas"
+             data-hetglas-material="jade"
+             data-hetglas-jade="1">
+            <h4>deJade</h4>
+            <code>50% · 4 px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="clear">
+            <h4>Helder glas</h4>
+            <code>0% · 0 px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="milk">
+            <h4>deMelk</h4>
+            <code>50% · 8 px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="smoke">
+            <h4>deRook</h4>
+            <code>25% · 4 px</code>
+        </div>
+
+    </div>
+
+    <h3>Materiaal en diffusie</h3>
+
+    <p>Hetzelfde melkglas met vier expliciete diffusie-instellingen.</p>
+
+    <div class="hetloodnet"
+         data-hetloodnet-layout="auto"
+         style="--hetloodnet-min-width: 9rem; background-image: repeating-linear-gradient(45deg, transparent 0 7px, currentColor 7px 8px, transparent 8px 16px);">
+
+        <div class="hetglas"
+             data-hetglas-material="milk"
+             data-hetglas-diffusion="none">
+            Geen<br>
+            <code>0px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="milk"
+             data-hetglas-diffusion="low">
+            Laag<br>
+            <code>2px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="milk"
+             data-hetglas-diffusion="normal">
+            Normaal<br>
+            <code>4px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-material="milk"
+             data-hetglas-diffusion="high">
+            Hoog<br>
+            <code>8px</code>
+        </div>
+
+    </div>
+
 </section>
 
 
@@ -503,6 +582,8 @@
 <section>
     <h2>Contourcompositie</h2>
 
+    <h3>Afzonderlijke contouren</h3>
+
     <div aria-hidden="true"
          style="display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, minmax(24px, 1fr)); aspect-ratio: 4 / 3; max-width: 720px; margin-inline: auto;">
 
@@ -537,6 +618,46 @@
         </div>
 
     </div>
+    <h3>Gedeelde contouren</h3>
+
+    <div class="hetloodnet"
+         data-hetloodnet-columns="8"
+         data-hetloodnet-padding="none"
+         aria-hidden="true"
+         style="grid-template-rows: repeat(6, minmax(24px, 1fr)); aspect-ratio: 4 / 3; max-width: 720px; margin-inline: auto;">
+
+        <div class="hetglas"
+             data-hetglas-jade="13"
+             style="grid-area: 1 / 1 / 4 / 4;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="14"
+             style="grid-area: 1 / 4 / 3 / 9;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="15"
+             style="grid-area: 3 / 4 / 6 / 7;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="16"
+             style="grid-area: 3 / 7 / 7 / 9;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="17"
+             style="grid-area: 4 / 1 / 7 / 4;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="18"
+             style="grid-area: 6 / 4 / 7 / 7;">
+        </div>
+
+    </div>
+
 </section>
 
 
@@ -612,35 +733,27 @@
 
             <h3>Neem contact op</h3>
 
-            <p>
-                <label for="deruit-demo-name">Naam</label><br>
-                <input type="text"
-                       id="deruit-demo-name"
-                       name="name"
-                       autocomplete="name">
-            </p>
+            <label for="deruit-demo-name">Naam</label>
+            <input type="text"
+                   id="deruit-demo-name"
+                   name="name"
+                   autocomplete="name">
 
-            <p>
-                <label for="deruit-demo-email">E-mailadres</label><br>
-                <input type="email"
-                       id="deruit-demo-email"
-                       name="email"
-                       autocomplete="email">
-            </p>
+            <label for="deruit-demo-email">E-mailadres</label>
+            <input type="email"
+                   id="deruit-demo-email"
+                   name="email"
+                   autocomplete="email">
 
-            <p>
-                <label for="deruit-demo-message">Bericht</label><br>
-                <textarea id="deruit-demo-message"
-                          name="message"
-                          rows="5"></textarea>
-            </p>
+            <label for="deruit-demo-message">Bericht</label>
+            <textarea id="deruit-demo-message"
+                      name="message"
+                      rows="5"></textarea>
 
-            <p>
-                <label>
-                    <input type="checkbox" name="copy">
-                    Stuur mij een kopie.
-                </label>
-            </p>
+            <label>
+                <input type="checkbox" name="copy">
+                Stuur mij een kopie.
+            </label>
 
             <button type="button">Versturen</button>
 
@@ -689,6 +802,44 @@
                        value="50">
             </p>
 
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Materialen in de praktijk</h2>
+
+    <div class="hetloodnet" data-hetloodnet-layout="auto"
+         style="--hetloodnet-min-width: 12rem;">
+
+        <div class="hetglas" data-hetglas-material="jade">
+            <h3>deJade</h3>
+            <button type="button" class="deruit" data-hetglas-material="jade">Meer informatie</button>
+            <label for="panel-material-jade">Invoerveld</label>
+            <input id="panel-material-jade" type="text" class="deruit" data-hetglas-material="jade" placeholder="deJade">
+        </div>
+
+        <div class="hetglas" data-hetglas-material="clear">
+            <h3>Helder glas</h3>
+            <button type="button" class="deruit" data-hetglas-material="clear">Meer informatie</button>
+            <label for="panel-material-clear">Invoerveld</label>
+            <input id="panel-material-clear" type="text" class="deruit" data-hetglas-material="clear" placeholder="Helder glas">
+        </div>
+
+        <div class="hetglas" data-hetglas-material="milk">
+            <h3>deMelk</h3>
+            <button type="button" class="deruit" data-hetglas-material="milk">Meer informatie</button>
+            <label for="panel-material-milk">Invoerveld</label>
+            <input id="panel-material-milk" type="text" class="deruit" data-hetglas-material="milk" placeholder="deMelk">
+        </div>
+
+        <div class="hetglas" data-hetglas-material="smoke">
+            <h3>deRook</h3>
+            <button type="button" class="deruit" data-hetglas-material="smoke">Meer informatie</button>
+            <label for="panel-material-smoke">Invoerveld</label>
+            <input id="panel-material-smoke" type="text" class="deruit" data-hetglas-material="smoke" placeholder="deRook">
         </div>
 
     </div>

@@ -1,0 +1,190 @@
+
+@use "../desoep" as *;
+
+
+// hetLoodnet.
+// Een compositie van ruiten met gedeelde contouren.
+
+$hetloodnet-columns: 2 !default;
+$hetloodnet-thickness: 3px !default;
+$hetloodnet-color: currentColor !default;
+
+
+.hetloodnet {
+  --hetloodnet-columns: #{$hetloodnet-columns};
+
+  --hetlood-color: #{$hetloodnet-color};
+  --hetlood-thickness: #{$hetloodnet-thickness};
+
+  --hetloodnet-gap: var(--hetlood-thickness);
+  --hetloodnet-half: calc(var(--hetlood-thickness) / 2);
+
+  --hetloodnet-cell-padding: 1.5rem;
+
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      var(--hetloodnet-columns),
+      minmax(0, 1fr)
+    );
+
+  gap: var(--hetloodnet-gap);
+
+  padding: var(--hetlood-thickness);
+
+  box-sizing: border-box;
+
+  align-items: stretch;
+
+
+  // Buitencontour.
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    box-sizing: border-box;
+
+    border:
+            var(--hetlood-thickness)
+            solid
+            var(--hetlood-color);
+
+    pointer-events: none;
+
+    z-index: 1;
+  }
+
+
+  // Individuele cellen.
+
+  > * {
+    position: relative;
+
+    box-sizing: border-box;
+
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    margin: 0;
+
+    padding: var(--hetloodnet-cell-padding);
+
+    // Iedere cel draagt een halve contour bij.
+
+    box-shadow:
+            0 0 0
+            var(--hetloodnet-half)
+            var(--hetlood-color);
+  }
+
+
+  // De buitenste geometrie wordt door
+  // hetLoodnet bepaald.
+
+  > :is(.hetglas, .hetlood, .deruit) {
+    --deruit-radius: 0;
+    --deruit-rotation: 0deg;
+
+    aspect-ratio: auto;
+  }
+
+
+  // Individuele loodprofielen uitschakelen.
+  // Het loodnet neemt deze functie over.
+
+  > :is(.hetlood, .deruit)::after {
+    content: none;
+  }
+
+
+  // Aantal kolommen.
+
+  @for $i from 1 through 12 {
+    &[data-hetloodnet-columns="#{$i}"] {
+      --hetloodnet-columns: #{$i};
+    }
+  }
+
+
+  // Kolomoverspanning.
+
+  @for $i from 1 through 12 {
+    > [data-hetloodnet-span="#{$i}"] {
+      grid-column: span #{$i};
+    }
+  }
+
+
+  // Rijoverspanning.
+
+  @for $i from 1 through 12 {
+    > [data-hetloodnet-rows="#{$i}"] {
+      grid-row: span #{$i};
+    }
+  }
+
+
+  // Volledige breedte.
+
+  > [data-hetloodnet-span="full"] {
+    grid-column: 1 / -1;
+  }
+
+
+  // Automatisch aantal kolommen.
+
+  &[data-hetloodnet-layout="auto"] {
+    --hetloodnet-min-width: 12rem;
+
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(
+                min(100%, var(--hetloodnet-min-width)),
+                1fr
+        )
+      );
+  }
+
+
+  // Zonder celpadding.
+
+  &[data-hetloodnet-padding="none"] {
+    --hetloodnet-cell-padding: 0;
+  }
+
+  &[data-hetloodnet-padding="compact"] {
+    --hetloodnet-cell-padding: .75rem;
+  }
+
+  &[data-hetloodnet-padding="normal"] {
+    --hetloodnet-cell-padding: 1.5rem;
+  }
+
+  &[data-hetloodnet-padding="large"] {
+    --hetloodnet-cell-padding: 3rem;
+  }
+
+
+  // Toegankelijkheid.
+
+  @media (forced-colors: active) {
+    --hetlood-color: CanvasText;
+
+    // Box-shadows worden in forced-colors
+    // doorgaans niet weergegeven.
+
+    > * {
+      box-shadow: none;
+
+      outline: 1px solid CanvasText;
+    }
+  }
+}

@@ -8,6 +8,12 @@ $hetglas-variations: 32 !default;
 $hetglas-color: deJade(.5) !default;
 $hetglas-diffusion: 4px !default;
 
+$demelk-color: rgb(255 255 255 / 50%) !default;
+$demelk-diffusion: 8px !default;
+
+$derook-color: rgb(0 0 0 / 25%) !default;
+$derook-diffusion: 4px !default;
+
 $hetlood-color: currentColor !default;
 $hetlood-thickness: 3px !default;
 $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
@@ -148,7 +154,43 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 }
 
 
+// Materialen.
+
+.hetglas,
+.deruit {
+
+  // deJade.
+
+  &[data-hetglas-material="jade"] {
+    --hetglas-color: #{$hetglas-color};
+    --hetglas-diffusion: #{$hetglas-diffusion};
+  }
+
+  // Helder glas.
+
+  &[data-hetglas-material="clear"] {
+    --hetglas-color: transparent;
+    --hetglas-diffusion: 0px;
+  }
+
+  // deMelk.
+
+  &[data-hetglas-material="milk"] {
+    --hetglas-color: #{$demelk-color};
+    --hetglas-diffusion: #{$demelk-diffusion};
+  }
+
+  // deRook.
+
+  &[data-hetglas-material="smoke"] {
+    --hetglas-color: #{$derook-color};
+    --hetglas-diffusion: #{$derook-diffusion};
+  }
+}
+
+
 // Diffusie.
+// Expliciete diffusie overschrijft de materiaaleigenschappen.
 
 .hetglas,
 .deruit {
@@ -195,14 +237,20 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 
 
 // Kleurvariaties.
+// Uitsluitend voor deJade, impliciet of expliciet.
 
 @for $i from 1 through $hetglas-variations {
 
   $color: deJade(.5);
 
-  .hetglas[data-hetglas-jade="#{$i}"],
-  .deruit[data-hetglas-jade="#{$i}"] {
-    --hetglas-color: #{$color};
+  .hetglas,
+  .deruit {
+    &[data-hetglas-jade="#{$i}"]:where(
+      :not([data-hetglas-material]),
+      [data-hetglas-material="jade"]
+    ) {
+      --hetglas-color: #{$color};
+    }
   }
 }
 
@@ -214,12 +262,8 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 
   .hetglas,
   .deruit {
-    &,
-    &[data-hetglas-jade],
-    &[data-hetglas-diffusion] {
-      --hetglas-color: Canvas;
-      --hetglas-diffusion: 0px;
-    }
+    --hetglas-color: Canvas !important;
+    --hetglas-diffusion: 0px !important;
   }
 }
 
@@ -231,20 +275,13 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 
   .hetglas,
   .deruit {
-    &,
-    &[data-hetglas-jade],
-    &[data-hetglas-diffusion] {
-      --hetglas-color: Canvas;
-      --hetglas-diffusion: 0px;
-    }
+    --hetglas-color: Canvas !important;
+    --hetglas-diffusion: 0px !important;
   }
 
   .hetlood,
   .deruit {
-    &,
-    &[data-hetlood-relief] {
-      --hetlood-color: CanvasText;
-      --hetlood-shadow: 0 0 0 transparent;
-    }
+    --hetlood-color: CanvasText !important;
+    --hetlood-shadow: 0 0 0 transparent !important;
   }
 }
