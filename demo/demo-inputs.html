@@ -1,0 +1,686 @@
+<!doctype html>
+<html class="page" data-mode="device" dir="ltr" lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo forms</title>
+    <link rel="publisher" href="https://deidee.nl/">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="de2023.css">
+    <link rel="stylesheet" href="detype.css">
+    <script defer src="https://pro.fontawesome.com/releases/v5.2.0/js/all.js" integrity="sha384-yBZ34R8uZDBb7pIwm+whKmsCiRDZXCW1vPPn/3Gz0xm4E95frfRNrOmAUfGbSGqN" crossorigin="anonymous"></script>
+</head>
+<body id="top">
+
+    <header class="py-12">
+    <div class="container">
+        <div class="row py-12">
+            <div class="col-s-3o4">
+                
+                    <div class="flex-row flex-wrap">
+                        
+                            <a class="mr-12" href="./demo-web.html">Web</a>
+                        
+                            <a class="mr-12" href="./demo-beeldmerken.html">beeldmerken</a>
+                        
+                            <a class="mr-12" href="./demo-diensten.html">diensten</a>
+                        
+                            <a class="mr-12" href="./demo-products.html">producten</a>
+                        
+                            <a class="mr-12" href="./demo-vragen.html">vragen</a>
+                        
+                            <a class="mr-12" href="./demo-clients.html">opdrachtgevers</a>
+                        
+                            <a class="mr-12" href="./demo-contact.html">contact</a>
+                        
+                    </div>
+                
+            </div>
+            <div class="col-s-1o4">
+                <div class="text-right">
+                    <div class="quicksearch">
+                        <label><input type="search" name="q"></label>
+                        <a href="#"><i class="fas fa-search"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    <div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1><a href="./demo-homer.html">dedemo</a><abbr title="van">/</abbr><wbr>inputs</h1>
+        </div>
+    </div>
+</div>
+
+
+    <main id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    
+<section>
+    <h2>Invoervelden</h2>
+
+    <h3>Materie en structuur</h3>
+
+    <form>
+
+        <label for="input-demo-default">Standaard</label>
+        <input id="input-demo-default"
+               type="text"
+               value="Alexander Christiaan Jacob">
+
+        <label for="input-demo-glass">hetGlas</label>
+        <input id="input-demo-glass"
+               type="text"
+               class="hetglas"
+               data-hetglas-jade="1"
+               value="Alexander Christiaan Jacob">
+
+        <label for="input-demo-lead">hetLood</label>
+        <input id="input-demo-lead"
+               type="text"
+               class="hetlood"
+               value="Alexander Christiaan Jacob">
+
+        <label for="input-demo-pane">deRuit</label>
+        <input id="input-demo-pane"
+               type="text"
+               class="deruit"
+               data-hetglas-jade="1"
+               value="Alexander Christiaan Jacob">
+
+        <label for="input-demo-shell">Volwaardige deRuit</label>
+
+        <div class="input-shell deruit"
+             data-hetglas-jade="1"
+             data-hetlood-relief="normal">
+
+            <input id="input-demo-shell"
+                   type="text"
+                   value="Alexander Christiaan Jacob">
+
+        </div>
+
+    </form>
+
+
+    <h3>Glassoorten</h3>
+
+    <form>
+
+        <label for="input-demo-clear">Helder glas</label>
+
+        <input id="input-demo-clear"
+               class="deruit"
+               style="--hetglas-color: transparent;"
+               placeholder="Helder glas">
+
+        <label for="input-demo-milk">deMelk</label>
+
+        <input id="input-demo-milk"
+               class="deruit"
+               style="--hetglas-color: rgb(255 255 255 / 25%);"
+               placeholder="Melkglas">
+
+        <label for="input-demo-smoke">deRook</label>
+
+        <input id="input-demo-smoke"
+               class="deruit"
+               style="--hetglas-color: rgb(0 0 0 / 25%);"
+               placeholder="Rookglas">
+
+    </form>
+
+
+    <h3>Tekst en leesrichting</h3>
+
+    <form>
+
+        <label for="input-demo-long">Lange tekst</label>
+
+        <input id="input-demo-long"
+               type="text"
+               value="Een bijzonder lange tekst die niet volledig binnen het invoerveld past.">
+
+        <label for="input-demo-rtl">Rechts naar links</label>
+
+        <input id="input-demo-rtl"
+               type="text"
+               dir="rtl"
+               lang="ar"
+               value="مرحبا بالعالم">
+
+        <label for="input-demo-indent">Inspringing</label>
+
+        <input id="input-demo-indent"
+               style="--input-indent: 1.5rem;"
+               value="Anderhalve rem">
+
+        <label for="input-demo-placeholder">Placeholder</label>
+
+        <input id="input-demo-placeholder"
+               placeholder="Typ hier iets">
+
+        <label for="input-demo-textarea">Meerregelig</label>
+
+        <textarea id="input-demo-textarea"
+                  class="deruit"
+                  rows="4">Een meerregelig invoerveld met logische padding.</textarea>
+
+    </form>
+
+
+    <h3>Invoertypen</h3>
+
+    <form>
+
+        <label for="input-demo-email">E-mailadres</label>
+        <input id="input-demo-email"
+               type="email"
+               placeholder="naam@voorbeeld.nl">
+
+        <label for="input-demo-password">Wachtwoord</label>
+        <input id="input-demo-password"
+               type="password"
+               value="voorbeeld">
+
+        <label for="input-demo-search">Zoeken</label>
+        <input id="input-demo-search"
+               type="search"
+               placeholder="Zoeken">
+
+        <label for="input-demo-url">Website</label>
+        <input id="input-demo-url"
+               type="url"
+               value="https://deidee.nl/">
+
+        <label for="input-demo-tel">Telefoonnummer</label>
+        <input id="input-demo-tel"
+               type="tel"
+               placeholder="+31">
+
+        <label for="input-demo-number">Aantal</label>
+        <input id="input-demo-number"
+               type="number"
+               min="0"
+               max="100"
+               value="24">
+
+        <label for="input-demo-date">Datum</label>
+        <input id="input-demo-date"
+               type="date"
+               value="2026-12-25">
+
+        <label for="input-demo-time">Tijd</label>
+        <input id="input-demo-time"
+               type="time"
+               value="12:00">
+
+        <label for="input-demo-datetime">Datum en tijd</label>
+        <input id="input-demo-datetime"
+               type="datetime-local"
+               value="2026-12-25T12:00">
+
+        <label for="input-demo-month">Maand</label>
+        <input id="input-demo-month"
+               type="month"
+               value="2026-12">
+
+        <label for="input-demo-week">Week</label>
+        <input id="input-demo-week"
+               type="week"
+               value="2026-W52">
+
+        <label for="input-demo-select">Keuzelijst</label>
+
+        <select id="input-demo-select" class="deruit">
+            <option>deJade</option>
+            <option>hetGlas</option>
+            <option>hetLood</option>
+            <option>deRuit</option>
+            <option>deDiepte</option>
+        </select>
+
+        <label for="input-demo-multiple">Meervoudige keuze</label>
+
+        <select id="input-demo-multiple"
+                multiple
+                size="5">
+            <option selected>deJade</option>
+            <option selected>hetGlas</option>
+            <option>hetLood</option>
+            <option>deRuit</option>
+            <option>deDiepte</option>
+        </select>
+
+    </form>
+
+
+    <h3>Checkboxes</h3>
+
+    <form>
+
+        <label>
+            <input type="checkbox">
+            Niet geselecteerd
+        </label>
+
+        <label>
+            <input type="checkbox" checked>
+            Geselecteerd
+        </label>
+
+        <label>
+            <input type="checkbox" disabled>
+            Uitgeschakeld
+        </label>
+
+        <label>
+            <input type="checkbox" checked disabled>
+            Geselecteerd en uitgeschakeld
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   checked
+                   style="--input-accent: rgb(200 170 80 / 50%);">
+            Afwijkende accentkleur
+        </label>
+
+    </form>
+
+
+    <h3>Radio buttons</h3>
+
+    <form>
+
+        <fieldset>
+            <legend>Materie</legend>
+
+            <label>
+                <input type="radio"
+                       name="input-demo-material"
+                       value="glass"
+                       checked>
+                hetGlas
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="input-demo-material"
+                       value="lead">
+                hetLood
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="input-demo-material"
+                       value="pane">
+                deRuit
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="input-demo-material"
+                       value="other"
+                       disabled>
+                Niet beschikbaar
+            </label>
+
+        </fieldset>
+
+    </form>
+
+
+    <h3>Switches</h3>
+
+    <form>
+
+        <label>
+            <input type="checkbox" role="switch" checked>
+            Toon hetGlas
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch" checked>
+            Toon hetLood
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch">
+            Dynamische verlichting
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch">
+            Parallax
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch" disabled>
+            Niet beschikbaar
+        </label>
+
+    </form>
+
+
+    <h3>Bereiken</h3>
+
+    <form>
+
+        <label for="input-demo-opacity">Transparantie</label>
+
+        <input id="input-demo-opacity"
+               type="range"
+               min="0"
+               max="100"
+               value="50">
+
+        <label for="input-demo-diffusion">Diffusie</label>
+
+        <input id="input-demo-diffusion"
+               type="range"
+               min="0"
+               max="12"
+               value="4">
+
+        <label for="input-demo-thickness">Lijndikte</label>
+
+        <input id="input-demo-thickness"
+               type="range"
+               min="1"
+               max="12"
+               value="3">
+
+        <label for="input-demo-depth">Diepte</label>
+
+        <input id="input-demo-depth"
+               type="range"
+               min="-10"
+               max="10"
+               value="0">
+
+        <label for="input-demo-range-disabled">Uitgeschakeld</label>
+
+        <input id="input-demo-range-disabled"
+               type="range"
+               disabled>
+
+    </form>
+
+
+    <h3>Kleurselectie</h3>
+
+    <form>
+
+        <label for="input-demo-color">Groen</label>
+
+        <input id="input-demo-color"
+               type="color"
+               value="#40c080">
+
+        <label for="input-demo-gold">Goud</label>
+
+        <input id="input-demo-gold"
+               type="color"
+               value="#b49a56">
+
+    </form>
+
+
+    <h3>Bestanden</h3>
+
+    <form>
+
+        <label for="input-demo-file">Bestand</label>
+
+        <input id="input-demo-file"
+               type="file">
+
+        <label for="input-demo-files">Afbeeldingen</label>
+
+        <input id="input-demo-files"
+               type="file"
+               accept="image/*"
+               multiple>
+
+    </form>
+
+
+    <h3>Toestanden</h3>
+
+    <form>
+
+        <label for="input-demo-normal">Normaal</label>
+
+        <input id="input-demo-normal"
+               class="deruit"
+               value="Bewerkbare tekst">
+
+        <label for="input-demo-readonly">Alleen lezen</label>
+
+        <input id="input-demo-readonly"
+               class="deruit"
+               value="Niet bewerkbaar"
+               readonly>
+
+        <label for="input-demo-disabled">Uitgeschakeld</label>
+
+        <input id="input-demo-disabled"
+               class="deruit"
+               value="Niet beschikbaar"
+               disabled>
+
+        <label for="input-demo-required">Verplicht</label>
+
+        <input id="input-demo-required"
+               class="deruit"
+               required>
+
+        <label for="input-demo-invalid">Validatie</label>
+
+        <input id="input-demo-invalid"
+               class="deruit"
+               type="email"
+               value="geen-geldig-adres"
+               aria-describedby="input-demo-invalid-help">
+
+        <small id="input-demo-invalid-help"
+               class="form-help">
+            Vul een geldig e-mailadres in.
+        </small>
+
+    </form>
+
+
+    <h3>Voortgang en metingen</h3>
+
+    <form>
+
+        <label for="input-demo-progress">Voortgang</label>
+
+        <progress id="input-demo-progress"
+                  max="100"
+                  value="65">
+            65%
+        </progress>
+
+        <label for="input-demo-meter">Capaciteit</label>
+
+        <meter id="input-demo-meter"
+               min="0"
+               max="100"
+               low="20"
+               high="80"
+               optimum="50"
+               value="75">
+            75%
+        </meter>
+
+    </form>
+
+
+    <h3>Samengesteld formulier</h3>
+
+    <form class="deruit"
+          data-hetglas-jade="12"
+          style="padding: 24px;">
+
+        <h4>Eigenschappen</h4>
+
+        <label for="input-demo-property-name">Naam</label>
+
+        <input id="input-demo-property-name"
+               type="text"
+               value="deRuit">
+
+        <label for="input-demo-property-color">Kleur</label>
+
+        <input id="input-demo-property-color"
+               type="color"
+               value="#40c080">
+
+        <label for="input-demo-property-shape">Geometrie</label>
+
+        <select id="input-demo-property-shape">
+            <option>Rechthoek</option>
+            <option>Vierkant</option>
+            <option>Cirkel</option>
+            <option>Ellips</option>
+            <option>Capsule</option>
+            <option>Ruit</option>
+        </select>
+
+        <label for="input-demo-property-opacity">Transparantie</label>
+
+        <input id="input-demo-property-opacity"
+               type="range"
+               min="0"
+               max="100"
+               value="50">
+
+        <label for="input-demo-property-thickness">Lijndikte</label>
+
+        <input id="input-demo-property-thickness"
+               type="number"
+               min="0"
+               max="12"
+               value="3">
+
+        <label>
+            <input type="checkbox" role="switch" checked>
+            hetGlas
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch" checked>
+            hetLood
+        </label>
+
+        <label>
+            <input type="checkbox" role="switch">
+            deDiepte
+        </label>
+
+        <label for="input-demo-property-description">Beschrijving</label>
+
+        <textarea id="input-demo-property-description"
+                  rows="4"></textarea>
+
+        <div class="form-actions">
+
+            <button type="button">
+                Opslaan
+            </button>
+
+            <button type="reset" class="hetlood">
+                Herstellen
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+<footer class="footer-complex">
+    <a href="#top" class="top">▲</a>
+    <div class="container">
+        <div class="row">
+            <div class="col-m-1o2 col-l-1o4">
+                <div><a href="#">Privacy</a></div>
+                <div><a href="#">Voorwaarden</a></div>
+                <div><a href="#">Cookies</a></div>
+                <!--<div class="mt-24">☺ 2026 <a href="https://deidee.nl/">deidee</a></div>-->
+            </div>
+            <div class="col-m-1o2 col-l-1o4">
+                <div>tel: <a href="tel:+31624699186"><data value="0624699186">06 246 99 186</data></a></div>
+                <div>mailto: <a href="mailto:info@deidee.nl">info@deidee.nl</a></div>
+                <div>https: <a href="https://deidee.nl/">//deidee.nl/</a></div>
+            </div>
+            <div class="col-m-1o2 col-l-3o8 col-xl-1o4">
+                <dl>
+                    <dt><abbr title="Kamer van Koophandel">kvk</abbr></dt>
+                    <dd><a href="https://www.kvk.nl/orderstraat/product-kiezen/?kvknummer=273132690000">27313269</a></dd>
+                </dl>
+                <dl>
+                    <dt><abbr lang="en" title="International Bank Account Number">iban</abbr></dt>
+                    <dd><data value="NL14ABNA0413695026">NL14 ABNA0413 6950 26</data></dd>
+                </dl>
+                <dl>
+                    <dt><abbr>btw</abbr></dt>
+                    <dd>NL144413784B01</dd>
+                </dl>
+            </div>
+            <div class="col-m-1o2 col-l-1o8 col-xl-1o4">
+                <div><a href="https://www.linkedin.com/company/deidee">LinkedIn</a></div>
+                <div><a href="https://twitter.com/deideenl">Twitter</a></div>
+                <div><a href="https://www.facebook.com/deideecom">Facebook</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-SkmBfuA2hqjzEVpmnMt/LINrjop3GKWqsuLSSB3e7iBmYK7JuWw4ldmmxwD9mdm2IRTTi0OxSAfEGvgEi0i2Kw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.8.0/gsap.min.js" integrity="sha512-eP6ippJojIKXKO8EPLtsUMS+/sAGHGo1UN/38swqZa1ypfcD4I0V/ac5G3VzaHfDaklFmQLEs51lhkkVaqg60Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    "use strict";
+
+    const html = document.documentElement;
+    html.style.setProperty("--dejade", "green");
+
+    const devicePixelRatio = window.devicePixelRatio || 1;
+    html.style.setProperty("--dppx", devicePixelRatio.toString());
+    html.style.setProperty("--dp", 1 / devicePixelRatio + 'px');
+
+    document.addEventListener("DOMContentLoaded", function() {
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        window.addEventListener('resize', function() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+        });
+
+        document.onmousemove = function(e) {
+            let r = Math.round(127 * e.clientY / height);
+            let g = Math.round(((e.clientY / height) + (e.clientX / width)) / 2 * 128 + 127);
+            let b = Math.round(191 * e.clientX / width);
+            let rgb = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+
+            html.style.setProperty("--dejade", rgb);
+        };
+    });
+
+</script>
+</body>
+</html>

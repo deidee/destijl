@@ -1,18 +1,18 @@
 @charset "UTF-8";
 :root {
-  --dejade: rgb(57, 219, 59);
-  --dejade-deselectie: rgba(12, 241, 108, 0.5);
-  --dejade-degyro: rgb(57, 219, 59);
-  --dejade-deklik: rgb(57, 219, 59);
-  --dejade-demuis: rgb(57, 219, 59);
-  --dejade-deplek: rgb(57, 219, 59);
-  --dejade-depuls: rgb(57, 219, 59);
-  --dejade-derand: rgb(57, 219, 59);
-  --dejade-detijd: rgb(57, 219, 59);
+  --dejade: rgb(83, 165, 85);
+  --dejade-deselectie: rgba(82, 209, 126, 0.5);
+  --dejade-degyro: rgb(83, 165, 85);
+  --dejade-deklik: rgb(83, 165, 85);
+  --dejade-demuis: rgb(83, 165, 85);
+  --dejade-deplek: rgb(83, 165, 85);
+  --dejade-depuls: rgb(83, 165, 85);
+  --dejade-derand: rgb(83, 165, 85);
+  --dejade-detijd: rgb(83, 165, 85);
 }
 
 .bg-dejade {
-  background-color: rgb(57, 219, 59);
+  background-color: rgb(83, 165, 85);
   background-color: var(--dejade);
 }
 .bg-dejade.js-degyro, .bg-dejade[data-degyro] {
@@ -38,7 +38,7 @@
 }
 
 .border-dejade {
-  border-color: rgb(57, 219, 59);
+  border-color: rgb(83, 165, 85);
   border-color: var(--dejade);
 }
 .border-dejade.js-degyro, .border-dejade[data-degyro] {
@@ -64,7 +64,7 @@
 }
 
 .fill-dejade {
-  fill: rgb(57, 219, 59);
+  fill: rgb(83, 165, 85);
   fill: var(--dejade);
 }
 .fill-dejade.js-degyro, .fill-dejade[data-degyro] {
@@ -90,7 +90,7 @@
 }
 
 .stroke-dejade {
-  stroke: rgb(57, 219, 59);
+  stroke: rgb(83, 165, 85);
   stroke: var(--dejade);
 }
 .stroke-dejade.js-degyro, .stroke-dejade[data-degyro] {
@@ -116,7 +116,7 @@
 }
 
 .text-dejade {
-  color: rgb(57, 219, 59);
+  color: rgb(83, 165, 85);
   color: var(--dejade);
 }
 .text-dejade.js-degyro, .text-dejade[data-degyro] {
@@ -4689,8 +4689,8 @@
 }
 
 .alert {
-  background-color: rgba(70, 133, 12, 0.5);
-  border: 0.0625rem solid rgb(34, 176, 88);
+  background-color: rgba(91, 192, 22, 0.5);
+  border: 0.0625rem solid rgb(11, 228, 46);
   margin-bottom: 1.5rem;
   padding: 0.6875rem;
 }
@@ -4756,7 +4756,7 @@ html {
   background-color: rgba(0, 0, 0, 0.875);
 }
 .bg--dejade {
-  background-color: rgb(57, 219, 59);
+  background-color: rgb(83, 165, 85);
   background-color: var(--dejade);
   color: #fff;
 }
@@ -5603,6 +5603,9 @@ form > :is(.form-description,
 .form-error) {
   grid-column: 2;
 }
+form > .input-shell {
+  grid-column: 2;
+}
 form > .form-row {
   grid-column: 1 / -1;
   display: grid;
@@ -5731,34 +5734,365 @@ img {
   vertical-align: bottom;
 }
 
+input[type=file], input[type=color], input[type=range], input[type=checkbox],
+input[type=radio], textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
+  --input-background: #fff;
+  --input-color: #000;
+  --input-accent: rgb(20, 232, 34);
+  --input-contour: 3px;
+  --input-height: 3rem;
+  --input-line-height: 1.5rem;
+  --input-indent: 0.5rem;
+  box-sizing: border-box;
+  color: var(--input-color);
+  font: inherit;
+  line-height: var(--input-line-height);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+input[type=file]:focus-visible, input[type=color]:focus-visible, input[type=range]:focus-visible, input[type=checkbox]:focus-visible,
+input[type=radio]:focus-visible, textarea:focus-visible, select:focus-visible, input[type=date]:focus-visible, input[type=datetime-local]:focus-visible, input[type=email]:focus-visible, input[type=month]:focus-visible, input[type=number]:focus-visible, input[type=password]:focus-visible, input[type=search]:focus-visible, input[type=tel]:focus-visible, input[type=text]:focus-visible, input[type=time]:focus-visible, input[type=url]:focus-visible, input[type=week]:focus-visible, input:focus-visible:not([type]) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+input[type=file]:disabled, input[type=color]:disabled, input[type=range]:disabled, input[type=checkbox]:disabled,
+input[type=radio]:disabled, textarea:disabled, select:disabled, input[type=date]:disabled, input[type=datetime-local]:disabled, input[type=email]:disabled, input[type=month]:disabled, input[type=number]:disabled, input[type=password]:disabled, input[type=search]:disabled, input[type=tel]:disabled, input[type=text]:disabled, input[type=time]:disabled, input[type=url]:disabled, input[type=week]:disabled, input:disabled:not([type]) {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type=file], input[type=color], input[type=range], input[type=checkbox],
+  input[type=radio], textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input[type=file]:disabled, input[type=color]:disabled, input[type=range]:disabled, input[type=checkbox]:disabled,
+  input[type=radio]:disabled, textarea:disabled, select:disabled, input[type=date]:disabled, input[type=datetime-local]:disabled, input[type=email]:disabled, input[type=month]:disabled, input[type=number]:disabled, input[type=password]:disabled, input[type=search]:disabled, input[type=tel]:disabled, input[type=text]:disabled, input[type=time]:disabled, input[type=url]:disabled, input[type=week]:disabled, input:disabled:not([type]) {
+    color: GrayText;
+    opacity: 1;
+  }
+  input[type=file]:focus-visible, input[type=color]:focus-visible, input[type=range]:focus-visible, input[type=checkbox]:focus-visible,
+  input[type=radio]:focus-visible, textarea:focus-visible, select:focus-visible, input[type=date]:focus-visible, input[type=datetime-local]:focus-visible, input[type=email]:focus-visible, input[type=month]:focus-visible, input[type=number]:focus-visible, input[type=password]:focus-visible, input[type=search]:focus-visible, input[type=tel]:focus-visible, input[type=text]:focus-visible, input[type=time]:focus-visible, input[type=url]:focus-visible, input[type=week]:focus-visible, input:focus-visible:not([type]) {
+    outline-color: Highlight;
+  }
+}
+
 textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
-  background-clip: padding-box;
-  background-color: #fff;
-  border-bottom: 0.375rem solid transparent;
-  border-top: 0.375rem solid transparent;
-  line-height: 1.5;
-  padding-bottom: 0.375rem;
-  padding-top: 0.375rem;
-  text-indent: 0.5rem;
-  vertical-align: bottom;
+  display: block;
   width: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--input-height);
+  padding-block: 0.75rem;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background-clip: padding-box;
+  background-color: var(--input-background);
+  text-indent: var(--input-indent);
+  vertical-align: bottom;
 }
 textarea:not(:focus), select:not(:focus), input[type=date]:not(:focus), input[type=datetime-local]:not(:focus), input[type=email]:not(:focus), input[type=month]:not(:focus), input[type=number]:not(:focus), input[type=password]:not(:focus), input[type=search]:not(:focus), input[type=tel]:not(:focus), input[type=text]:not(:focus), input[type=time]:not(:focus), input[type=url]:not(:focus), input[type=week]:not(:focus), input:not(:focus):not([type]) {
   text-overflow: ellipsis;
 }
+textarea::placeholder, select::placeholder, input[type=date]::placeholder, input[type=datetime-local]::placeholder, input[type=email]::placeholder, input[type=month]::placeholder, input[type=number]::placeholder, input[type=password]::placeholder, input[type=search]::placeholder, input[type=tel]::placeholder, input[type=text]::placeholder, input[type=time]::placeholder, input[type=url]::placeholder, input[type=week]::placeholder, input:not([type])::placeholder {
+  color: currentColor;
+  opacity: 0.55;
+}
+textarea:read-only:not(select), select:read-only:not(select), input[type=date]:read-only:not(select), input[type=datetime-local]:read-only:not(select), input[type=email]:read-only:not(select), input[type=month]:read-only:not(select), input[type=number]:read-only:not(select), input[type=password]:read-only:not(select), input[type=search]:read-only:not(select), input[type=tel]:read-only:not(select), input[type=text]:read-only:not(select), input[type=time]:read-only:not(select), input[type=url]:read-only:not(select), input[type=week]:read-only:not(select), input:read-only:not(select):not([type]) {
+  cursor: default;
+}
+textarea:focus, select:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, input:focus:not([type]) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+textarea:is(.hetglas, .deruit), select:is(.hetglas, .deruit), input[type=date]:is(.hetglas, .deruit), input[type=datetime-local]:is(.hetglas, .deruit), input[type=email]:is(.hetglas, .deruit), input[type=month]:is(.hetglas, .deruit), input[type=number]:is(.hetglas, .deruit), input[type=password]:is(.hetglas, .deruit), input[type=search]:is(.hetglas, .deruit), input[type=tel]:is(.hetglas, .deruit), input[type=text]:is(.hetglas, .deruit), input[type=time]:is(.hetglas, .deruit), input[type=url]:is(.hetglas, .deruit), input[type=week]:is(.hetglas, .deruit), input:is(.hetglas, .deruit):not([type]) {
+  background-color: var(--hetglas-color, var(--input-accent));
+  -webkit-backdrop-filter: blur(var(--hetglas-diffusion, 4px));
+  backdrop-filter: blur(var(--hetglas-diffusion, 4px));
+}
+textarea:is(.hetlood, .deruit), select:is(.hetlood, .deruit), input[type=date]:is(.hetlood, .deruit), input[type=datetime-local]:is(.hetlood, .deruit), input[type=email]:is(.hetlood, .deruit), input[type=month]:is(.hetlood, .deruit), input[type=number]:is(.hetlood, .deruit), input[type=password]:is(.hetlood, .deruit), input[type=search]:is(.hetlood, .deruit), input[type=tel]:is(.hetlood, .deruit), input[type=text]:is(.hetlood, .deruit), input[type=time]:is(.hetlood, .deruit), input[type=url]:is(.hetlood, .deruit), input[type=week]:is(.hetlood, .deruit), input:is(.hetlood, .deruit):not([type]) {
+  box-shadow: inset 0 0 0 var(--hetlood-thickness, var(--input-contour)) var(--hetlood-color, currentColor);
+}
+textarea.hetlood, select.hetlood, input.hetlood[type=date], input.hetlood[type=datetime-local], input.hetlood[type=email], input.hetlood[type=month], input.hetlood[type=number], input.hetlood[type=password], input.hetlood[type=search], input.hetlood[type=tel], input.hetlood[type=text], input.hetlood[type=time], input.hetlood[type=url], input.hetlood[type=week], input.hetlood:not([type]) {
+  background-color: transparent;
+}
+textarea:is(.hetglas, .hetlood, .deruit), select:is(.hetglas, .hetlood, .deruit), input[type=date]:is(.hetglas, .hetlood, .deruit), input[type=datetime-local]:is(.hetglas, .hetlood, .deruit), input[type=email]:is(.hetglas, .hetlood, .deruit), input[type=month]:is(.hetglas, .hetlood, .deruit), input[type=number]:is(.hetglas, .hetlood, .deruit), input[type=password]:is(.hetglas, .hetlood, .deruit), input[type=search]:is(.hetglas, .hetlood, .deruit), input[type=tel]:is(.hetglas, .hetlood, .deruit), input[type=text]:is(.hetglas, .hetlood, .deruit), input[type=time]:is(.hetglas, .hetlood, .deruit), input[type=url]:is(.hetglas, .hetlood, .deruit), input[type=week]:is(.hetglas, .hetlood, .deruit), input:is(.hetglas, .hetlood, .deruit):not([type]) {
+  border-radius: var(--deruit-radius, 0);
+}
+textarea:is(.hetglas, .hetlood, .deruit)::before, select:is(.hetglas, .hetlood, .deruit)::before, input[type=date]:is(.hetglas, .hetlood, .deruit)::before, input[type=datetime-local]:is(.hetglas, .hetlood, .deruit)::before, input[type=email]:is(.hetglas, .hetlood, .deruit)::before, input[type=month]:is(.hetglas, .hetlood, .deruit)::before, input[type=number]:is(.hetglas, .hetlood, .deruit)::before, input[type=password]:is(.hetglas, .hetlood, .deruit)::before, input[type=search]:is(.hetglas, .hetlood, .deruit)::before, input[type=tel]:is(.hetglas, .hetlood, .deruit)::before, input[type=text]:is(.hetglas, .hetlood, .deruit)::before, input[type=time]:is(.hetglas, .hetlood, .deruit)::before, input[type=url]:is(.hetglas, .hetlood, .deruit)::before, input[type=week]:is(.hetglas, .hetlood, .deruit)::before, input:is(.hetglas, .hetlood, .deruit):not([type])::before, textarea:is(.hetglas, .hetlood, .deruit)::after, select:is(.hetglas, .hetlood, .deruit)::after, input[type=date]:is(.hetglas, .hetlood, .deruit)::after, input[type=datetime-local]:is(.hetglas, .hetlood, .deruit)::after, input[type=email]:is(.hetglas, .hetlood, .deruit)::after, input[type=month]:is(.hetglas, .hetlood, .deruit)::after, input[type=number]:is(.hetglas, .hetlood, .deruit)::after, input[type=password]:is(.hetglas, .hetlood, .deruit)::after, input[type=search]:is(.hetglas, .hetlood, .deruit)::after, input[type=tel]:is(.hetglas, .hetlood, .deruit)::after, input[type=text]:is(.hetglas, .hetlood, .deruit)::after, input[type=time]:is(.hetglas, .hetlood, .deruit)::after, input[type=url]:is(.hetglas, .hetlood, .deruit)::after, input[type=week]:is(.hetglas, .hetlood, .deruit)::after, input:is(.hetglas, .hetlood, .deruit):not([type])::after {
+  content: none;
+}
+textarea:user-invalid, select:user-invalid, input[type=date]:user-invalid, input[type=datetime-local]:user-invalid, input[type=email]:user-invalid, input[type=month]:user-invalid, input[type=number]:user-invalid, input[type=password]:user-invalid, input[type=search]:user-invalid, input[type=tel]:user-invalid, input[type=text]:user-invalid, input[type=time]:user-invalid, input[type=url]:user-invalid, input[type=week]:user-invalid, input:user-invalid:not([type]) {
+  outline: 2px dashed currentColor;
+  outline-offset: 3px;
+}
+textarea:user-invalid:focus-visible, select:user-invalid:focus-visible, input[type=date]:user-invalid:focus-visible, input[type=datetime-local]:user-invalid:focus-visible, input[type=email]:user-invalid:focus-visible, input[type=month]:user-invalid:focus-visible, input[type=number]:user-invalid:focus-visible, input[type=password]:user-invalid:focus-visible, input[type=search]:user-invalid:focus-visible, input[type=tel]:user-invalid:focus-visible, input[type=text]:user-invalid:focus-visible, input[type=time]:user-invalid:focus-visible, input[type=url]:user-invalid:focus-visible, input[type=week]:user-invalid:focus-visible, input:user-invalid:focus-visible:not([type]) {
+  outline-style: solid;
+}
+@media (prefers-reduced-transparency: reduce) {
+  textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
+    background-color: var(--input-background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
+    background-color: Field;
+    color: FieldText;
+    box-shadow: none;
+    border: 1px solid FieldText;
+    padding-block: calc(0.75rem - 1px);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 
-input[type=checkbox], input[type=radio] {
-  margin-right: 0.5rem;
+select {
+  cursor: pointer;
+  padding-inline-end: 1.5rem;
 }
-input[type=color] {
-  width: 100%;
-}
+
 textarea {
-  min-height: 3rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  resize: vertical;
+  min-block-size: 6rem;
+  padding-inline: 1rem;
   text-indent: 0;
+  resize: vertical;
+}
+
+input[type=checkbox],
+input[type=radio] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  border: var(--input-contour) solid currentColor;
+  background-color: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type=checkbox]::before,
+input[type=radio]::before {
+  content: "";
+  display: block;
+  transform: scale(0);
+  transition: transform 160ms ease;
+}
+input[type=checkbox]:checked,
+input[type=radio]:checked {
+  background-color: var(--input-accent);
+}
+input[type=checkbox]:checked::before,
+input[type=radio]:checked::before {
+  transform: scale(1);
+}
+@media (hover: hover) {
+  input[type=checkbox]:not(:disabled):hover,
+  input[type=radio]:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--input-accent), transparent 50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type=checkbox]::before,
+  input[type=radio]::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input[type=checkbox],
+  input[type=radio] {
+    appearance: auto;
+    accent-color: auto;
+  }
+  input[type=checkbox]::before,
+  input[type=radio]::before {
+    content: none;
+  }
+}
+
+input[type=checkbox] {
+  border-radius: 0;
+}
+input[type=checkbox]::before {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background-color: currentColor;
+  clip-path: polygon(0 48%, 20% 28%, 40% 48%, 80% 8%, 100% 28%, 40% 88%);
+}
+input[type=checkbox]:indeterminate {
+  background-color: var(--input-accent);
+}
+input[type=checkbox]:indeterminate::before {
+  block-size: 3px;
+  clip-path: none;
+  transform: scale(1);
+}
+
+input[type=radio] {
+  border-radius: 50%;
+}
+input[type=radio]::before {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+input[type=checkbox]:is([role=switch],
+.switch) {
+  position: relative;
+  display: inline-block;
+  inline-size: 3rem;
+  block-size: 1.5rem;
+  border-radius: 0;
+}
+input[type=checkbox]:is([role=switch],
+.switch)::before {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: calc(1.5rem - 12px);
+  block-size: calc(1.5rem - 12px);
+  background-color: currentColor;
+  clip-path: none;
+  transform: none;
+  transition: inset-inline-start 160ms ease;
+}
+input[type=checkbox]:is([role=switch],
+.switch):checked::before {
+  inset-inline-start: calc(100% - 1.5rem + 9px);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type=checkbox]:is([role=switch],
+  .switch)::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  input[type=checkbox]:is([role=switch],
+  .switch) {
+    appearance: auto;
+    inline-size: 1.5rem;
+  }
+}
+
+input[type=range] {
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 3rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  block-size: var(--input-contour);
+  background-color: currentColor;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-top: calc((var(--input-contour) - 1.125rem) / 2);
+  border: var(--input-contour) solid currentColor;
+  border-radius: 0;
+  background-color: var(--input-accent);
+  transform: rotate(45deg);
+}
+input[type=range]::-moz-range-track {
+  block-size: var(--input-contour);
+  background-color: currentColor;
+}
+input[type=range]::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border: var(--input-contour) solid currentColor;
+  border-radius: 0;
+  background-color: var(--input-accent);
+  transform: rotate(45deg);
+}
+@media (forced-colors: active) {
+  input[type=range] {
+    appearance: auto;
+    accent-color: auto;
+  }
+}
+
+input[type=color] {
+  display: block;
+  inline-size: 100%;
+  block-size: 3rem;
+  padding: 0;
+  border: var(--input-contour) solid currentColor;
+  border-radius: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+input[type=color]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type=color]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+input[type=color]::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+input[type=file] {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+}
+input[type=file]::file-selector-button {
+  box-sizing: border-box;
+  min-block-size: 3rem;
+  margin-inline-end: 0.75rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0;
+  background-color: #000;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+input[type=file]:disabled::file-selector-button {
+  cursor: default;
+}
+
+meter,
+progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 1.5rem;
+  accent-color: rgb(20, 232, 34);
+}
+
+.input-shell {
+  display: grid;
+  min-inline-size: 0;
+}
+.input-shell > :is(input, select, textarea) {
+  --input-background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+.input-shell:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.input-shell:focus-within > :is(input, select, textarea):focus-visible {
+  outline: none;
 }
 
 .introduction {
@@ -5774,12 +6108,12 @@ textarea {
 
 a {
   background-color: transparent;
-  color: rgb(57, 219, 59);
+  color: rgb(83, 165, 85);
   color: var(--dejade);
   position: relative;
 }
 a:hover {
-  color: rgb(53, 204, 79);
+  color: rgb(63, 140, 132);
 }
 a[aria-current] {
   color: var(--contrast);
@@ -7084,7 +7418,7 @@ sub, sup {
 
 .hetglas,
 .deruit {
-  --hetglas-color: rgba(15, 200, 120, 0.5);
+  --hetglas-color: rgba(53, 184, 185, 0.5);
   --hetglas-diffusion: 4px;
 }
 .hetglas::before,
@@ -7195,162 +7529,162 @@ sub, sup {
 
 .hetglas[data-hetglas-jade="1"],
 .deruit[data-hetglas-jade="1"] {
-  --hetglas-color: rgba(30, 202, 45, 0.5);
+  --hetglas-color: rgba(73, 187, 127, 0.5);
 }
 
 .hetglas[data-hetglas-jade="2"],
 .deruit[data-hetglas-jade="2"] {
-  --hetglas-color: rgba(51, 132, 52, 0.5);
+  --hetglas-color: rgba(94, 138, 163, 0.5);
 }
 
 .hetglas[data-hetglas-jade="3"],
 .deruit[data-hetglas-jade="3"] {
-  --hetglas-color: rgba(87, 170, 100, 0.5);
+  --hetglas-color: rgba(65, 150, 75, 0.5);
 }
 
 .hetglas[data-hetglas-jade="4"],
 .deruit[data-hetglas-jade="4"] {
-  --hetglas-color: rgba(11, 194, 28, 0.5);
+  --hetglas-color: rgba(114, 181, 78, 0.5);
 }
 
 .hetglas[data-hetglas-jade="5"],
 .deruit[data-hetglas-jade="5"] {
-  --hetglas-color: rgba(53, 147, 12, 0.5);
+  --hetglas-color: rgba(84, 255, 165, 0.5);
 }
 
 .hetglas[data-hetglas-jade="6"],
 .deruit[data-hetglas-jade="6"] {
-  --hetglas-color: rgba(105, 209, 55, 0.5);
+  --hetglas-color: rgba(31, 223, 4, 0.5);
 }
 
 .hetglas[data-hetglas-jade="7"],
 .deruit[data-hetglas-jade="7"] {
-  --hetglas-color: rgba(13, 149, 11, 0.5);
+  --hetglas-color: rgba(16, 154, 20, 0.5);
 }
 
 .hetglas[data-hetglas-jade="8"],
 .deruit[data-hetglas-jade="8"] {
-  --hetglas-color: rgba(81, 128, 83, 0.5);
+  --hetglas-color: rgba(5, 224, 12, 0.5);
 }
 
 .hetglas[data-hetglas-jade="9"],
 .deruit[data-hetglas-jade="9"] {
-  --hetglas-color: rgba(28, 213, 125, 0.5);
+  --hetglas-color: rgba(120, 228, 24, 0.5);
 }
 
 .hetglas[data-hetglas-jade="10"],
 .deruit[data-hetglas-jade="10"] {
-  --hetglas-color: rgba(28, 208, 70, 0.5);
+  --hetglas-color: rgba(15, 240, 29, 0.5);
 }
 
 .hetglas[data-hetglas-jade="11"],
 .deruit[data-hetglas-jade="11"] {
-  --hetglas-color: rgba(101, 148, 118, 0.5);
+  --hetglas-color: rgba(54, 134, 175, 0.5);
 }
 
 .hetglas[data-hetglas-jade="12"],
 .deruit[data-hetglas-jade="12"] {
-  --hetglas-color: rgba(23, 227, 68, 0.5);
+  --hetglas-color: rgba(5, 144, 146, 0.5);
 }
 
 .hetglas[data-hetglas-jade="13"],
 .deruit[data-hetglas-jade="13"] {
-  --hetglas-color: rgba(98, 156, 167, 0.5);
+  --hetglas-color: rgba(29, 188, 24, 0.5);
 }
 
 .hetglas[data-hetglas-jade="14"],
 .deruit[data-hetglas-jade="14"] {
-  --hetglas-color: rgba(119, 224, 135, 0.5);
+  --hetglas-color: rgba(12, 205, 166, 0.5);
 }
 
 .hetglas[data-hetglas-jade="15"],
 .deruit[data-hetglas-jade="15"] {
-  --hetglas-color: rgba(10, 219, 99, 0.5);
+  --hetglas-color: rgba(79, 255, 24, 0.5);
 }
 
 .hetglas[data-hetglas-jade="16"],
 .deruit[data-hetglas-jade="16"] {
-  --hetglas-color: rgba(62, 162, 74, 0.5);
+  --hetglas-color: rgba(63, 216, 104, 0.5);
 }
 
 .hetglas[data-hetglas-jade="17"],
 .deruit[data-hetglas-jade="17"] {
-  --hetglas-color: rgba(94, 206, 97, 0.5);
+  --hetglas-color: rgba(72, 184, 94, 0.5);
 }
 
 .hetglas[data-hetglas-jade="18"],
 .deruit[data-hetglas-jade="18"] {
-  --hetglas-color: rgba(78, 181, 115, 0.5);
+  --hetglas-color: rgba(97, 252, 69, 0.5);
 }
 
 .hetglas[data-hetglas-jade="19"],
 .deruit[data-hetglas-jade="19"] {
-  --hetglas-color: rgba(104, 230, 142, 0.5);
+  --hetglas-color: rgba(31, 248, 102, 0.5);
 }
 
 .hetglas[data-hetglas-jade="20"],
 .deruit[data-hetglas-jade="20"] {
-  --hetglas-color: rgba(103, 129, 12, 0.5);
+  --hetglas-color: rgba(1, 193, 46, 0.5);
 }
 
 .hetglas[data-hetglas-jade="21"],
 .deruit[data-hetglas-jade="21"] {
-  --hetglas-color: rgba(99, 165, 17, 0.5);
+  --hetglas-color: rgba(77, 226, 1, 0.5);
 }
 
 .hetglas[data-hetglas-jade="22"],
 .deruit[data-hetglas-jade="22"] {
-  --hetglas-color: rgba(75, 144, 68, 0.5);
+  --hetglas-color: rgba(53, 190, 162, 0.5);
 }
 
 .hetglas[data-hetglas-jade="23"],
 .deruit[data-hetglas-jade="23"] {
-  --hetglas-color: rgba(121, 148, 100, 0.5);
+  --hetglas-color: rgba(124, 206, 188, 0.5);
 }
 
 .hetglas[data-hetglas-jade="24"],
 .deruit[data-hetglas-jade="24"] {
-  --hetglas-color: rgba(65, 145, 53, 0.5);
+  --hetglas-color: rgba(50, 188, 104, 0.5);
 }
 
 .hetglas[data-hetglas-jade="25"],
 .deruit[data-hetglas-jade="25"] {
-  --hetglas-color: rgba(105, 157, 58, 0.5);
+  --hetglas-color: rgba(20, 244, 47, 0.5);
 }
 
 .hetglas[data-hetglas-jade="26"],
 .deruit[data-hetglas-jade="26"] {
-  --hetglas-color: rgba(44, 247, 188, 0.5);
+  --hetglas-color: rgba(32, 205, 93, 0.5);
 }
 
 .hetglas[data-hetglas-jade="27"],
 .deruit[data-hetglas-jade="27"] {
-  --hetglas-color: rgba(89, 135, 125, 0.5);
+  --hetglas-color: rgba(94, 143, 130, 0.5);
 }
 
 .hetglas[data-hetglas-jade="28"],
 .deruit[data-hetglas-jade="28"] {
-  --hetglas-color: rgba(70, 238, 97, 0.5);
+  --hetglas-color: rgba(126, 210, 120, 0.5);
 }
 
 .hetglas[data-hetglas-jade="29"],
 .deruit[data-hetglas-jade="29"] {
-  --hetglas-color: rgba(100, 206, 165, 0.5);
+  --hetglas-color: rgba(3, 209, 153, 0.5);
 }
 
 .hetglas[data-hetglas-jade="30"],
 .deruit[data-hetglas-jade="30"] {
-  --hetglas-color: rgba(76, 200, 161, 0.5);
+  --hetglas-color: rgba(78, 227, 157, 0.5);
 }
 
 .hetglas[data-hetglas-jade="31"],
 .deruit[data-hetglas-jade="31"] {
-  --hetglas-color: rgba(118, 211, 103, 0.5);
+  --hetglas-color: rgba(109, 146, 138, 0.5);
 }
 
 .hetglas[data-hetglas-jade="32"],
 .deruit[data-hetglas-jade="32"] {
-  --hetglas-color: rgba(37, 249, 148, 0.5);
+  --hetglas-color: rgba(110, 245, 190, 0.5);
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -7486,88 +7820,88 @@ html.begrippen .index li {
   text-align: center;
 }
 html.begrippen .index li:nth-of-type(1) a:not(:hover) {
-  background-color: rgba(97, 196, 36, 0.5);
+  background-color: rgba(86, 184, 7, 0.5);
 }
 html.begrippen .index li:nth-of-type(2) a:not(:hover) {
-  background-color: rgba(30, 163, 19, 0.5);
+  background-color: rgba(58, 143, 157, 0.5);
 }
 html.begrippen .index li:nth-of-type(3) a:not(:hover) {
-  background-color: rgba(11, 208, 105, 0.5);
+  background-color: rgba(54, 149, 189, 0.5);
 }
 html.begrippen .index li:nth-of-type(4) a:not(:hover) {
-  background-color: rgba(104, 227, 161, 0.5);
+  background-color: rgba(116, 171, 12, 0.5);
 }
 html.begrippen .index li:nth-of-type(5) a:not(:hover) {
-  background-color: rgba(66, 148, 60, 0.5);
+  background-color: rgba(117, 218, 164, 0.5);
 }
 html.begrippen .index li:nth-of-type(6) a:not(:hover) {
-  background-color: rgba(62, 164, 159, 0.5);
+  background-color: rgba(76, 195, 121, 0.5);
 }
 html.begrippen .index li:nth-of-type(7) a:not(:hover) {
-  background-color: rgba(74, 181, 19, 0.5);
+  background-color: rgba(26, 150, 45, 0.5);
 }
 html.begrippen .index li:nth-of-type(8) a:not(:hover) {
-  background-color: rgba(109, 176, 4, 0.5);
+  background-color: rgba(36, 174, 187, 0.5);
 }
 html.begrippen .index li:nth-of-type(9) a:not(:hover) {
-  background-color: rgba(88, 135, 160, 0.5);
+  background-color: rgba(13, 193, 48, 0.5);
 }
 html.begrippen .index li:nth-of-type(10) a:not(:hover) {
-  background-color: rgba(21, 164, 30, 0.5);
+  background-color: rgba(9, 183, 82, 0.5);
 }
 html.begrippen .index li:nth-of-type(11) a:not(:hover) {
-  background-color: rgba(114, 186, 134, 0.5);
+  background-color: rgba(22, 143, 181, 0.5);
 }
 html.begrippen .index li:nth-of-type(12) a:not(:hover) {
-  background-color: rgba(80, 129, 64, 0.5);
+  background-color: rgba(82, 161, 190, 0.5);
 }
 html.begrippen .index li:nth-of-type(13) a:not(:hover) {
-  background-color: rgba(37, 178, 12, 0.5);
+  background-color: rgba(127, 239, 83, 0.5);
 }
 html.begrippen .index li:nth-of-type(14) a:not(:hover) {
-  background-color: rgba(73, 219, 90, 0.5);
+  background-color: rgba(20, 180, 142, 0.5);
 }
 html.begrippen .index li:nth-of-type(15) a:not(:hover) {
-  background-color: rgba(23, 247, 150, 0.5);
+  background-color: rgba(118, 186, 55, 0.5);
 }
 html.begrippen .index li:nth-of-type(16) a:not(:hover) {
-  background-color: rgba(31, 229, 52, 0.5);
+  background-color: rgba(114, 236, 76, 0.5);
 }
 html.begrippen .index li:nth-of-type(17) a:not(:hover) {
-  background-color: rgba(81, 164, 106, 0.5);
+  background-color: rgba(75, 180, 41, 0.5);
 }
 html.begrippen .index li:nth-of-type(18) a:not(:hover) {
-  background-color: rgba(79, 212, 37, 0.5);
+  background-color: rgba(41, 239, 68, 0.5);
 }
 html.begrippen .index li:nth-of-type(19) a:not(:hover) {
-  background-color: rgba(1, 205, 36, 0.5);
+  background-color: rgba(121, 231, 163, 0.5);
 }
 html.begrippen .index li:nth-of-type(20) a:not(:hover) {
-  background-color: rgba(114, 251, 48, 0.5);
+  background-color: rgba(122, 175, 143, 0.5);
 }
 html.begrippen .index li:nth-of-type(21) a:not(:hover) {
-  background-color: rgba(33, 140, 35, 0.5);
+  background-color: rgba(3, 149, 117, 0.5);
 }
 html.begrippen .index li:nth-of-type(22) a:not(:hover) {
-  background-color: rgba(5, 251, 35, 0.5);
+  background-color: rgba(12, 255, 184, 0.5);
 }
 html.begrippen .index li:nth-of-type(23) a:not(:hover) {
-  background-color: rgba(38, 252, 72, 0.5);
+  background-color: rgba(116, 149, 27, 0.5);
 }
 html.begrippen .index li:nth-of-type(24) a:not(:hover) {
-  background-color: rgba(115, 129, 18, 0.5);
+  background-color: rgba(88, 155, 171, 0.5);
 }
 html.begrippen .index li:nth-of-type(25) a:not(:hover) {
-  background-color: rgba(47, 248, 159, 0.5);
+  background-color: rgba(96, 204, 181, 0.5);
 }
 html.begrippen .index li:nth-of-type(26) a:not(:hover) {
-  background-color: rgba(111, 184, 64, 0.5);
+  background-color: rgba(38, 162, 48, 0.5);
 }
 html.begrippen .index li:nth-of-type(27) a:not(:hover) {
-  background-color: rgba(29, 162, 176, 0.5);
+  background-color: rgba(50, 187, 151, 0.5);
 }
 html.begrippen .index a {
-  background-color: rgb(53, 146, 149);
+  background-color: rgb(106, 213, 144);
   border: 0.25rem solid rgba(0, 0, 0, 0.875);
   color: #fff;
   display: block;
@@ -7671,13 +8005,13 @@ html.ontwerp[data-ontwerp=dutch] svg.circle {
   fill: #171611;
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.triangle {
-  fill: rgb(78, 254, 97);
+  fill: rgb(46, 240, 186);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.square {
-  fill: rgb(42, 167, 109);
+  fill: rgb(115, 129, 63);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.circle {
-  fill: rgb(55, 203, 68);
+  fill: rgb(43, 197, 137);
 }
 html.ontwerp[data-ontwerp=interactie] svg.triangle {
   fill: var(--dejade-demuis);
@@ -7783,7 +8117,7 @@ html.vragen .question {
 }
 
 .deiris {
-  --deiris: conic-gradient(rgba(6, 155, 116, 0.5), rgba(86, 167, 99, 0.5), rgba(23, 210, 41, 0.5), rgba(6, 155, 116, 0.5));
+  --deiris: conic-gradient(rgba(74, 216, 100, 0.5), rgba(81, 132, 3, 0.5), rgba(8, 164, 48, 0.5), rgba(74, 216, 100, 0.5));
   background: var(--deiris);
   border: 0.25rem solid #000;
   border-radius: 50%;
