@@ -1,0 +1,853 @@
+<!doctype html>
+<html class="page" data-mode="device" dir="ltr" lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>de demo van velden</title>
+    <link rel="publisher" href="https://deidee.nl/">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="de2023.css">
+    <link rel="stylesheet" href="detype.css">
+    <script defer src="https://pro.fontawesome.com/releases/v5.2.0/js/all.js" integrity="sha384-yBZ34R8uZDBb7pIwm+whKmsCiRDZXCW1vPPn/3Gz0xm4E95frfRNrOmAUfGbSGqN" crossorigin="anonymous"></script>
+</head>
+<body id="top">
+
+    <header class="py-12">
+    <div class="container">
+        <div class="row py-12">
+            <div class="col-s-3o4">
+                
+                    <div class="flex-row flex-wrap">
+                        
+                            <a class="mr-12" href="./demo-web.html">Web</a>
+                        
+                            <a class="mr-12" href="./demo-beeldmerken.html">beeldmerken</a>
+                        
+                            <a class="mr-12" href="./demo-diensten.html">diensten</a>
+                        
+                            <a class="mr-12" href="./demo-products.html">producten</a>
+                        
+                            <a class="mr-12" href="./demo-vragen.html">vragen</a>
+                        
+                            <a class="mr-12" href="./demo-clients.html">opdrachtgevers</a>
+                        
+                            <a class="mr-12" href="./demo-contact.html">contact</a>
+                        
+                    </div>
+                
+            </div>
+            <div class="col-s-1o4">
+                <div class="text-right">
+                    <div class="quicksearch">
+                        <label><input type="search" name="q"></label>
+                        <a href="#"><i class="fas fa-search"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    <div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1><a href="./demo-homer.html">dedemo</a><abbr title="van">/</abbr><wbr>Velden</h1>
+        </div>
+    </div>
+</div>
+
+
+    <main id="content">
+        <div class="container">
+            
+<section>
+    <h2>deRuit</h2>
+
+    <p>Materie, structuur en geometrie.</p>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 48px 0;">
+
+        <div class="hetglas"
+             style="width: 144px; aspect-ratio: 1; display: grid; place-items: center;">
+            hetGlas
+        </div>
+
+        <span aria-hidden="true">+</span>
+
+        <div class="hetlood"
+             style="width: 144px; aspect-ratio: 1; display: grid; place-items: center;">
+            hetLood
+        </div>
+
+        <span aria-hidden="true">=</span>
+
+        <div class="deruit"
+             style="width: 144px; aspect-ratio: 1; display: grid; place-items: center;">
+            deRuit
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Samenstelling</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 192px), 1fr)); gap: 24px;">
+
+        <div class="hetglas"
+             data-hetglas-jade="1"
+             style="padding: 24px;">
+            <h3>hetGlas</h3>
+            <code>class="hetglas"</code>
+        </div>
+
+        <div class="hetlood"
+             style="padding: 24px;">
+            <h3>hetLood</h3>
+            <code>class="hetlood"</code>
+        </div>
+
+        <div class="hetglas hetlood"
+             data-hetglas-jade="1"
+             style="padding: 24px;">
+            <h3>hetGlas + hetLood</h3>
+            <code>class="hetglas hetlood"</code>
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="1"
+             style="padding: 24px;">
+            <h3>deRuit</h3>
+            <code>class="deruit"</code>
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Geometrie</h2>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; padding: 48px 0;">
+
+        <div class="deruit"
+             data-deruit-shape="rectangle"
+             data-hetglas-jade="1"
+             style="width: 240px; height: 144px; display: grid; place-items: center;">
+            Rechthoek
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="square"
+             data-hetglas-jade="2"
+             style="width: 144px; display: grid; place-items: center;">
+            Vierkant
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="circle"
+             data-hetglas-jade="3"
+             style="width: 144px; display: grid; place-items: center;">
+            Cirkel
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="ellipse"
+             data-hetglas-jade="4"
+             style="width: 240px; height: 144px; display: grid; place-items: center;">
+            Ellips
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="capsule"
+             data-hetglas-jade="5"
+             style="width: 240px; height: 96px; display: grid; place-items: center;">
+            Capsule
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="diamond"
+             data-hetglas-jade="6"
+             style="width: 120px; display: grid; place-items: center; margin: 24px;">
+            Ruit
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>hetGlas</h2>
+
+    <h3>deJade</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 12px;">
+
+        <div class="hetglas" data-hetglas-jade="1" style="padding: 24px; text-align: center;">01</div>
+        <div class="hetglas" data-hetglas-jade="2" style="padding: 24px; text-align: center;">02</div>
+        <div class="hetglas" data-hetglas-jade="3" style="padding: 24px; text-align: center;">03</div>
+        <div class="hetglas" data-hetglas-jade="4" style="padding: 24px; text-align: center;">04</div>
+        <div class="hetglas" data-hetglas-jade="5" style="padding: 24px; text-align: center;">05</div>
+        <div class="hetglas" data-hetglas-jade="6" style="padding: 24px; text-align: center;">06</div>
+        <div class="hetglas" data-hetglas-jade="7" style="padding: 24px; text-align: center;">07</div>
+        <div class="hetglas" data-hetglas-jade="8" style="padding: 24px; text-align: center;">08</div>
+        <div class="hetglas" data-hetglas-jade="9" style="padding: 24px; text-align: center;">09</div>
+        <div class="hetglas" data-hetglas-jade="10" style="padding: 24px; text-align: center;">10</div>
+        <div class="hetglas" data-hetglas-jade="11" style="padding: 24px; text-align: center;">11</div>
+        <div class="hetglas" data-hetglas-jade="12" style="padding: 24px; text-align: center;">12</div>
+        <div class="hetglas" data-hetglas-jade="13" style="padding: 24px; text-align: center;">13</div>
+        <div class="hetglas" data-hetglas-jade="14" style="padding: 24px; text-align: center;">14</div>
+        <div class="hetglas" data-hetglas-jade="15" style="padding: 24px; text-align: center;">15</div>
+        <div class="hetglas" data-hetglas-jade="16" style="padding: 24px; text-align: center;">16</div>
+        <div class="hetglas" data-hetglas-jade="17" style="padding: 24px; text-align: center;">17</div>
+        <div class="hetglas" data-hetglas-jade="18" style="padding: 24px; text-align: center;">18</div>
+        <div class="hetglas" data-hetglas-jade="19" style="padding: 24px; text-align: center;">19</div>
+        <div class="hetglas" data-hetglas-jade="20" style="padding: 24px; text-align: center;">20</div>
+        <div class="hetglas" data-hetglas-jade="21" style="padding: 24px; text-align: center;">21</div>
+        <div class="hetglas" data-hetglas-jade="22" style="padding: 24px; text-align: center;">22</div>
+        <div class="hetglas" data-hetglas-jade="23" style="padding: 24px; text-align: center;">23</div>
+        <div class="hetglas" data-hetglas-jade="24" style="padding: 24px; text-align: center;">24</div>
+        <div class="hetglas" data-hetglas-jade="25" style="padding: 24px; text-align: center;">25</div>
+        <div class="hetglas" data-hetglas-jade="26" style="padding: 24px; text-align: center;">26</div>
+        <div class="hetglas" data-hetglas-jade="27" style="padding: 24px; text-align: center;">27</div>
+        <div class="hetglas" data-hetglas-jade="28" style="padding: 24px; text-align: center;">28</div>
+        <div class="hetglas" data-hetglas-jade="29" style="padding: 24px; text-align: center;">29</div>
+        <div class="hetglas" data-hetglas-jade="30" style="padding: 24px; text-align: center;">30</div>
+        <div class="hetglas" data-hetglas-jade="31" style="padding: 24px; text-align: center;">31</div>
+        <div class="hetglas" data-hetglas-jade="32" style="padding: 24px; text-align: center;">32</div>
+
+    </div>
+
+    <h3>Transparantie</h3>
+
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+        gap: 12px;
+        padding: 24px;
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent 0 7px,
+            currentColor 7px 8px,
+            transparent 8px 16px
+        );
+    ">
+
+        <div class="hetglas"
+             data-hetglas-diffusion="none"
+             style="--hetglas-color: rgb(64 192 96 / 0%); padding: 24px;">
+            0%
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-diffusion="none"
+             style="--hetglas-color: rgb(64 192 96 / 25%); padding: 24px;">
+            25%
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-diffusion="none"
+             style="--hetglas-color: rgb(64 192 96 / 50%); padding: 24px;">
+            50%
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-diffusion="none"
+             style="--hetglas-color: rgb(64 192 96 / 75%); padding: 24px;">
+            75%
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-diffusion="none"
+             style="--hetglas-color: rgb(64 192 96 / 100%); padding: 24px;">
+            100%
+        </div>
+
+    </div>
+
+    <h3>Diffusie</h3>
+
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+        gap: 24px;
+        padding: 48px 24px;
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent 0 7px,
+            currentColor 7px 8px,
+            transparent 8px 16px
+        );
+    ">
+
+        <div class="hetglas"
+             data-hetglas-jade="7"
+             data-hetglas-diffusion="none"
+             style="padding: 24px;">
+            Geen<br>
+            <code>0px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="7"
+             data-hetglas-diffusion="low"
+             style="padding: 24px;">
+            Laag<br>
+            <code>2px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="7"
+             data-hetglas-diffusion="normal"
+             style="padding: 24px;">
+            Normaal<br>
+            <code>4px</code>
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="7"
+             data-hetglas-diffusion="high"
+             style="padding: 24px;">
+            Hoog<br>
+            <code>8px</code>
+        </div>
+
+    </div>
+
+    <h3>Ongekleurd glas</h3>
+
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+        gap: 24px;
+        padding: 48px 24px;
+        background-image: repeating-linear-gradient(
+            45deg,
+            transparent 0 7px,
+            currentColor 7px 8px,
+            transparent 8px 16px
+        );
+    ">
+
+        <div class="hetglas"
+             style="--hetglas-color: transparent; padding: 24px;">
+            Helder
+        </div>
+
+        <div class="hetglas"
+             style="--hetglas-color: rgb(255 255 255 / 25%); padding: 24px;">
+            Melkglas
+        </div>
+
+        <div class="hetglas"
+             style="--hetglas-color: rgb(0 0 0 / 25%); padding: 24px;">
+            Rookglas
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>hetLood</h2>
+
+    <h3>Reliëf</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)); gap: 24px;">
+
+        <div class="hetlood"
+             data-hetlood-relief="none"
+             style="padding: 24px;">
+            Geen
+        </div>
+
+        <div class="hetlood"
+             data-hetlood-relief="low"
+             style="padding: 24px;">
+            Laag
+        </div>
+
+        <div class="hetlood"
+             data-hetlood-relief="normal"
+             style="padding: 24px;">
+            Normaal
+        </div>
+
+        <div class="hetlood"
+             data-hetlood-relief="high"
+             style="padding: 24px;">
+            Hoog
+        </div>
+
+    </div>
+
+    <h3>Lijndikte</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 24px;">
+
+        <div class="hetlood"
+             style="--hetlood-thickness: 1px; padding: 24px;">
+            1 px
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-thickness: 2px; padding: 24px;">
+            2 px
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-thickness: 3px; padding: 24px;">
+            3 px
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-thickness: 6px; padding: 24px;">
+            6 px
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-thickness: 12px; padding: 24px;">
+            12 px
+        </div>
+
+    </div>
+
+    <h3>Kleur</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)); gap: 24px;">
+
+        <div class="hetlood"
+             style="--hetlood-color: currentColor; padding: 24px;">
+            Standaard
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-color: #227744; padding: 24px;">
+            Groen
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-color: #b49a56; padding: 24px;">
+            Goud
+        </div>
+
+        <div class="hetlood"
+             style="--hetlood-color: rgb(128 128 128 / 50%); padding: 24px;">
+            Transparant
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Superpositie</h2>
+
+    <h3>hetGlas</h3>
+
+    <div aria-hidden="true"
+         style="position: relative; max-width: 720px; aspect-ratio: 3 / 2; margin-inline: auto;">
+
+        <div class="hetglas"
+             data-deruit-shape="circle"
+             data-hetglas-jade="9"
+             style="position: absolute; width: 48%; left: 8%; top: 5%;">
+        </div>
+
+        <div class="hetglas"
+             data-deruit-shape="square"
+             data-hetglas-jade="10"
+             style="position: absolute; width: 38%; left: 38%; top: 18%; --deruit-rotation: 15deg;">
+        </div>
+
+        <div class="hetglas"
+             data-hetglas-jade="11"
+             style="position: absolute; width: 65%; height: 24%; left: 18%; top: 48%;">
+        </div>
+
+        <div class="hetglas"
+             data-deruit-shape="diamond"
+             data-hetglas-jade="12"
+             style="position: absolute; width: 22%; left: 55%; top: 40%;">
+        </div>
+
+    </div>
+
+    <h3>hetLood</h3>
+
+    <div aria-hidden="true"
+         style="position: relative; max-width: 720px; aspect-ratio: 3 / 2; margin-inline: auto;">
+
+        <div class="hetlood"
+             data-deruit-shape="circle"
+             style="position: absolute; width: 48%; left: 8%; top: 5%;">
+        </div>
+
+        <div class="hetlood"
+             data-deruit-shape="square"
+             style="position: absolute; width: 38%; left: 38%; top: 18%; --deruit-rotation: 15deg;">
+        </div>
+
+        <div class="hetlood"
+             style="position: absolute; width: 65%; height: 24%; left: 18%; top: 48%;">
+        </div>
+
+        <div class="hetlood"
+             data-deruit-shape="diamond"
+             style="position: absolute; width: 22%; left: 55%; top: 40%;">
+        </div>
+
+    </div>
+
+    <h3>deRuit</h3>
+
+    <div aria-hidden="true"
+         style="position: relative; max-width: 720px; aspect-ratio: 3 / 2; margin-inline: auto;">
+
+        <div class="deruit"
+             data-deruit-shape="circle"
+             data-hetglas-jade="9"
+             style="position: absolute; width: 48%; left: 8%; top: 5%;">
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="square"
+             data-hetglas-jade="10"
+             style="position: absolute; width: 38%; left: 38%; top: 18%; --deruit-rotation: 15deg;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="11"
+             style="position: absolute; width: 65%; height: 24%; left: 18%; top: 48%;">
+        </div>
+
+        <div class="deruit"
+             data-deruit-shape="diamond"
+             data-hetglas-jade="12"
+             style="position: absolute; width: 22%; left: 55%; top: 40%;">
+        </div>
+
+    </div>
+
+    <h3>Gemengde compositie</h3>
+
+    <div aria-hidden="true"
+         style="position: relative; max-width: 720px; aspect-ratio: 3 / 2; margin-inline: auto;">
+
+        <div class="hetglas"
+             data-deruit-shape="circle"
+             data-hetglas-jade="9"
+             style="position: absolute; width: 48%; left: 8%; top: 5%;">
+        </div>
+
+        <div class="hetlood"
+             data-deruit-shape="square"
+             style="position: absolute; width: 38%; left: 38%; top: 18%; --deruit-rotation: 15deg;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="11"
+             style="position: absolute; width: 65%; height: 24%; left: 18%; top: 48%;">
+        </div>
+
+        <div class="hetglas"
+             data-deruit-shape="diamond"
+             data-hetglas-jade="12"
+             style="position: absolute; width: 22%; left: 55%; top: 40%;">
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Contourcompositie</h2>
+
+    <div aria-hidden="true"
+         style="display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, minmax(24px, 1fr)); aspect-ratio: 4 / 3; max-width: 720px; margin-inline: auto;">
+
+        <div class="deruit"
+             data-hetglas-jade="13"
+             style="grid-area: 1 / 1 / 4 / 4;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="14"
+             style="grid-area: 1 / 4 / 3 / 9;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="15"
+             style="grid-area: 3 / 4 / 6 / 7;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="16"
+             style="grid-area: 3 / 7 / 7 / 9;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="17"
+             style="grid-area: 4 / 1 / 7 / 4;">
+        </div>
+
+        <div class="deruit"
+             data-hetglas-jade="18"
+             style="grid-area: 6 / 4 / 7 / 7;">
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Geneste elementen</h2>
+
+    <div class="hetglas"
+         data-hetglas-jade="19"
+         style="padding: 24px;">
+
+        <h3>hetGlas</h3>
+
+        <div class="hetlood"
+             style="padding: 24px;">
+
+            <h4>hetLood</h4>
+
+            <div class="deruit"
+                 data-hetglas-jade="20"
+                 style="padding: 24px;">
+
+                <h5>deRuit</h5>
+
+                <div class="hetglas"
+                     data-hetglas-jade="21"
+                     style="padding: 24px;">
+                    Materie binnen materie.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Praktische toepassingen</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: 24px; align-items: start;">
+
+        <article class="hetglas"
+                 data-hetglas-jade="22"
+                 style="padding: 24px;">
+
+            <h3>Een artikel</h3>
+
+            <p>
+                HetGlas kan een tekst onderscheiden van
+                zijn omgeving zonder een kader toe te voegen.
+            </p>
+
+            <a href="/diensten">Meer over onze diensten</a>
+
+        </article>
+
+        <aside class="hetlood"
+               style="padding: 24px;">
+
+            <h3>Wist u dat?</h3>
+
+            <p>
+                HetLood kan structuur aanbrengen zonder
+                de kleur van de achtergrond te veranderen.
+            </p>
+
+        </aside>
+
+        <form class="deruit"
+              data-hetglas-jade="24"
+              style="padding: 24px;">
+
+            <h3>Neem contact op</h3>
+
+            <p>
+                <label for="deruit-demo-name">Naam</label><br>
+                <input type="text"
+                       id="deruit-demo-name"
+                       name="name"
+                       autocomplete="name">
+            </p>
+
+            <p>
+                <label for="deruit-demo-email">E-mailadres</label><br>
+                <input type="email"
+                       id="deruit-demo-email"
+                       name="email"
+                       autocomplete="email">
+            </p>
+
+            <p>
+                <label for="deruit-demo-message">Bericht</label><br>
+                <textarea id="deruit-demo-message"
+                          name="message"
+                          rows="5"></textarea>
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="copy">
+                    Stuur mij een kopie.
+                </label>
+            </p>
+
+            <button type="button">Versturen</button>
+
+        </form>
+
+        <div class="deruit"
+             data-hetglas-jade="25"
+             style="padding: 24px;">
+
+            <h3>Instellingen</h3>
+
+            <p>
+                <label>
+                    <input type="checkbox" checked>
+                    Toon hetGlas
+                </label>
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" checked>
+                    Toon hetLood
+                </label>
+            </p>
+
+            <fieldset>
+                <legend>Weergave</legend>
+
+                <label>
+                    <input type="radio" name="deruit-demo-mode" checked>
+                    Licht
+                </label>
+
+                <label>
+                    <input type="radio" name="deruit-demo-mode">
+                    Donker
+                </label>
+            </fieldset>
+
+            <p>
+                <label for="deruit-demo-intensity">Intensiteit</label><br>
+                <input type="range"
+                       id="deruit-demo-intensity"
+                       min="0"
+                       max="100"
+                       value="50">
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <h2>Call to action</h2>
+
+    <div class="deruit"
+         data-hetglas-jade="26"
+         data-hetglas-diffusion="high"
+         data-hetlood-relief="high"
+         style="padding: clamp(24px, 5vw, 72px);">
+
+        <h3>Wat is uw idee?</h3>
+
+        <p>
+            Vertel ons wat u wilt bereiken.
+            We denken graag mee over de vorm én de techniek.
+        </p>
+
+        <a href="/contact">Neem contact op</a>
+
+    </div>
+</section>
+
+        </div>
+    </main>
+
+<footer class="footer-complex">
+    <a href="#top" class="top">▲</a>
+    <div class="container">
+        <div class="row">
+            <div class="col-m-1o2 col-l-1o4">
+                <div><a href="#">Privacy</a></div>
+                <div><a href="#">Voorwaarden</a></div>
+                <div><a href="#">Cookies</a></div>
+                <!--<div class="mt-24">☺ 2026 <a href="https://deidee.nl/">deidee</a></div>-->
+            </div>
+            <div class="col-m-1o2 col-l-1o4">
+                <div>tel: <a href="tel:+31624699186"><data value="0624699186">06 246 99 186</data></a></div>
+                <div>mailto: <a href="mailto:info@deidee.nl">info@deidee.nl</a></div>
+                <div>https: <a href="https://deidee.nl/">//deidee.nl/</a></div>
+            </div>
+            <div class="col-m-1o2 col-l-3o8 col-xl-1o4">
+                <dl>
+                    <dt><abbr title="Kamer van Koophandel">kvk</abbr></dt>
+                    <dd><a href="https://www.kvk.nl/orderstraat/product-kiezen/?kvknummer=273132690000">27313269</a></dd>
+                </dl>
+                <dl>
+                    <dt><abbr lang="en" title="International Bank Account Number">iban</abbr></dt>
+                    <dd><data value="NL14ABNA0413695026">NL14 ABNA0413 6950 26</data></dd>
+                </dl>
+                <dl>
+                    <dt><abbr>btw</abbr></dt>
+                    <dd>NL144413784B01</dd>
+                </dl>
+            </div>
+            <div class="col-m-1o2 col-l-1o8 col-xl-1o4">
+                <div><a href="https://www.linkedin.com/company/deidee">LinkedIn</a></div>
+                <div><a href="https://twitter.com/deideenl">Twitter</a></div>
+                <div><a href="https://www.facebook.com/deideecom">Facebook</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-SkmBfuA2hqjzEVpmnMt/LINrjop3GKWqsuLSSB3e7iBmYK7JuWw4ldmmxwD9mdm2IRTTi0OxSAfEGvgEi0i2Kw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.8.0/gsap.min.js" integrity="sha512-eP6ippJojIKXKO8EPLtsUMS+/sAGHGo1UN/38swqZa1ypfcD4I0V/ac5G3VzaHfDaklFmQLEs51lhkkVaqg60Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    "use strict";
+
+    const html = document.documentElement;
+    html.style.setProperty("--dejade", "green");
+
+    const devicePixelRatio = window.devicePixelRatio || 1;
+    html.style.setProperty("--dppx", devicePixelRatio.toString());
+    html.style.setProperty("--dp", 1 / devicePixelRatio + 'px');
+
+    document.addEventListener("DOMContentLoaded", function() {
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        window.addEventListener('resize', function() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+        });
+
+        document.onmousemove = function(e) {
+            let r = Math.round(127 * e.clientY / height);
+            let g = Math.round(((e.clientY / height) + (e.clientX / width)) / 2 * 128 + 127);
+            let b = Math.round(191 * e.clientX / width);
+            let rgb = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+
+            html.style.setProperty("--dejade", rgb);
+        };
+    });
+
+</script>
+</body>
+</html>

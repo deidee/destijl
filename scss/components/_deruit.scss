@@ -1,0 +1,250 @@
+
+@use "../desoep" as *;
+
+
+// Instellingen.
+
+$hetglas-variations: 32 !default;
+$hetglas-color: deJade(.5) !default;
+$hetglas-diffusion: 4px !default;
+
+$hetlood-color: currentColor !default;
+$hetlood-thickness: 3px !default;
+$hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
+
+
+// Gemeenschappelijke basis.
+
+@mixin deruit-base {
+  --deruit-radius: 0;
+  --deruit-rotation: 0deg;
+
+  position: relative;
+  isolation: isolate;
+}
+
+
+// Gemeenschappelijke geometrie.
+
+@mixin deruit-geometry {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: var(--deruit-radius, 0);
+  transform: rotate(var(--deruit-rotation, 0deg));
+  transform-origin: center;
+  pointer-events: none;
+}
+
+
+// hetGlas.
+// Kleur, transparantie en diffusie.
+
+@mixin hetglas {
+  --hetglas-color: #{$hetglas-color};
+  --hetglas-diffusion: #{$hetglas-diffusion};
+
+  &::before {
+    @include deruit-geometry;
+
+    z-index: -2;
+
+    background-color: var(--hetglas-color);
+
+    -webkit-backdrop-filter: blur(var(--hetglas-diffusion));
+    backdrop-filter: blur(var(--hetglas-diffusion));
+  }
+}
+
+
+// hetLood.
+// Contour, lijndikte en reliëf.
+
+@mixin hetlood {
+  --hetlood-color: #{$hetlood-color};
+  --hetlood-thickness: #{$hetlood-thickness};
+  --hetlood-shadow: #{$hetlood-shadow};
+
+  &::after {
+    @include deruit-geometry;
+
+    z-index: -1;
+
+    border: var(--hetlood-thickness) solid var(--hetlood-color);
+    filter: drop-shadow(var(--hetlood-shadow));
+  }
+}
+
+
+// deRuit.
+// De vereniging van hetGlas en hetLood.
+
+@mixin deruit {
+  @include deruit-base;
+  @include hetglas;
+  @include hetlood;
+}
+
+
+// Gemeenschappelijke basis.
+
+.hetglas,
+.hetlood,
+.deruit {
+  @include deruit-base;
+}
+
+
+// Materie.
+
+.hetglas,
+.deruit {
+  @include hetglas;
+}
+
+
+// Structuur.
+
+.hetlood,
+.deruit {
+  @include hetlood;
+}
+
+
+// Geometrie.
+
+.hetglas,
+.hetlood,
+.deruit {
+
+  &[data-deruit-shape="rectangle"] {
+    --deruit-radius: 0;
+  }
+
+  &[data-deruit-shape="square"] {
+    --deruit-radius: 0;
+    aspect-ratio: 1;
+  }
+
+  &[data-deruit-shape="circle"] {
+    --deruit-radius: 50%;
+    aspect-ratio: 1;
+  }
+
+  &[data-deruit-shape="ellipse"] {
+    --deruit-radius: 50%;
+  }
+
+  &[data-deruit-shape="capsule"] {
+    --deruit-radius: 9999px;
+  }
+
+  &[data-deruit-shape="diamond"] {
+    --deruit-radius: 0;
+    --deruit-rotation: 45deg;
+    aspect-ratio: 1;
+  }
+}
+
+
+// Diffusie.
+
+.hetglas,
+.deruit {
+
+  &[data-hetglas-diffusion="none"] {
+    --hetglas-diffusion: 0px;
+  }
+
+  &[data-hetglas-diffusion="low"] {
+    --hetglas-diffusion: 2px;
+  }
+
+  &[data-hetglas-diffusion="normal"] {
+    --hetglas-diffusion: #{$hetglas-diffusion};
+  }
+
+  &[data-hetglas-diffusion="high"] {
+    --hetglas-diffusion: 8px;
+  }
+}
+
+
+// Reliëf.
+
+.hetlood,
+.deruit {
+
+  &[data-hetlood-relief="none"] {
+    --hetlood-shadow: 0 0 0 transparent;
+  }
+
+  &[data-hetlood-relief="low"] {
+    --hetlood-shadow: .3px .5px .6px rgb(0 0 0 / 20%);
+  }
+
+  &[data-hetlood-relief="normal"] {
+    --hetlood-shadow: #{$hetlood-shadow};
+  }
+
+  &[data-hetlood-relief="high"] {
+    --hetlood-shadow: 1.5px 2.5px 2px rgb(0 0 0 / 35%);
+  }
+}
+
+
+// Kleurvariaties.
+
+@for $i from 1 through $hetglas-variations {
+
+  $color: deJade(.5);
+
+  .hetglas[data-hetglas-jade="#{$i}"],
+  .deruit[data-hetglas-jade="#{$i}"] {
+    --hetglas-color: #{$color};
+  }
+}
+
+
+// Toegankelijkheid.
+// Verminderde transparantie.
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .hetglas,
+  .deruit {
+    &,
+    &[data-hetglas-jade],
+    &[data-hetglas-diffusion] {
+      --hetglas-color: Canvas;
+      --hetglas-diffusion: 0px;
+    }
+  }
+}
+
+
+// Toegankelijkheid.
+// Geforceerde kleuren.
+
+@media (forced-colors: active) {
+
+  .hetglas,
+  .deruit {
+    &,
+    &[data-hetglas-jade],
+    &[data-hetglas-diffusion] {
+      --hetglas-color: Canvas;
+      --hetglas-diffusion: 0px;
+    }
+  }
+
+  .hetlood,
+  .deruit {
+    &,
+    &[data-hetlood-relief] {
+      --hetlood-color: CanvasText;
+      --hetlood-shadow: 0 0 0 transparent;
+    }
+  }
+}
