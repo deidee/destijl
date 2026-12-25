@@ -1,18 +1,18 @@
 @charset "UTF-8";
 :root {
-  --dejade: rgb(13, 155, 29);
-  --dejade-deselectie: rgba(104, 139, 18, 0.5);
-  --dejade-degyro: rgb(13, 155, 29);
-  --dejade-deklik: rgb(13, 155, 29);
-  --dejade-demuis: rgb(13, 155, 29);
-  --dejade-deplek: rgb(13, 155, 29);
-  --dejade-depuls: rgb(13, 155, 29);
-  --dejade-derand: rgb(13, 155, 29);
-  --dejade-detijd: rgb(13, 155, 29);
+  --dejade: rgb(71, 190, 125);
+  --dejade-deselectie: rgba(69, 245, 44, 0.5);
+  --dejade-degyro: rgb(71, 190, 125);
+  --dejade-deklik: rgb(71, 190, 125);
+  --dejade-demuis: rgb(71, 190, 125);
+  --dejade-deplek: rgb(71, 190, 125);
+  --dejade-depuls: rgb(71, 190, 125);
+  --dejade-derand: rgb(71, 190, 125);
+  --dejade-detijd: rgb(71, 190, 125);
 }
 
 .bg-dejade {
-  background-color: rgb(13, 155, 29);
+  background-color: rgb(71, 190, 125);
   background-color: var(--dejade);
 }
 .bg-dejade.js-degyro, .bg-dejade[data-degyro] {
@@ -38,7 +38,7 @@
 }
 
 .border-dejade {
-  border-color: rgb(13, 155, 29);
+  border-color: rgb(71, 190, 125);
   border-color: var(--dejade);
 }
 .border-dejade.js-degyro, .border-dejade[data-degyro] {
@@ -64,7 +64,7 @@
 }
 
 .fill-dejade {
-  fill: rgb(13, 155, 29);
+  fill: rgb(71, 190, 125);
   fill: var(--dejade);
 }
 .fill-dejade.js-degyro, .fill-dejade[data-degyro] {
@@ -90,7 +90,7 @@
 }
 
 .stroke-dejade {
-  stroke: rgb(13, 155, 29);
+  stroke: rgb(71, 190, 125);
   stroke: var(--dejade);
 }
 .stroke-dejade.js-degyro, .stroke-dejade[data-degyro] {
@@ -116,7 +116,7 @@
 }
 
 .text-dejade {
-  color: rgb(13, 155, 29);
+  color: rgb(71, 190, 125);
   color: var(--dejade);
 }
 .text-dejade.js-degyro, .text-dejade[data-degyro] {
@@ -4689,8 +4689,8 @@
 }
 
 .alert {
-  background-color: rgba(22, 143, 71, 0.5);
-  border: 0.0625rem solid rgb(73, 218, 65);
+  background-color: rgba(105, 139, 152, 0.5);
+  border: 0.0625rem solid rgb(22, 163, 167);
   margin-bottom: 1.5rem;
   padding: 0.6875rem;
 }
@@ -4756,7 +4756,7 @@ html {
   background-color: rgba(0, 0, 0, 0.875);
 }
 .bg--dejade {
-  background-color: rgb(13, 155, 29);
+  background-color: rgb(71, 190, 125);
   background-color: var(--dejade);
   color: #fff;
 }
@@ -5738,7 +5738,7 @@ input[type=file], input[type=color], input[type=range], input[type=checkbox],
 input[type=radio], textarea, select, input[type=date], input[type=datetime-local], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week], input:not([type]) {
   --input-background: #fff;
   --input-color: #000;
-  --input-accent: rgb(69, 147, 77);
+  --input-accent: rgb(3, 201, 19);
   --input-contour: 3px;
   --input-height: 3rem;
   --input-line-height: 1.5rem;
@@ -6075,7 +6075,7 @@ progress {
   display: block;
   inline-size: 100%;
   block-size: 1.5rem;
-  accent-color: rgb(69, 147, 77);
+  accent-color: rgb(3, 201, 19);
 }
 
 .input-shell {
@@ -6108,12 +6108,12 @@ progress {
 
 a {
   background-color: transparent;
-  color: rgb(13, 155, 29);
+  color: rgb(71, 190, 125);
   color: var(--dejade);
   position: relative;
 }
 a:hover {
-  color: rgb(100, 144, 97);
+  color: rgb(29, 192, 126);
 }
 a[aria-current] {
   color: var(--contrast);
@@ -7418,7 +7418,7 @@ sub, sup {
 
 .hetglas,
 .deruit {
-  --hetglas-color: rgba(63, 248, 118, 0.5);
+  --hetglas-color: rgba(19, 174, 71, 0.5);
   --hetglas-diffusion: 4px;
 }
 .hetglas::before,
@@ -7495,7 +7495,7 @@ sub, sup {
 
 .hetglas[data-hetglas-material=jade],
 .deruit[data-hetglas-material=jade] {
-  --hetglas-color: rgba(63, 248, 118, 0.5);
+  --hetglas-color: rgba(19, 174, 71, 0.5);
   --hetglas-diffusion: 4px;
 }
 .hetglas[data-hetglas-material=clear],
@@ -7552,224 +7552,224 @@ sub, sup {
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="1"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(45, 247, 127, 0.5);
+  --hetglas-color: rgba(10, 161, 106, 0.5);
 }
 
 .hetglas[data-hetglas-jade="2"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="2"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(121, 171, 33, 0.5);
+  --hetglas-color: rgba(69, 223, 50, 0.5);
 }
 
 .hetglas[data-hetglas-jade="3"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="3"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(112, 210, 59, 0.5);
+  --hetglas-color: rgba(64, 183, 10, 0.5);
 }
 
 .hetglas[data-hetglas-jade="4"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="4"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(56, 231, 166, 0.5);
+  --hetglas-color: rgba(49, 240, 131, 0.5);
 }
 
 .hetglas[data-hetglas-jade="5"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="5"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(63, 202, 156, 0.5);
+  --hetglas-color: rgba(99, 148, 40, 0.5);
 }
 
 .hetglas[data-hetglas-jade="6"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="6"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(89, 226, 135, 0.5);
+  --hetglas-color: rgba(22, 170, 11, 0.5);
 }
 
 .hetglas[data-hetglas-jade="7"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="7"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(37, 188, 155, 0.5);
+  --hetglas-color: rgba(68, 252, 4, 0.5);
 }
 
 .hetglas[data-hetglas-jade="8"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="8"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(35, 132, 169, 0.5);
+  --hetglas-color: rgba(74, 221, 99, 0.5);
 }
 
 .hetglas[data-hetglas-jade="9"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="9"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(16, 223, 166, 0.5);
+  --hetglas-color: rgba(68, 248, 130, 0.5);
 }
 
 .hetglas[data-hetglas-jade="10"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="10"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(103, 165, 81, 0.5);
+  --hetglas-color: rgba(3, 131, 165, 0.5);
 }
 
 .hetglas[data-hetglas-jade="11"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="11"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(67, 203, 62, 0.5);
+  --hetglas-color: rgba(23, 174, 13, 0.5);
 }
 
 .hetglas[data-hetglas-jade="12"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="12"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(102, 153, 31, 0.5);
+  --hetglas-color: rgba(5, 190, 79, 0.5);
 }
 
 .hetglas[data-hetglas-jade="13"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="13"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(54, 212, 38, 0.5);
+  --hetglas-color: rgba(17, 180, 128, 0.5);
 }
 
 .hetglas[data-hetglas-jade="14"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="14"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(74, 190, 154, 0.5);
+  --hetglas-color: rgba(12, 190, 47, 0.5);
 }
 
 .hetglas[data-hetglas-jade="15"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="15"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(28, 130, 122, 0.5);
+  --hetglas-color: rgba(97, 141, 128, 0.5);
 }
 
 .hetglas[data-hetglas-jade="16"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="16"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(102, 162, 76, 0.5);
+  --hetglas-color: rgba(19, 183, 61, 0.5);
 }
 
 .hetglas[data-hetglas-jade="17"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="17"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(89, 250, 6, 0.5);
+  --hetglas-color: rgba(120, 224, 130, 0.5);
 }
 
 .hetglas[data-hetglas-jade="18"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="18"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(87, 151, 25, 0.5);
+  --hetglas-color: rgba(16, 236, 11, 0.5);
 }
 
 .hetglas[data-hetglas-jade="19"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="19"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(23, 171, 188, 0.5);
+  --hetglas-color: rgba(39, 232, 181, 0.5);
 }
 
 .hetglas[data-hetglas-jade="20"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="20"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(114, 207, 59, 0.5);
+  --hetglas-color: rgba(91, 248, 148, 0.5);
 }
 
 .hetglas[data-hetglas-jade="21"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="21"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(64, 238, 84, 0.5);
+  --hetglas-color: rgba(88, 133, 31, 0.5);
 }
 
 .hetglas[data-hetglas-jade="22"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="22"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(51, 208, 148, 0.5);
+  --hetglas-color: rgba(101, 224, 28, 0.5);
 }
 
 .hetglas[data-hetglas-jade="23"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="23"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(25, 176, 95, 0.5);
+  --hetglas-color: rgba(55, 194, 152, 0.5);
 }
 
 .hetglas[data-hetglas-jade="24"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="24"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(124, 164, 102, 0.5);
+  --hetglas-color: rgba(76, 174, 122, 0.5);
 }
 
 .hetglas[data-hetglas-jade="25"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="25"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(2, 165, 169, 0.5);
+  --hetglas-color: rgba(97, 172, 111, 0.5);
 }
 
 .hetglas[data-hetglas-jade="26"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="26"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(59, 236, 124, 0.5);
+  --hetglas-color: rgba(83, 224, 52, 0.5);
 }
 
 .hetglas[data-hetglas-jade="27"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="27"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(1, 195, 31, 0.5);
+  --hetglas-color: rgba(44, 158, 157, 0.5);
 }
 
 .hetglas[data-hetglas-jade="28"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="28"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(127, 154, 6, 0.5);
+  --hetglas-color: rgba(35, 137, 51, 0.5);
 }
 
 .hetglas[data-hetglas-jade="29"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="29"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(127, 199, 101, 0.5);
+  --hetglas-color: rgba(19, 176, 84, 0.5);
 }
 
 .hetglas[data-hetglas-jade="30"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="30"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(107, 160, 62, 0.5);
+  --hetglas-color: rgba(72, 156, 111, 0.5);
 }
 
 .hetglas[data-hetglas-jade="31"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="31"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(97, 198, 25, 0.5);
+  --hetglas-color: rgba(51, 177, 148, 0.5);
 }
 
 .hetglas[data-hetglas-jade="32"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]),
 .deruit[data-hetglas-jade="32"]:where(:not([data-hetglas-material]),
 [data-hetglas-material=jade]) {
-  --hetglas-color: rgba(96, 223, 102, 0.5);
+  --hetglas-color: rgba(114, 173, 45, 0.5);
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -7970,6 +7970,33 @@ sub, sup {
   }
 }
 
+.hetpaneel {
+  --hetpaneel-inset: 1.5rem;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--hetpaneel-inset);
+}
+
+.hetpaneel[data-hetpaneel-inset=none] {
+  --hetpaneel-inset: 0;
+}
+.hetpaneel[data-hetpaneel-inset=compact] {
+  --hetpaneel-inset: 0.75rem;
+}
+.hetpaneel[data-hetpaneel-inset=normal] {
+  --hetpaneel-inset: 1.5rem;
+}
+.hetpaneel[data-hetpaneel-inset=large] {
+  --hetpaneel-inset: 3rem;
+}
+.hetpaneel[data-hetpaneel-inset=extra] {
+  --hetpaneel-inset: 4.5rem;
+}
+
+.hetloodnet > .hetpaneel {
+  padding: var(--hetpaneel-inset);
+}
+
 .workspace {
   box-shadow: inset 0 0 0.75rem rgba(0, 0, 0, 0.25);
   flex-grow: 1;
@@ -8079,88 +8106,88 @@ html.begrippen .index li {
   text-align: center;
 }
 html.begrippen .index li:nth-of-type(1) a:not(:hover) {
-  background-color: rgba(92, 230, 150, 0.5);
+  background-color: rgba(53, 139, 79, 0.5);
 }
 html.begrippen .index li:nth-of-type(2) a:not(:hover) {
-  background-color: rgba(14, 247, 174, 0.5);
+  background-color: rgba(7, 246, 135, 0.5);
 }
 html.begrippen .index li:nth-of-type(3) a:not(:hover) {
-  background-color: rgba(18, 246, 38, 0.5);
+  background-color: rgba(85, 209, 84, 0.5);
 }
 html.begrippen .index li:nth-of-type(4) a:not(:hover) {
-  background-color: rgba(52, 181, 132, 0.5);
+  background-color: rgba(15, 219, 8, 0.5);
 }
 html.begrippen .index li:nth-of-type(5) a:not(:hover) {
-  background-color: rgba(74, 136, 96, 0.5);
+  background-color: rgba(54, 224, 165, 0.5);
 }
 html.begrippen .index li:nth-of-type(6) a:not(:hover) {
-  background-color: rgba(52, 164, 125, 0.5);
+  background-color: rgba(14, 225, 62, 0.5);
 }
 html.begrippen .index li:nth-of-type(7) a:not(:hover) {
-  background-color: rgba(104, 211, 82, 0.5);
+  background-color: rgba(18, 147, 65, 0.5);
 }
 html.begrippen .index li:nth-of-type(8) a:not(:hover) {
-  background-color: rgba(96, 233, 135, 0.5);
+  background-color: rgba(13, 199, 69, 0.5);
 }
 html.begrippen .index li:nth-of-type(9) a:not(:hover) {
-  background-color: rgba(75, 169, 87, 0.5);
+  background-color: rgba(106, 248, 106, 0.5);
 }
 html.begrippen .index li:nth-of-type(10) a:not(:hover) {
-  background-color: rgba(60, 230, 31, 0.5);
+  background-color: rgba(14, 134, 97, 0.5);
 }
 html.begrippen .index li:nth-of-type(11) a:not(:hover) {
-  background-color: rgba(102, 155, 116, 0.5);
+  background-color: rgba(53, 222, 118, 0.5);
 }
 html.begrippen .index li:nth-of-type(12) a:not(:hover) {
-  background-color: rgba(47, 148, 178, 0.5);
+  background-color: rgba(57, 220, 141, 0.5);
 }
 html.begrippen .index li:nth-of-type(13) a:not(:hover) {
-  background-color: rgba(119, 160, 59, 0.5);
+  background-color: rgba(15, 217, 182, 0.5);
 }
 html.begrippen .index li:nth-of-type(14) a:not(:hover) {
-  background-color: rgba(70, 155, 67, 0.5);
+  background-color: rgba(29, 132, 45, 0.5);
 }
 html.begrippen .index li:nth-of-type(15) a:not(:hover) {
-  background-color: rgba(90, 232, 39, 0.5);
+  background-color: rgba(16, 214, 105, 0.5);
 }
 html.begrippen .index li:nth-of-type(16) a:not(:hover) {
-  background-color: rgba(80, 146, 23, 0.5);
+  background-color: rgba(50, 168, 186, 0.5);
 }
 html.begrippen .index li:nth-of-type(17) a:not(:hover) {
-  background-color: rgba(90, 149, 28, 0.5);
+  background-color: rgba(69, 213, 171, 0.5);
 }
 html.begrippen .index li:nth-of-type(18) a:not(:hover) {
-  background-color: rgba(112, 203, 88, 0.5);
+  background-color: rgba(69, 212, 76, 0.5);
 }
 html.begrippen .index li:nth-of-type(19) a:not(:hover) {
-  background-color: rgba(121, 137, 86, 0.5);
+  background-color: rgba(123, 136, 76, 0.5);
 }
 html.begrippen .index li:nth-of-type(20) a:not(:hover) {
-  background-color: rgba(73, 131, 145, 0.5);
+  background-color: rgba(76, 175, 118, 0.5);
 }
 html.begrippen .index li:nth-of-type(21) a:not(:hover) {
-  background-color: rgba(5, 229, 89, 0.5);
+  background-color: rgba(54, 172, 49, 0.5);
 }
 html.begrippen .index li:nth-of-type(22) a:not(:hover) {
-  background-color: rgba(89, 188, 69, 0.5);
+  background-color: rgba(20, 220, 29, 0.5);
 }
 html.begrippen .index li:nth-of-type(23) a:not(:hover) {
-  background-color: rgba(59, 227, 96, 0.5);
+  background-color: rgba(40, 139, 127, 0.5);
 }
 html.begrippen .index li:nth-of-type(24) a:not(:hover) {
-  background-color: rgba(90, 226, 26, 0.5);
+  background-color: rgba(20, 209, 161, 0.5);
 }
 html.begrippen .index li:nth-of-type(25) a:not(:hover) {
-  background-color: rgba(66, 236, 65, 0.5);
+  background-color: rgba(66, 131, 58, 0.5);
 }
 html.begrippen .index li:nth-of-type(26) a:not(:hover) {
-  background-color: rgba(27, 215, 158, 0.5);
+  background-color: rgba(76, 208, 181, 0.5);
 }
 html.begrippen .index li:nth-of-type(27) a:not(:hover) {
-  background-color: rgba(44, 179, 58, 0.5);
+  background-color: rgba(38, 242, 121, 0.5);
 }
 html.begrippen .index a {
-  background-color: rgb(100, 211, 18);
+  background-color: rgb(61, 131, 33);
   border: 0.25rem solid rgba(0, 0, 0, 0.875);
   color: #fff;
   display: block;
@@ -8264,13 +8291,13 @@ html.ontwerp[data-ontwerp=dutch] svg.circle {
   fill: #171611;
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.triangle {
-  fill: rgb(48, 232, 165);
+  fill: rgb(121, 183, 5);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.square {
-  fill: rgb(101, 196, 191);
+  fill: rgb(55, 229, 65);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.circle {
-  fill: rgb(105, 238, 172);
+  fill: rgb(65, 187, 10);
 }
 html.ontwerp[data-ontwerp=interactie] svg.triangle {
   fill: var(--dejade-demuis);
@@ -8376,7 +8403,7 @@ html.vragen .question {
 }
 
 .deiris {
-  --deiris: conic-gradient(rgba(95, 247, 43, 0.5), rgba(124, 254, 134, 0.5), rgba(56, 175, 183, 0.5), rgba(95, 247, 43, 0.5));
+  --deiris: conic-gradient(rgba(61, 199, 43, 0.5), rgba(87, 161, 112, 0.5), rgba(98, 157, 84, 0.5), rgba(61, 199, 43, 0.5));
   background: var(--deiris);
   border: 0.25rem solid #000;
   border-radius: 50%;
