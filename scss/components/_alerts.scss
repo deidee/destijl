@@ -1,34 +1,132 @@
 
 @use "../desoep" as *;
+@use "deruit" as *;
+@use "hetpaneel" as *;
+@use "status" as *;
 
-.alert {
-  background-color: deJade(.5);
-  border: de-rem(1px) solid deJade();
-  margin-bottom: 1.5rem;
-  padding: de-rem(11px);
 
-  // Discuss a tiny (technical) detail.
-  // TODO: Consider adding to meta data profile.
-  &-bikeshed {
+// Instellingen.
 
-  }
+$alert-inset: de-rem(12px) !default;
+$alert-margin: de-rem(24px) !default;
+$alert-diffusion: 4px !default;
 
-  // Organisation using its own product. (See https://en.wikipedia.org/wiki/Eating_your_own_dog_food.)
-  // TODO: Consider adding to meta data profile.
-  &-dogfood {
 
-  }
+// Gemeenschappelijke basis.
 
-  &-error {
-    //
-  }
+@mixin alert {
+  @include deruit;
+  @include hetpaneel;
 
-  &-success {
-    //
-  }
+  --hetpaneel-inset: #{$alert-inset};
+  --hetglas-color: var(--status-glass, #{$hetglas-color});
+  --hetglas-diffusion: #{$alert-diffusion};
 
-  &-warning {
-    //
+  margin-block-end: $alert-margin;
+}
+
+
+// Component.
+// Ondersteunt zowel zelfstandige varianten als
+// combinaties met de algemene alertklasse.
+
+.alert,
+.alert-neutral,
+.alert-info,
+.alert-success,
+.alert-warning,
+.alert-error,
+.alert-bikeshed,
+.alert-dogfood {
+  @include alert;
+}
+
+
+// Semantische varianten.
+
+@each $name, $color in $statuses {
+
+  .alert-#{$name},
+  .alert[data-status="#{$name}"] {
+    @include status($color);
   }
 }
 
+
+// Bijzondere varianten.
+
+.alert-bikeshed {
+  // Discussie over een klein (technisch) detail.
+  @include status($status-neutral);
+}
+
+.alert-dogfood {
+  // Gebruik van het eigen product.
+  --hetglas-color: #{$hetglas-color};
+}
+
+
+// Inhoud.
+
+.alert,
+.alert-neutral,
+.alert-info,
+.alert-success,
+.alert-warning,
+.alert-error,
+.alert-bikeshed,
+.alert-dogfood {
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+
+// Toegankelijkheid.
+// Verminderde transparantie.
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .alert,
+  .alert-neutral,
+  .alert-info,
+  .alert-success,
+  .alert-warning,
+  .alert-error,
+  .alert-bikeshed,
+  .alert-dogfood {
+    --hetglas-color: Canvas !important;
+    --hetglas-diffusion: 0px !important;
+  }
+}
+
+
+// Toegankelijkheid.
+// Geforceerde kleuren.
+
+@media (forced-colors: active) {
+
+  .alert,
+  .alert-neutral,
+  .alert-info,
+  .alert-success,
+  .alert-warning,
+  .alert-error,
+  .alert-bikeshed,
+  .alert-dogfood {
+    --hetglas-color: Canvas !important;
+    --hetglas-diffusion: 0px !important;
+    --hetlood-color: CanvasText !important;
+    --hetlood-shadow: 0 0 0 transparent !important;
+  }
+}

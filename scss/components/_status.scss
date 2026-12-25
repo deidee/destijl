@@ -1,0 +1,42 @@
+
+@use "../desoep" as *;
+
+
+// Semantische kleuren.
+
+$status-neutral: #808080 !default;
+$status-info: #408edc !default;
+$status-success: #269e55 !default;
+$status-warning: #e5b72c !default;
+$status-error: #d84040 !default;
+
+$status-opacity: .25 !default;
+
+
+// Semantisch palet.
+
+$statuses: (
+        "neutral": $status-neutral,
+        "info": $status-info,
+        "success": $status-success,
+        "warning": $status-warning,
+        "error": $status-error
+) !default;
+
+
+// Semantische eigenschappen.
+
+@mixin status($color: $status-neutral) {
+  --status-color: #{$color};
+  --status-glass: #{rgba($color, $status-opacity)};
+}
+
+
+// Publieke interface.
+
+@each $name, $color in $statuses {
+
+  [data-status="#{$name}"] {
+    @include status($color);
+  }
+}
