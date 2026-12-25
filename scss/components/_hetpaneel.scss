@@ -1,0 +1,64 @@
+
+@use "../desoep" as *;
+
+
+// Instellingen.
+
+$hetpaneel-inset: de-rem(24px) !default;
+
+
+// hetPaneel.
+// Binnenruimte voor inhoud, onafhankelijk van
+// materie, structuur en geometrie.
+
+@mixin hetpaneel {
+  --hetpaneel-inset: #{$hetpaneel-inset};
+
+  box-sizing: border-box;
+
+  min-inline-size: 0;
+
+  padding: var(--hetpaneel-inset);
+}
+
+
+// Component.
+
+.hetpaneel {
+  @include hetpaneel;
+}
+
+
+// Binnenruimte.
+
+.hetpaneel {
+
+  &[data-hetpaneel-inset="none"] {
+    --hetpaneel-inset: 0;
+  }
+
+  &[data-hetpaneel-inset="compact"] {
+    --hetpaneel-inset: #{de-rem(12px)};
+  }
+
+  &[data-hetpaneel-inset="normal"] {
+    --hetpaneel-inset: #{$hetpaneel-inset};
+  }
+
+  &[data-hetpaneel-inset="large"] {
+    --hetpaneel-inset: #{de-rem(48px)};
+  }
+
+  &[data-hetpaneel-inset="extra"] {
+    --hetpaneel-inset: #{de-rem(72px)};
+  }
+}
+
+
+// Integratie met hetLoodnet.
+// Expliciete paneelinstellingen krijgen voorrang
+// op de standaardbinnenruimte van het loodnet.
+
+.hetloodnet > .hetpaneel {
+  padding: var(--hetpaneel-inset);
+}
