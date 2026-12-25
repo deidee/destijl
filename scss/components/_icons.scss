@@ -32,3 +32,38 @@ $icon-thickness: 3px !default;
 @media (prefers-reduced-motion: reduce) {
   .icon[data-icon-state="loading"] { animation: none; }
 }
+
+// Netwerk.
+
+.icon-network {
+  fill: currentColor;
+  stroke: none;
+
+  rect {
+    transition:
+            fill $transition-duration $transition-timing-function;
+  }
+}
+
+@for $i from 1 through 9 {
+  $color: deJade();
+
+  a:is(:hover, :focus-visible) .icon-network {
+    rect:nth-of-type(#{$i}) {
+      fill: $color;
+      transition-delay: ($i - 1) * 12ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-network rect {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  a:is(:hover, :focus-visible) .icon-network rect {
+    fill: currentColor;
+  }
+}

@@ -1,17 +1,41 @@
+
 <header class="py-12">
     <div class="container">
         <div class="row py-12">
             <div class="col-s-3o4">
-                {% block menu %}
-                    <div class="flex-row flex-wrap">
-                        {% for key, value in nav %}
-                            <a{% if key == current %} aria-current="page"{% endif %} class="mr-12" href="./demo-{{ key }}.html">{{ value }}</a>
-                        {% endfor %}
-                    </div>
-                {% endblock %}
+                <nav>
+                    {% block menu %}
+                        <ul>
+                            {% for key, value in nav %}
+                                <li><a{% if key == current %} aria-current="page"{% endif %} class="mr-12" href="./demo-{{ key }}.html">{{ value }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% endblock %}
+                </nav>
             </div>
             <div class="col-s-1o4">
                 <div class="text-right">
+                    <a href="https://deidee.com/" hreflang="en" title="English" lang="en"><abbr>en</abbr></a>
+                    <a class="network-link"
+                       href="https://deidee.net/"
+                       aria-label="Het deidee-netwerk"
+                       title="Het deidee-netwerk">
+                        <svg class="icon icon-network"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true"
+                             focusable="false">
+
+                            {% for y in 0..2 %}
+                                {% for x in 0..2 %}
+                                    <rect x="{{ 2 + x * 7 }}"
+                                          y="{{ 2 + y * 7 }}"
+                                          width="6"
+                                          height="6"/>
+                                {% endfor %}
+                            {% endfor %}
+
+                        </svg>
+                    </a>
                     <div class="quicksearch">
                         <label><input type="search" name="q"></label>
                         <a href="#"><i class="fas fa-search"></i></a>
