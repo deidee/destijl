@@ -1,0 +1,134 @@
+
+@use "../desoep" as *;
+
+
+// Instellingen.
+
+$collection-gap: de-rem(24px) !default;
+$collection-min-width: 16rem !default;
+
+
+// Collectie.
+
+.collection {
+  --collection-gap: #{$collection-gap};
+  --collection-min-width: #{$collection-min-width};
+
+  display: grid;
+  gap: var(--collection-gap);
+
+  grid-template-columns: minmax(0, 1fr);
+
+  margin-block: 1.5rem;
+  padding: 0;
+
+  list-style: none;
+
+  > * {
+    min-inline-size: 0;
+    margin: 0;
+  }
+}
+
+
+// Lijst.
+
+.collection[data-collection-layout="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+// Compacte lijst.
+
+.collection[data-collection-layout="compact"] {
+  --collection-gap: 0;
+
+  > * {
+    box-shadow: inset 0 -1px 0
+    color-mix(in srgb, currentColor 25%, transparent);
+  }
+}
+
+
+// Raster.
+
+.collection[data-collection-layout="grid"] {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+            min(100%, var(--collection-min-width)),
+            1fr
+    )
+  );
+}
+
+
+// Tussenruimte.
+
+.collection {
+
+  &[data-collection-gap="none"] {
+    --collection-gap: 0;
+  }
+
+  &[data-collection-gap="compact"] {
+    --collection-gap: .75rem;
+  }
+
+  &[data-collection-gap="normal"] {
+    --collection-gap: 1.5rem;
+  }
+
+  &[data-collection-gap="large"] {
+    --collection-gap: 3rem;
+  }
+}
+
+
+// Samenstelling met hetLoodnet.
+
+.collection.hetloodnet {
+  gap: var(--hetloodnet-gap);
+}
+
+
+// Inhoud van een collectie-item.
+
+.collection-item {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+
+  min-inline-size: 0;
+}
+
+.collection-item-content {
+  flex: 1;
+  min-inline-size: 0;
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.collection-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+
+// Toegankelijkheid.
+
+@media (forced-colors: active) {
+  .collection[data-collection-layout="compact"] > * {
+    box-shadow: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
