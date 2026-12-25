@@ -1,0 +1,44 @@
+<section id="iconenstudie">
+    <h2>Interface-iconen</h2>
+    <p>Een geometrische familie met een vaste lijndikte.</p>
+    <label for="icon-size">Afmetingen</label>
+    <select id="icon-size">
+        <option value="24">24 px</option>
+        <option value="36">36 px</option>
+        <option value="48">48 px</option>
+        <option value="72">72 px</option>
+    </select>
+    <label for="icon-thickness">Lijndikte</label>
+    <input id="icon-thickness" type="range" min="1" max="4" step="0.5" value="3">
+    <output id="icon-thickness-value" for="icon-thickness">3 px</output>
+    <label><input id="icon-grid" type="checkbox"> Constructieraster</label>
+    <div id="icon-catalogue" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:1.5rem;">
+        {% for icon in icons %}
+            <figure class="hetpaneel" style="margin:0;text-align:center;">
+                <div class="icon-study" style="display:grid;place-items:center;min-height:5rem;">
+                    {{ icon.svg|raw }}
+                </div>
+                <figcaption><code>{{ icon.name }}</code></figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+</section>
+<script>
+(function () {
+    const catalogue = document.getElementById('icon-catalogue');
+    const size = document.getElementById('icon-size');
+    const thickness = document.getElementById('icon-thickness');
+    const grid = document.getElementById('icon-grid');
+    function update() {
+        catalogue.querySelectorAll('svg.icon').forEach(svg => {
+            svg.style.setProperty('--icon-size', size.value + 'px');
+            svg.style.setProperty('--icon-thickness', thickness.value + 'px');
+            svg.style.backgroundImage = grid.checked ? 'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)' : 'none';
+            svg.style.backgroundSize = '12.5% 12.5%';
+        });
+        document.getElementById('icon-thickness-value').textContent = thickness.value + ' px';
+    }
+    [size, thickness, grid].forEach(control => control.addEventListener('input', update));
+    update();
+}());
+</script>

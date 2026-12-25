@@ -2,6 +2,8 @@
 'use strict';
 
 const gulp = require('gulp');
+const fs = require('fs');
+const path = require('path');
 const header = require('gulp-header');
 const rename = require('gulp-rename');
 const gulpSass = require('gulp-sass')(require('sass'));
@@ -40,9 +42,38 @@ gulp.task('sass:watch', function () {
     return gulp.watch('./scss/**/*.scss', gulp.series('sass'));
 });
 
+// Interface-iconen.
+const iconDirectory = path.join(__dirname, 'icons');
+
+function readIcons() {
+    return fs.readdirSync(iconDirectory)
+        .filter(name => name.endsWith('.svg'))
+        .sort()
+        .map(name => ({
+            name: path.basename(name, '.svg'),
+            svg: fs.readFileSync(path.join(iconDirectory, name), 'utf8')
+                .replace('<svg ', '<svg class="icon" aria-hidden="true" ')
+        }));
+}
+
+gulp.task('icons:demo', function () {
+    return gulp.src('./icons/**/*.svg').pipe(gulp.dest('./demo/icons'));
+});
+
+gulp.task('icons:dist', function () {
+    return gulp.src('./icons/**/*.svg').pipe(gulp.dest('./dist/icons'));
+});
+
+gulp.task('icons', gulp.parallel('icons:demo', 'icons:dist'));
+
+gulp.task('icons:watch', function () {
+    return gulp.watch('./icons/**/*.svg', gulp.series('icons', 'twig'));
+});
+
 gulp.task('twig', function () {
     return gulp.src(['./templates/[^_]*.twig', '!templates'])
         .pipe(twig({extname: false, data: {
+                icons: readIcons(),
                 link: {
                     a22b: "https://alexanderchristiaanjacob.com/",
                     deidee: "https://deidee.nl/",
@@ -167,4 +198,4 @@ gulp.task('twig', function () {
         .pipe(gulp.dest('demo'));
 });
 
-gulp.task('default', gulp.series('sass', 'twig'));
+gulp.task('default', gulp.series(gulp.parallel('sass', 'icons'), 'twig'));
