@@ -56,103 +56,1788 @@
 </div>
 
 
-<main>
-    <div class="container">
-        <div class="row">
-            <div class="col">
+
+    
+
+    <main>
+        <div class="container">
+
+            <section>
+                <h2>Standaardtabel</h2>
+
+                <p>
+                    Een tabel zonder aanvullende klassen of attributen.
+                </p>
+
                 <table>
-                    <colgroup>
-                        <col>
-                        <col>
-                        <col>
-                        <col>
-                        <col>
-                    </colgroup>
                     <thead>
                     <tr>
-                        <th>Naam</th>
-                        <th>Aanbieder</th>
-                        <th>Doel</th>
-                        <th>Vervaldatum</th>
-                        <th>Type</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Domein</th>
+                        <th scope="col">Aantal</th>
+                        <th scope="col">Status</th>
                     </tr>
                     </thead>
-                    <tbody id="noodzakelijk">
-                    <tr>
-                        <td><code>__cfduid</code></td>
-                        <td>
-                            <ul class="unstyled" lang="en" translate="no">
-                                <li><code>allrgb.com</code></li>
-                                <li><code>deidee.com</code></li>
-                                <li><code>netplasticism.com</code></li>
-                            </ul>
-                        </td>
-                        <td><p>Gebruikt door het inhoudsnetwerk, <cite lang="en" translate="no">Cloudflare</cite>, om vertrouwd webverkeer te identificeren.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-
-                    <tr>
-                        <td><code>CAKEPHP</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Houdt gebruikersstatussen over paginabezoeken bij.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-
-                    <tr>
-                        <td><code>csrfToken</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Helpt <dfn lang="en" translate="no">Cross-Site Request Forgery</dfn> (<abbr>csrf</abbr>)-aanvallen te voorkomen.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    </tbody>
-
-                    <tbody id="statistieken">
-                    <tr>
-                        <td><code>_ga</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Registreert een uniek <abbr>id</abbr> die wordt gebruikt om statistische gegevens te genereren over hoe de bezoeker de website gebruikt.</p></td>
-                        <td>2 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>_gat</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Gebruikt door <cite lang="en" translate="no">Google Analytics</cite> om verzoeksnelheid te vertragen.</p></td>
-                        <td>Sessie</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>_gid</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Registreert een uniek <abbr>id</abbr> die wordt gebruikt om statistische gegevens te genereren over hoe de bezoeker de website gebruikt.</p></td>
-                        <td>Sessie</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>collect</code></td>
-                        <td><code>google-analytics.com</code></td>
-                        <td><p>Gebruikt om gegevens naar <cite lang="en" translate="no">Google Analytics</cite> te verzenden over het apparaat en het gedrag van de bezoeker. Traceert de bezoeker op verschillende apparaten en marketingkanalen.</p></td>
-                        <td>Sessie</td>
-                        <td>Pixel</td>
-                    </tr>
-
-                    <tr>
-                        <td><code>p.gif</code></td>
-                        <td><code>typekit.net</code></td>
-                        <td><p>Gebruikt om gegevens naar <cite lang="en" translate="no">Adobe</cite> te verzenden over het gebruik van lettertypes op onze websites.</p></td>
-                        <td>Sessie</td>
-                        <td>Pixel</td>
-                    </tr>
-
+                    <tbody>
+                    
+                        <tr>
+                            <td>1</td>
+                            <th scope="row">deLogo</th>
+                            <td>delogo.nl</td>
+                            <td>128</td>
+                            <td>Actief</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>2</td>
+                            <th scope="row">deType</th>
+                            <td>detype.nl</td>
+                            <td>64</td>
+                            <td>Actief</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>3</td>
+                            <th scope="row">deVlag</th>
+                            <td>devlag.nl</td>
+                            <td>256</td>
+                            <td>Actief</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>4</td>
+                            <th scope="row">deApis</th>
+                            <td>deapis.nl</td>
+                            <td>16</td>
+                            <td>Ontwikkeling</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>5</td>
+                            <th scope="row">hetPortfolio</th>
+                            <td>hetportfolio.nl</td>
+                            <td>32</td>
+                            <td>Actief</td>
+                        </tr>
+                    
                     </tbody>
                 </table>
-            </div>
+            </section>
+
+
+            <section>
+                <h2>Dichtheid</h2>
+
+                
+
+                    <h3>Compact</h3>
+
+                    <table data-table-density="compact">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+
+                    <h3>Normaal</h3>
+
+                    <table data-table-density="normal">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+
+                    <h3>Ruim</h3>
+
+                    <table data-table-density="spacious">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+            </section>
+
+
+            <section>
+                <h2>Scheidingslijnen</h2>
+
+                
+
+                    <h3>Geen</h3>
+
+                    <table data-table-lines="none">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+
+                    <h3>Subtiel</h3>
+
+                    <table data-table-lines="subtle">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+
+                    <h3>Normaal</h3>
+
+                    <table data-table-lines="normal">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+
+                    <h3>Sterk</h3>
+
+                    <table data-table-lines="strong">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                                <td data-table-align="numeric">
+                                    128
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                                <td data-table-align="numeric">
+                                    64
+                                </td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                                <td data-table-align="numeric">
+                                    256
+                                </td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                
+            </section>
+
+
+            <section>
+                <h2>Ritme</h2>
+
+                <p>
+                    Cellen met verschillende hoeveelheden tekst.
+                    De scheidingslijnen nemen geen ruimte in.
+                </p>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Regels</th>
+                        <th scope="col">Inhoud</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>
+                                
+                                    Regel 1
+                                
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>
+                                
+                                    Regel 1<br>
+                                
+                                    Regel 2
+                                
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>
+                                
+                                    Regel 1<br>
+                                
+                                    Regel 2<br>
+                                
+                                    Regel 3
+                                
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">4</th>
+                            <td>
+                                
+                                    Regel 1<br>
+                                
+                                    Regel 2<br>
+                                
+                                    Regel 3<br>
+                                
+                                    Regel 4
+                                
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">5</th>
+                            <td>
+                                
+                                    Regel 1<br>
+                                
+                                    Regel 2<br>
+                                
+                                    Regel 3<br>
+                                
+                                    Regel 4<br>
+                                
+                                    Regel 5
+                                
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+
+                <p>
+                    Deze alinea volgt direct op de tabel.
+                    Ook hier moet het verticale ritme behouden blijven.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Uitlijning</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Begin</th>
+                        <th scope="col"
+                            data-table-align="center">Midden</th>
+                        <th scope="col"
+                            data-table-align="end">Einde</th>
+                        <th scope="col"
+                            data-table-align="numeric">Numeriek</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr>
+                            <td>1</td>
+                            <td data-table-align="center">1</td>
+                            <td data-table-align="end">1</td>
+                            <td data-table-align="numeric">1</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>12</td>
+                            <td data-table-align="center">12</td>
+                            <td data-table-align="end">12</td>
+                            <td data-table-align="numeric">12</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>123</td>
+                            <td data-table-align="center">123</td>
+                            <td data-table-align="end">123</td>
+                            <td data-table-align="numeric">123</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>1.234</td>
+                            <td data-table-align="center">1.234</td>
+                            <td data-table-align="end">1.234</td>
+                            <td data-table-align="numeric">1.234</td>
+                        </tr>
+                    
+                        <tr>
+                            <td>12.345</td>
+                            <td data-table-align="center">12.345</td>
+                            <td data-table-align="end">12.345</td>
+                            <td data-table-align="numeric">12.345</td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Samengevoegde cellen</h2>
+
+                <h3>Rowspan</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Categorie</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Domein</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr>
+                        <th scope="rowgroup" rowspan="3">
+                            Vormgeving
+                        </th>
+                        <td>deLogo</td>
+                        <td>delogo.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deType</td>
+                        <td>detype.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deVlag</td>
+                        <td>devlag.nl</td>
+                    </tr>
+                    </tbody>
+
+                    <tbody>
+                    <tr>
+                        <th scope="rowgroup" rowspan="2">
+                            Techniek
+                        </th>
+                        <td>deApis</td>
+                        <td>deapis.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deApps</td>
+                        <td>deapps.nl</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+
+                <h3>Colspan</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col" rowspan="2">Product</th>
+                        <th scope="colgroup" colspan="2"
+                            data-table-align="center">
+                            Bezoekers
+                        </th>
+                    </tr>
+                    <tr>
+                        <th scope="col"
+                            data-table-align="numeric">2025</th>
+                        <th scope="col"
+                            data-table-align="numeric">2026</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">deLogo</th>
+                        <td data-table-align="numeric">1.024</td>
+                        <td data-table-align="numeric">2.048</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deType</th>
+                        <td data-table-align="numeric">512</td>
+                        <td data-table-align="numeric">1.024</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            De bovenstaande gegevens zijn fictief.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+
+                <h3>Rowspan en colspan</h3>
+
+                <table>
+                    <tbody>
+                    <tr>
+                        <td rowspan="2" colspan="2">A</td>
+                        <td>B</td>
+                        <td>C</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">D</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>F</td>
+                        <td rowspan="2">G</td>
+                        <td>H</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">I</td>
+                        <td>J</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Lege cellen</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Ontwerp</th>
+                        <th scope="col">Ontwikkeling</th>
+                        <th scope="col">Publicatie</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">deLogo</th>
+                        <td>Gereed</td>
+                        <td>Gereed</td>
+                        <td>Gereed</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deType</th>
+                        <td>Gereed</td>
+                        <td></td>
+                        <td>Gepland</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deVlag</th>
+                        <td></td>
+                        <td>Gereed</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deApis</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Tabelvoet</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col"
+                            data-table-align="numeric">Aantal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+
+                    
+                        
+
+                        <tr>
+                            <th scope="row">deLogo</th>
+                            <td data-table-align="numeric">
+                                128
+                            </td>
+                        </tr>
+                    
+                        
+
+                        <tr>
+                            <th scope="row">deType</th>
+                            <td data-table-align="numeric">
+                                64
+                            </td>
+                        </tr>
+                    
+                        
+
+                        <tr>
+                            <th scope="row">deVlag</th>
+                            <td data-table-align="numeric">
+                                256
+                            </td>
+                        </tr>
+                    
+                        
+
+                        <tr>
+                            <th scope="row">deApis</th>
+                            <td data-table-align="numeric">
+                                16
+                            </td>
+                        </tr>
+                    
+                        
+
+                        <tr>
+                            <th scope="row">hetPortfolio</th>
+                            <td data-table-align="numeric">
+                                32
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th scope="row">Totaal</th>
+                        <td data-table-align="numeric">
+                            496
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Semantische kleuren</h2>
+
+                <p>
+                    Semantische eigenschappen toegepast op individuele
+                    cellen en volledige rijen.
+                </p>
+
+                <h3>Cellen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr>
+                            <th scope="row">Product 1</th>
+                            <td data-status="neutral"
+                                style="background-color: var(--status-glass);">
+                                Onbekend
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">Product 2</th>
+                            <td data-status="info"
+                                style="background-color: var(--status-glass);">
+                                In ontwikkeling
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">Product 3</th>
+                            <td data-status="success"
+                                style="background-color: var(--status-glass);">
+                                Actief
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">Product 4</th>
+                            <td data-status="warning"
+                                style="background-color: var(--status-glass);">
+                                Onderhoud
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">Product 5</th>
+                            <td data-status="error"
+                                style="background-color: var(--status-glass);">
+                                Niet beschikbaar
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+
+
+                <h3>Rijen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr data-status="neutral"
+                            style="background-color: var(--status-glass);">
+                            <td>1</td>
+                            <th scope="row">Product 1</th>
+                            <td>Onbekend</td>
+                        </tr>
+                    
+                        <tr data-status="info"
+                            style="background-color: var(--status-glass);">
+                            <td>2</td>
+                            <th scope="row">Product 2</th>
+                            <td>In ontwikkeling</td>
+                        </tr>
+                    
+                        <tr data-status="success"
+                            style="background-color: var(--status-glass);">
+                            <td>3</td>
+                            <th scope="row">Product 3</th>
+                            <td>Actief</td>
+                        </tr>
+                    
+                        <tr data-status="warning"
+                            style="background-color: var(--status-glass);">
+                            <td>4</td>
+                            <th scope="row">Product 4</th>
+                            <td>Onderhoud</td>
+                        </tr>
+                    
+                        <tr data-status="error"
+                            style="background-color: var(--status-glass);">
+                            <td>5</td>
+                            <th scope="row">Product 5</th>
+                            <td>Niet beschikbaar</td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Interactieve elementen</h2>
+
+                <h3>Compact</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Selectie</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Actief</th>
+                        <th scope="col">Domein</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="deLogo selecteren">
+                            </td>
+                            <th scope="row">deLogo</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="deLogo activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://delogo.nl">
+                                    delogo.nl
+                                </a>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="deType selecteren">
+                            </td>
+                            <th scope="row">deType</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="deType activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://detype.nl">
+                                    detype.nl
+                                </a>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="deVlag selecteren">
+                            </td>
+                            <th scope="row">deVlag</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="deVlag activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://devlag.nl">
+                                    devlag.nl
+                                </a>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="deApis selecteren">
+                            </td>
+                            <th scope="row">deApis</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="deApis activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://deapis.nl">
+                                    deapis.nl
+                                </a>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="hetPortfolio selecteren">
+                            </td>
+                            <th scope="row">hetPortfolio</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="hetPortfolio activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://hetportfolio.nl">
+                                    hetportfolio.nl
+                                </a>
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+
+
+                <h3>Formulierelementen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Naam</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actie</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                        <tr>
+                            <th scope="row">deLogo</th>
+                            <td>
+                                <input type="text"
+                                       aria-label="Naam van deLogo"
+                                       value="deLogo">
+                            </td>
+                            <td>
+                                <select aria-label="Status van deLogo">
+                                    <option>Actief</option>
+                                    <option>Onderhoud</option>
+                                    <option>Inactief</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button">Opslaan</button>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">deType</th>
+                            <td>
+                                <input type="text"
+                                       aria-label="Naam van deType"
+                                       value="deType">
+                            </td>
+                            <td>
+                                <select aria-label="Status van deType">
+                                    <option>Actief</option>
+                                    <option>Onderhoud</option>
+                                    <option>Inactief</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button">Opslaan</button>
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <th scope="row">deVlag</th>
+                            <td>
+                                <input type="text"
+                                       aria-label="Naam van deVlag"
+                                       value="deVlag">
+                            </td>
+                            <td>
+                                <select aria-label="Status van deVlag">
+                                    <option>Actief</option>
+                                    <option>Onderhoud</option>
+                                    <option>Inactief</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button">Opslaan</button>
+                            </td>
+                        </tr>
+                    
+                    </tbody>
+                </table>
+
+                <p>
+                    De bedieningselementen zijn uitsluitend bedoeld
+                    als demonstratie en slaan geen gegevens op.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Materie</h2>
+
+                <h3>Helder glas</h3>
+
+                <div class="deruit hetpaneel"
+                     data-hetglas-material="clear">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+                                <td>delogo.nl</td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+                                <td>detype.nl</td>
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+                                <td>devlag.nl</td>
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <h3>Jade, melk en rook</h3>
+
+                <div class="hetloodnet"
+                     data-hetloodnet-layout="auto"
+                     data-hetloodnet-padding="normal"
+                     style="--hetloodnet-min-width: 16rem;">
+
+                    
+
+                        <div class="hetglas"
+                             data-hetglas-material="jade">
+
+                            <h4>Jade</h4>
+
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col"
+                                        data-table-align="numeric">Aantal</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                
+                                    <tr>
+                                        <th scope="row">deLogo</th>
+                                        <td data-table-align="numeric">
+                                            128
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deType</th>
+                                        <td data-table-align="numeric">
+                                            64
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deVlag</th>
+                                        <td data-table-align="numeric">
+                                            256
+                                        </td>
+                                    </tr>
+                                
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    
+
+                        <div class="hetglas"
+                             data-hetglas-material="milk">
+
+                            <h4>Melk</h4>
+
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col"
+                                        data-table-align="numeric">Aantal</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                
+                                    <tr>
+                                        <th scope="row">deLogo</th>
+                                        <td data-table-align="numeric">
+                                            128
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deType</th>
+                                        <td data-table-align="numeric">
+                                            64
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deVlag</th>
+                                        <td data-table-align="numeric">
+                                            256
+                                        </td>
+                                    </tr>
+                                
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    
+
+                        <div class="hetglas"
+                             data-hetglas-material="smoke">
+
+                            <h4>Rook</h4>
+
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col"
+                                        data-table-align="numeric">Aantal</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                
+                                    <tr>
+                                        <th scope="row">deLogo</th>
+                                        <td data-table-align="numeric">
+                                            128
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deType</th>
+                                        <td data-table-align="numeric">
+                                            64
+                                        </td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <th scope="row">deVlag</th>
+                                        <td data-table-align="numeric">
+                                            256
+                                        </td>
+                                    </tr>
+                                
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    
+
+                </div>
+            </section>
+
+
+            <section>
+                <h2>Horizontale overloop</h2>
+
+                <p>
+                    Een brede tabel binnen een horizontaal
+                    scrollbare container.
+                </p>
+
+                <div class="table-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Maandelijkse bezoekersaantallen">
+
+                    <table style="min-inline-size: 64rem;">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Jan
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Feb
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Mrt
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Apr
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Mei
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Jun
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Jul
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Aug
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Sep
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Okt
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Nov
+                                </th>
+                            
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    Dec
+                                </th>
+                            
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        
+                            <tr>
+                                <th scope="row">deLogo</th>
+
+                                
+                                    <td data-table-align="numeric">
+                                        128
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        256
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        384
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        512
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        640
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        768
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        896
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1024
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1152
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1280
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1408
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1536
+                                    </td>
+                                
+
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deType</th>
+
+                                
+                                    <td data-table-align="numeric">
+                                        64
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        128
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        192
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        256
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        320
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        384
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        448
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        512
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        576
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        640
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        704
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        768
+                                    </td>
+                                
+
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deVlag</th>
+
+                                
+                                    <td data-table-align="numeric">
+                                        256
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        512
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        768
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1024
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1280
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1536
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        1792
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        2048
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        2304
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        2560
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        2816
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        3072
+                                    </td>
+                                
+
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">deApis</th>
+
+                                
+                                    <td data-table-align="numeric">
+                                        16
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        32
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        48
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        64
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        80
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        96
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        112
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        128
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        144
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        160
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        176
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        192
+                                    </td>
+                                
+
+                            </tr>
+                        
+                            <tr>
+                                <th scope="row">hetPortfolio</th>
+
+                                
+                                    <td data-table-align="numeric">
+                                        32
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        64
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        96
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        128
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        160
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        192
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        224
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        256
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        288
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        320
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        352
+                                    </td>
+                                
+                                    <td data-table-align="numeric">
+                                        384
+                                    </td>
+                                
+
+                            </tr>
+                        
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
+
+            <section>
+                <h2>Complexe inhoud</h2>
+
+                <p>
+                    Een historische cookietabel als demonstratie
+                    van realistische, uiteenlopende celinhoud.
+                    De gegevens zijn niet bedoeld als actuele cookieverklaring.
+                </p>
+
+                <div class="table-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Voorbeeld van een cookietabel">
+
+                    <table>
+                        <colgroup>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                        </colgroup>
+
+                        <thead>
+                        <tr>
+                            <th scope="col">Naam</th>
+                            <th scope="col">Aanbieder</th>
+                            <th scope="col">Doel</th>
+                            <th scope="col">Vervaldatum</th>
+                            <th scope="col">Type</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="noodzakelijk">
+                        <tr>
+                            <th scope="rowgroup" colspan="5">
+                                Noodzakelijk
+                            </th>
+                        </tr>
+                        <tr>
+                            <td><code>__cfduid</code></td>
+                            <td>
+                                <ul class="unstyled" lang="en" translate="no">
+                                    <li><code>allrgb.com</code></li>
+                                    <li><code>deidee.com</code></li>
+                                    <li><code>netplasticism.com</code></li>
+                                </ul>
+                            </td>
+                            <td>
+                                <p>
+                                    Gebruikt door het inhoudsnetwerk,
+                                    <cite lang="en" translate="no">Cloudflare</cite>,
+                                    om vertrouwd webverkeer te identificeren.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>CAKEPHP</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Houdt gebruikersstatussen over
+                                    paginabezoeken bij.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>csrfToken</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Helpt
+                                    <dfn lang="en" translate="no">Cross-Site Request Forgery</dfn>
+                                    (<abbr>csrf</abbr>)-aanvallen te voorkomen.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        </tbody>
+
+                        <tbody id="statistieken">
+                        <tr>
+                            <th scope="rowgroup" colspan="5">
+                                Statistieken
+                            </th>
+                        </tr>
+                        <tr>
+                            <td><code>_ga</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Registreert een uniek <abbr>id</abbr>
+                                    dat wordt gebruikt om statistische
+                                    gegevens te genereren over hoe de
+                                    bezoeker de website gebruikt.
+                                </p>
+                            </td>
+                            <td>2 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>_gat</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt door
+                                    <cite lang="en" translate="no">Google Analytics</cite>
+                                    om de verzoeksnelheid te beperken.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>_gid</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Registreert een uniek <abbr>id</abbr>
+                                    dat wordt gebruikt om statistische
+                                    gegevens te genereren over hoe de
+                                    bezoeker de website gebruikt.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>collect</code></td>
+                            <td><code>google-analytics.com</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt om gegevens naar
+                                    <cite lang="en" translate="no">Google Analytics</cite>
+                                    te verzenden over het apparaat en
+                                    het gedrag van de bezoeker.
+                                    Traceert de bezoeker op verschillende
+                                    apparaten en marketingkanalen.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td>Pixel</td>
+                        </tr>
+                        <tr>
+                            <td><code>p.gif</code></td>
+                            <td><code>typekit.net</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt om gegevens naar
+                                    <cite lang="en" translate="no">Adobe</cite>
+                                    te verzenden over het gebruik van
+                                    lettertypen op onze websites.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td>Pixel</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
         </div>
-    </div>
-</main>
+    </main>
+
 
 
     <footer class="footer-complex">

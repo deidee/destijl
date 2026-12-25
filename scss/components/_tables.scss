@@ -1,66 +1,239 @@
 
-@use "sass:color";
-@use "sass:math";
 @use "../desoep" as *;
 
-$table-hover-color: color.adjust($black, $alpha: -1 * (1 - math.div(1, 16)));
 
-col,
-tr {
-  transition: background-color .25s $transition-timing-function;
-}
+// Instellingen.
 
-col {
-  background-color: transparent;
+$table-line-height: 1.5rem !default;
+$table-padding-inline: de-rem(8px) !default;
+$table-padding-block: 0 !default;
 
-  &:nth-of-type(even) {
-    background-color: $table-hover-color;
-  }
-}
+$table-line-thickness: 1px !default;
+$table-line-opacity: 25% !default;
+$table-heading-line-thickness: 2px !default;
+
+$table-hover-color: color-mix(
+        in srgb,
+        currentColor 6.25%,
+        transparent
+) !default;
+
+
+// Tabel.
 
 table {
-  border-collapse: collapse;
-  display: table;
-  empty-cells: hide;
-  margin-bottom: de-rem(24);
-  margin-top: de-rem(24);
-  width: 100%;
+  --table-line-height: #{$table-line-height};
 
-  &:hover {
-    col {
-      background-color: transparent;
-    }
-  }
+  --table-padding-inline: #{$table-padding-inline};
+  --table-padding-block: #{$table-padding-block};
+
+  --table-line-thickness: #{$table-line-thickness};
+  --table-line-color: color-mix(
+          in srgb,
+          currentColor #{$table-line-opacity},
+          transparent
+  );
+
+  --table-heading-line-thickness: #{$table-heading-line-thickness};
+  --table-heading-line-color: currentColor;
+
+  --table-hover-color: #{$table-hover-color};
+
+  display: table;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  empty-cells: show;
+
+  inline-size: 100%;
+
+  margin-block: 1.5rem;
+
+  line-height: var(--table-line-height);
 }
 
-td, th {
+
+// Cellen.
+
+td,
+th {
   display: table-cell;
-  padding-left: de-rem(8);
-  padding-right: de-rem(8);
+
+  box-sizing: border-box;
+
+  padding-block: var(--table-padding-block, 0);
+  padding-inline: var(--table-padding-inline, #{$table-padding-inline});
+
   position: relative;
+
   text-align: start;
   vertical-align: baseline;
+
+  box-shadow: inset
+  0
+  calc(-1 * var(--table-line-thickness, #{$table-line-thickness}))
+  0
+  var(--table-line-color, currentColor);
 }
+
+
+// Tabelkop.
 
 thead {
   display: table-header-group;
 
-/*  th {
-    &::before {
-      background-color: $text;
-      bottom: 0;
-      content: '';
-      display: block;
-      height: de-rem(1);
-      left: 0;
-      position: absolute;
-      right: 0;
-    }
-  }*/
+  > tr:last-child > :is(th, td) {
+    box-shadow: inset
+    0
+    calc(-1 * var(--table-heading-line-thickness))
+    0
+    var(--table-heading-line-color);
+  }
 }
 
-tr {
-  &:hover {
-    background-color: $table-hover-color;
+
+// Tabelvoet.
+
+tfoot {
+  display: table-footer-group;
+
+  > tr:first-child > :is(th, td) {
+    box-shadow:
+            inset 0 var(--table-heading-line-thickness)
+            0 var(--table-heading-line-color),
+            inset 0 calc(-1 * var(--table-line-thickness))
+            0 var(--table-line-color);
+  }
+}
+
+
+// Rijen.
+
+tbody > tr {
+  transition:
+          background-color .25s $transition-timing-function;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--table-hover-color);
+    }
+  }
+
+  &:focus-within {
+    background-color: var(--table-hover-color);
+  }
+}
+
+
+// Dichtheid.
+
+table {
+
+  &[data-table-density="compact"] {
+    --table-padding-block: 0;
+  }
+
+  &[data-table-density="normal"] {
+    --table-padding-block: .75rem;
+  }
+
+  &[data-table-density="spacious"] {
+    --table-padding-block: 1.5rem;
+  }
+}
+
+
+// Scheidingslijnen.
+
+table {
+
+  &[data-table-lines="none"] {
+    --table-line-thickness: 0px;
+    --table-heading-line-thickness: 0px;
+  }
+
+  &[data-table-lines="subtle"] {
+    --table-line-color: color-mix(
+            in srgb,
+            currentColor 12.5%,
+            transparent
+    );
+  }
+
+  &[data-table-lines="normal"] {
+    --table-line-color: color-mix(
+            in srgb,
+            currentColor 25%,
+            transparent
+    );
+  }
+
+  &[data-table-lines="strong"] {
+    --table-line-color: currentColor;
+  }
+}
+
+
+// Getallen.
+
+:is(td, th)[data-table-align="numeric"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+
+// Uitlijning.
+
+:is(td, th) {
+
+  &[data-table-align="start"] {
+    text-align: start;
+  }
+
+  &[data-table-align="center"] {
+    text-align: center;
+  }
+
+  &[data-table-align="end"] {
+    text-align: end;
+  }
+}
+
+
+// Horizontaal scrollbare tabellen.
+
+.table-scroll {
+  overflow-x: auto;
+
+  max-inline-size: 100%;
+
+  margin-block: 1.5rem;
+
+  > table {
+    margin-block: 0;
+  }
+}
+
+
+// Toegankelijkheid.
+
+@media (prefers-reduced-motion: reduce) {
+
+  tbody > tr {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+
+  td,
+  th {
+    box-shadow: none;
+
+    // Een zichtbare lijn zonder extra ruimte
+    // in het boxmodel.
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
   }
 }
