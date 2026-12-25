@@ -1,27 +1,203 @@
 
 @use "../desoep" as *;
 
+
+// Knop.
+// Functioneel object met een vaste typografische basis.
+
 %button {
+  --button-background: #{$black};
+  --button-color: #{$white};
+  --button-line-height: 1.5rem;
+  --button-height: 3rem;
+  --button-padding-inline: 1rem;
+
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: de-rem(8);
+
+  min-block-size: var(--button-height);
+  min-inline-size: 0;
+
+  padding-block: .75rem;
+  padding-inline: var(--button-padding-inline);
+
+  border: 0;
+  border-radius: 0;
+
   background-clip: padding-box;
-  background-color: $black;
-  border-bottom: de-rem(6px) solid transparent;
-  border-top: de-rem(6px) solid transparent;
-  color: $white;
-  cursor: pointer;
-  height: 3rem;
-  line-height: 1.5;
-  padding: de-rem(6px) de-rem(16px);
+  background-color: var(--button-background);
+
+  color: var(--button-color);
+
+  font: inherit;
+  line-height: var(--button-line-height);
+
   text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+  touch-action: manipulation;
+
+  transition:
+          background-color 160ms ease,
+          color 160ms ease,
+          opacity 160ms ease;
+
+  &[data-button-size="compact"] {
+    --button-height: 1.5rem;
+    padding-block: 0;
+    padding-inline: .75rem;
+  }
+
+  &[data-button-size="normal"] {
+    --button-height: 3rem;
+    padding-block: .75rem;
+  }
+
+  &[data-button-size="large"] {
+    --button-height: 4.5rem;
+    padding-block: 1.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  // Hover.
+
+  @media (hover: hover) {
+    &:not(:disabled):hover {
+      background-color: color-mix(
+              in srgb,
+              var(--button-background),
+              var(--button-color) 15%
+      );
+    }
+  }
+
+
+  // Active.
+
+  &:not(:disabled):active {
+    background-color: color-mix(
+            in srgb,
+            var(--button-background),
+            var(--button-color) 25%
+    );
+  }
+
+
+  // Toetsenbordfocus.
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+
+  // Disabled.
 
   &:disabled {
-    background-color: silver; // TODO: Get a proper color from _variables.
+    opacity: .4;
     cursor: default;
+  }
+
+
+  // Materie en structuur.
+  // Laat de achtergrond over aan hetGlas en/of hetLood.
+
+  &:is(.hetglas, .hetlood, .deruit) {
+    --button-background: transparent;
+    --button-color: #{$black};
+
+    background-color: transparent;
+
+    &:hover,
+    &:active {
+      background-color: transparent;
+    }
+  }
+
+
+  // Interactie met hetGlas.
+
+  &:is(.hetglas, .deruit) {
+    &::before {
+      transition:
+              background-color 160ms ease,
+              backdrop-filter 160ms ease;
+    }
+
+    @media (hover: hover) {
+      &:not(:disabled):hover::before {
+        background-color: color-mix(
+                in srgb,
+                var(--hetglas-color),
+                currentColor 8%
+        );
+      }
+    }
+
+    &:not(:disabled):active::before {
+      background-color: color-mix(
+              in srgb,
+              var(--hetglas-color),
+              currentColor 16%
+      );
+    }
+  }
+
+
+  // Interactie met hetLood.
+
+  &:is(.hetlood, .deruit) {
+    &::after {
+      transition: filter 160ms ease;
+    }
+
+    &:not(:disabled):active::after {
+      filter: none;
+    }
+  }
+
+
+  // Verminderde beweging.
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+
+
+  // Geforceerde kleuren.
+
+  @media (forced-colors: active) {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+
+    &:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      color: GrayText;
+      opacity: 1;
+    }
   }
 }
 
+
+// Publieke interface.
+
 button,
-input[type=button],
-input[type=reset],
-input[type=submit] {
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.button {
   @extend %button;
 }
