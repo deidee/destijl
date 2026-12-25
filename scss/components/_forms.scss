@@ -1,12 +1,209 @@
 
 @use "../desoep" as *;
 
+
+// Formuliercompositie.
+
+form {
+  --form-column-gap: #{de-rem(24)};
+  --form-row-gap: #{de-rem(12)};
+  --form-label-width: 1fr;
+  --form-field-width: 2fr;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, var(--form-label-width))
+    minmax(0, var(--form-field-width));
+
+  column-gap: var(--form-column-gap);
+  row-gap: var(--form-row-gap);
+
+  align-items: start;
+
+  container: form / inline-size;
+
+
+  // Standaardpositie.
+  // Onbekende elementen gebruiken de volledige breedte.
+
+  > * {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+
+  // Labels.
+
+  > label {
+    grid-column: 1;
+  }
+
+
+  // Invoervelden.
+  // Uitsluitend positionering, geen vormgeving.
+
+  > :is(
+    input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="reset"], [type="button"]),
+    select,
+    textarea,
+    output
+  ) {
+    grid-column: 2;
+  }
+
+
+  // Verborgen velden.
+
+  > input[type="hidden"] {
+    display: none;
+  }
+
+
+  // Selectievakjes en keuzerondjes.
+
+  > label:has(
+    input:is([type="checkbox"], [type="radio"])
+  ) {
+    grid-column: 2;
+  }
+
+
+  // Losse selectievakjes en keuzerondjes.
+
+  > input:is([type="checkbox"], [type="radio"]) {
+    grid-column: 2;
+  }
+
+
+  // Knoppen.
+
+  > :is(
+    button,
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"]
+  ) {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+
+  // Beschrijvingen en meldingen.
+
+  > :is(
+    .form-description,
+    .form-help,
+    .form-error
+  ) {
+    grid-column: 2;
+  }
+
+
+  // Groepen.
+
+  > .form-row {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: subgrid;
+
+    align-items: start;
+
+    > * {
+      min-inline-size: 0;
+      grid-column: 2;
+    }
+
+    > label:first-child {
+      grid-column: 1;
+    }
+
+    > label:has(
+      input:is([type="checkbox"], [type="radio"])
+    ) {
+      grid-column: 2;
+    }
+  }
+
+
+  // Groepen van bedieningselementen.
+
+  > :is(.form-field, .form-actions),
+  > .form-row > :is(.form-field, .form-actions) {
+    grid-column: 2;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--form-row-gap);
+  }
+
+
+  // Groepen met een semantische betekenis.
+
+  > fieldset {
+    grid-column: 1 / -1;
+
+    min-inline-size: 0;
+
+    display: grid;
+    gap: var(--form-row-gap);
+  }
+
+
+  // Elementen over de volledige breedte.
+
+  > [data-form-span="full"],
+  > .form-row > [data-form-span="full"] {
+    grid-column: 1 / -1;
+  }
+
+
+  // Expliciet verticale formulieren.
+
+  &[data-form-layout="vertical"] {
+    grid-template-columns: minmax(0, 1fr);
+
+    > *,
+    > .form-row > * {
+      grid-column: 1 / -1;
+    }
+  }
+
+
+  // Automatische aanpassing aan de beschikbare ruimte.
+
+  @container form (max-width: 30rem) {
+    > *,
+    > .form-row > * {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+
+// Bestaande form-row.
+
 .form-row {
   padding-bottom: de-rem(8);
 }
 
+
+// Bestaande labels.
+
 label {
   display: inline-flex;
+
   padding-bottom: de-rem(12);
   padding-top: de-rem(12);
+}
+
+
+// Aanvullende labelcompositie.
+
+form label {
+  align-items: center;
+  gap: de-rem(8);
 }

@@ -1,0 +1,110 @@
+
+<section>
+    <h2>Formulieren</h2>
+
+    <form class="deruit"
+          data-hetglas-jade="12"
+          style="padding: 24px;">
+
+        <h3>Neem contact op</h3>
+
+        <p>
+            Vertel ons wat u wilt bereiken.
+            We denken graag met u mee.
+        </p>
+
+        <label for="demo-name">Naam</label>
+        <input id="demo-name"
+               name="name"
+               type="text"
+               autocomplete="name">
+
+        <label for="demo-organization">Organisatie</label>
+        <input id="demo-organization"
+               name="organization"
+               type="text"
+               autocomplete="organization">
+
+        <div class="form-row">
+            <label for="demo-email">E-mailadres</label>
+
+            <input id="demo-email"
+                   name="email"
+                   type="email"
+                   autocomplete="email"
+                   aria-describedby="demo-email-help">
+
+            <small id="demo-email-help" class="form-help">
+                We gebruiken dit adres om u te antwoorden.
+            </small>
+        </div>
+
+        <label for="demo-phone">Telefoonnummer</label>
+        <input id="demo-phone"
+               name="phone"
+               type="tel"
+               autocomplete="tel">
+
+        <label for="demo-subject">Onderwerp</label>
+
+        <select id="demo-subject" name="subject">
+            <option value="">Maak een keuze</option>
+            <option value="design">Ontwerp</option>
+            <option value="development">Ontwikkeling</option>
+            <option value="other">Overig</option>
+        </select>
+
+        <label for="demo-budget">Budget</label>
+
+        <div class="form-field">
+            <span>€</span>
+            <input id="demo-budget"
+                   name="budget"
+                   type="number"
+                   min="0"
+                   step="100">
+        </div>
+
+        <label for="demo-message">Bericht</label>
+
+        <textarea id="demo-message"
+                  name="message"
+                  rows="6"></textarea>
+
+        <label for="demo-attachment">Bijlage</label>
+
+        <input id="demo-attachment"
+               name="attachment"
+               type="file">
+
+        <fieldset>
+            <legend>Voorkeur voor contact</legend>
+
+            <label>
+                <input type="radio"
+                       name="contact"
+                       value="email"
+                       checked>
+                E-mail
+            </label>
+
+            <label>
+                <input type="radio"
+                       name="contact"
+                       value="phone">
+                Telefoon
+            </label>
+        </fieldset>
+
+        <label>
+            <input type="checkbox" name="copy">
+            Stuur mij een kopie.
+        </label>
+
+        <div class="form-actions">
+            <button type="button">Versturen</button>
+            <button type="reset">Wissen</button>
+        </div>
+
+    </form>
+</section>
