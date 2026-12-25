@@ -1,8 +1,118 @@
 
 @use "../desoep" as *;
 
-[class|=icon] {}
 
-.icon-append {}
+// Instellingen.
 
-.icon-prepend {}
+$icon-size: de-rem(24px) !default;
+$icon-thickness: 3px !default;
+
+
+// Basis.
+
+@mixin icon {
+  --icon-size: #{$icon-size};
+  --icon-thickness: #{$icon-thickness};
+  --icon-color: currentColor;
+  --icon-glass: transparent;
+
+  display: inline-block;
+
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+
+  flex: 0 0 auto;
+
+  vertical-align: middle;
+
+  color: var(--icon-color);
+}
+
+
+// Component.
+
+.icon {
+  @include icon;
+
+  fill: none;
+  stroke: currentColor;
+
+  stroke-width: var(--icon-thickness);
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+
+  :where(path, line, polyline, polygon, rect, circle, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+
+// Afmetingen.
+
+.icon {
+
+  &[data-icon-size="small"] {
+    --icon-size: #{de-rem(12px)};
+    --icon-thickness: 1.5px;
+  }
+
+  &[data-icon-size="normal"] {
+    --icon-size: #{$icon-size};
+  }
+
+  &[data-icon-size="medium"] {
+    --icon-size: #{de-rem(36px)};
+  }
+
+  &[data-icon-size="large"] {
+    --icon-size: #{de-rem(48px)};
+  }
+
+  &[data-icon-size="extra"] {
+    --icon-size: #{de-rem(72px)};
+  }
+}
+
+
+// Glas.
+
+.icon {
+
+  .icon-glass {
+    fill: var(--icon-glass);
+  }
+
+  &[data-icon-material="jade"] {
+    --icon-glass: #{deJade(.5)};
+  }
+
+  &[data-icon-material="milk"] {
+    --icon-glass: rgb(255 255 255 / 50%);
+  }
+
+  &[data-icon-material="smoke"] {
+    --icon-glass: rgb(0 0 0 / 25%);
+  }
+
+  &[data-icon-material="status"] {
+    --icon-glass: var(--status-glass, transparent);
+  }
+}
+
+
+// Toegankelijkheid.
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .icon {
+    --icon-glass: transparent !important;
+  }
+}
+
+@media (forced-colors: active) {
+
+  .icon {
+    --icon-color: currentColor !important;
+    --icon-glass: transparent !important;
+  }
+}
