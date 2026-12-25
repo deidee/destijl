@@ -24,7 +24,16 @@
 .hetooglid {
   transform-box: view-box;
   transform-origin: 503.5px 387px;
+  transition: transform 120ms ease-in-out;
   cursor: pointer;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.hetoog.is-closed .hetooglid {
+  transform: scaleY(0.025);
 }
 
 .depupil {
