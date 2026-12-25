@@ -1,0 +1,22 @@
+@use "../desoep" as *;
+
+.hetoog {
+  //
+}
+
+.hetwit {
+  fill: $white;
+  stroke: $black;
+  stroke-miterlimit: 12;
+  stroke-width: de-rem(8px);
+}
+
+.deiris {
+  $start: deJade(.5);
+  --deiris: #{conic-gradient($start, deJade(.5), deJade(.5), $start)};
+  background: var(--deiris);
+  border: de-rem(4px) solid $black;
+  border-radius: 50%;
+  height: 100%;
+  width: 100%;
+}
