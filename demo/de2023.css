@@ -1,18 +1,18 @@
 @charset "UTF-8";
 :root {
-  --dejade: rgb(14, 166, 84);
-  --dejade-deselectie: rgba(72, 209, 152, 0.5);
-  --dejade-degyro: rgb(14, 166, 84);
-  --dejade-deklik: rgb(14, 166, 84);
-  --dejade-demuis: rgb(14, 166, 84);
-  --dejade-deplek: rgb(14, 166, 84);
-  --dejade-depuls: rgb(14, 166, 84);
-  --dejade-derand: rgb(14, 166, 84);
-  --dejade-detijd: rgb(14, 166, 84);
+  --dejade: rgb(122, 149, 188);
+  --dejade-deselectie: rgba(80, 223, 26, 0.5);
+  --dejade-degyro: rgb(122, 149, 188);
+  --dejade-deklik: rgb(122, 149, 188);
+  --dejade-demuis: rgb(122, 149, 188);
+  --dejade-deplek: rgb(122, 149, 188);
+  --dejade-depuls: rgb(122, 149, 188);
+  --dejade-derand: rgb(122, 149, 188);
+  --dejade-detijd: rgb(122, 149, 188);
 }
 
 .bg-dejade {
-  background-color: rgb(14, 166, 84);
+  background-color: rgb(122, 149, 188);
   background-color: var(--dejade);
 }
 .bg-dejade.js-degyro, .bg-dejade[data-degyro] {
@@ -38,7 +38,7 @@
 }
 
 .border-dejade {
-  border-color: rgb(14, 166, 84);
+  border-color: rgb(122, 149, 188);
   border-color: var(--dejade);
 }
 .border-dejade.js-degyro, .border-dejade[data-degyro] {
@@ -64,7 +64,7 @@
 }
 
 .fill-dejade {
-  fill: rgb(14, 166, 84);
+  fill: rgb(122, 149, 188);
   fill: var(--dejade);
 }
 .fill-dejade.js-degyro, .fill-dejade[data-degyro] {
@@ -90,7 +90,7 @@
 }
 
 .stroke-dejade {
-  stroke: rgb(14, 166, 84);
+  stroke: rgb(122, 149, 188);
   stroke: var(--dejade);
 }
 .stroke-dejade.js-degyro, .stroke-dejade[data-degyro] {
@@ -116,7 +116,7 @@
 }
 
 .text-dejade {
-  color: rgb(14, 166, 84);
+  color: rgb(122, 149, 188);
   color: var(--dejade);
 }
 .text-dejade.js-degyro, .text-dejade[data-degyro] {
@@ -4689,8 +4689,8 @@
 }
 
 .alert {
-  background-color: rgba(15, 213, 169, 0.5);
-  border: 0.0625rem solid rgb(43, 209, 82);
+  background-color: rgba(108, 183, 10, 0.5);
+  border: 0.0625rem solid rgb(24, 201, 165);
   margin-bottom: 1.5rem;
   padding: 0.6875rem;
 }
@@ -4716,7 +4716,7 @@ html {
   background-color: var(--bgcolor);
   box-sizing: border-box;
   display: flex;
-  font: normal 100%/1.5 "Mona Sans", "Avenir Next LT W04", Calibri, sans-serif, serif;
+  font: normal 100% / 1.5 "Mona Sans", "Avenir Next LT W04", Calibri, sans-serif, serif;
   overflow-y: scroll;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -4756,7 +4756,7 @@ html {
   background-color: rgba(0, 0, 0, 0.875);
 }
 .bg--dejade {
-  background-color: rgb(14, 166, 84);
+  background-color: rgb(122, 149, 188);
   background-color: var(--dejade);
   color: #fff;
 }
@@ -5498,9 +5498,6 @@ textarea {
   font-size: 1.5rem;
   line-height: 1;
 }
-.introduction p {
-  font-family: "Mona Sans", "Avenir Next LT W04", Calibri, sans-serif, serif;
-}
 
 .letter-sample {
   font-size: 6rem;
@@ -5510,22 +5507,19 @@ textarea {
 
 a {
   background-color: transparent;
-  color: rgb(14, 166, 84);
+  color: rgb(122, 149, 188);
   color: var(--dejade);
   position: relative;
-  transition-duration: 0.25s;
-  transition-property: color, text-shadow;
-  transition-timing-function: ease-in;
 }
 a:hover {
-  color: rgb(22, 146, 110);
+  color: rgb(106, 153, 60);
 }
 a[aria-current] {
   color: var(--contrast);
   font-weight: 600;
 }
 a[href*="alexanderchristiaanjacob.com"]:hover {
-  color: #f4c !important;
+  color: #a00ade !important;
 }
 a[href*="anbi-collectief.nl"]:hover, a[href*="anbicollectief.nl"]:hover {
   color: #007bc7 !important;
@@ -5729,7 +5723,7 @@ meter {
   padding-bottom: 3rem;
 }
 .portfolio-screenshot {
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   height: auto;
   width: 100%;
 }
@@ -5901,19 +5895,19 @@ input[type=search]::-webkit-search-decoration {
 }
 
 .nm-0, .nmx-0, .nml-0 {
-  margin-left: 0rem;
+  margin-left: -0rem;
 }
 
 .nm-0, .nmx-0, .nmr-0 {
-  margin-right: 0rem;
+  margin-right: -0rem;
 }
 
 .nm-0, .nmy-0, .nmb-0 {
-  margin-bottom: 0rem;
+  margin-bottom: -0rem;
 }
 
 .nm-0, .nmy-0, .nmt-0 {
-  margin-top: 0rem;
+  margin-top: -0rem;
 }
 
 .p-0, .px-0, .pl-0 {
@@ -6921,88 +6915,88 @@ html.begrippen .index li {
   text-align: center;
 }
 html.begrippen .index li:nth-of-type(1) a:not(:hover) {
-  background-color: rgba(85, 148, 168, 0.5);
+  background-color: rgba(101, 243, 129, 0.5);
 }
 html.begrippen .index li:nth-of-type(2) a:not(:hover) {
-  background-color: rgba(100, 226, 132, 0.5);
+  background-color: rgba(72, 237, 104, 0.5);
 }
 html.begrippen .index li:nth-of-type(3) a:not(:hover) {
-  background-color: rgba(121, 149, 40, 0.5);
+  background-color: rgba(91, 195, 23, 0.5);
 }
 html.begrippen .index li:nth-of-type(4) a:not(:hover) {
-  background-color: rgba(40, 215, 149, 0.5);
+  background-color: rgba(2, 231, 188, 0.5);
 }
 html.begrippen .index li:nth-of-type(5) a:not(:hover) {
-  background-color: rgba(105, 134, 117, 0.5);
+  background-color: rgba(82, 155, 33, 0.5);
 }
 html.begrippen .index li:nth-of-type(6) a:not(:hover) {
-  background-color: rgba(7, 246, 126, 0.5);
+  background-color: rgba(86, 154, 169, 0.5);
 }
 html.begrippen .index li:nth-of-type(7) a:not(:hover) {
-  background-color: rgba(84, 234, 27, 0.5);
+  background-color: rgba(16, 204, 181, 0.5);
 }
 html.begrippen .index li:nth-of-type(8) a:not(:hover) {
-  background-color: rgba(12, 163, 40, 0.5);
+  background-color: rgba(93, 140, 13, 0.5);
 }
 html.begrippen .index li:nth-of-type(9) a:not(:hover) {
-  background-color: rgba(118, 215, 35, 0.5);
+  background-color: rgba(125, 162, 10, 0.5);
 }
 html.begrippen .index li:nth-of-type(10) a:not(:hover) {
-  background-color: rgba(102, 163, 148, 0.5);
+  background-color: rgba(8, 252, 184, 0.5);
 }
 html.begrippen .index li:nth-of-type(11) a:not(:hover) {
-  background-color: rgba(93, 230, 161, 0.5);
+  background-color: rgba(8, 165, 138, 0.5);
 }
 html.begrippen .index li:nth-of-type(12) a:not(:hover) {
-  background-color: rgba(29, 218, 21, 0.5);
+  background-color: rgba(76, 232, 180, 0.5);
 }
 html.begrippen .index li:nth-of-type(13) a:not(:hover) {
-  background-color: rgba(83, 226, 167, 0.5);
+  background-color: rgba(5, 197, 60, 0.5);
 }
 html.begrippen .index li:nth-of-type(14) a:not(:hover) {
-  background-color: rgba(82, 231, 13, 0.5);
+  background-color: rgba(24, 223, 38, 0.5);
 }
 html.begrippen .index li:nth-of-type(15) a:not(:hover) {
-  background-color: rgba(58, 188, 77, 0.5);
+  background-color: rgba(67, 240, 35, 0.5);
 }
 html.begrippen .index li:nth-of-type(16) a:not(:hover) {
-  background-color: rgba(80, 166, 51, 0.5);
+  background-color: rgba(109, 239, 9, 0.5);
 }
 html.begrippen .index li:nth-of-type(17) a:not(:hover) {
-  background-color: rgba(88, 198, 98, 0.5);
+  background-color: rgba(25, 208, 115, 0.5);
 }
 html.begrippen .index li:nth-of-type(18) a:not(:hover) {
-  background-color: rgba(12, 211, 161, 0.5);
+  background-color: rgba(18, 215, 185, 0.5);
 }
 html.begrippen .index li:nth-of-type(19) a:not(:hover) {
-  background-color: rgba(43, 209, 7, 0.5);
+  background-color: rgba(102, 167, 171, 0.5);
 }
 html.begrippen .index li:nth-of-type(20) a:not(:hover) {
-  background-color: rgba(48, 147, 92, 0.5);
+  background-color: rgba(80, 153, 48, 0.5);
 }
 html.begrippen .index li:nth-of-type(21) a:not(:hover) {
-  background-color: rgba(86, 201, 158, 0.5);
+  background-color: rgba(2, 156, 35, 0.5);
 }
 html.begrippen .index li:nth-of-type(22) a:not(:hover) {
-  background-color: rgba(52, 171, 112, 0.5);
+  background-color: rgba(76, 229, 130, 0.5);
 }
 html.begrippen .index li:nth-of-type(23) a:not(:hover) {
-  background-color: rgba(30, 142, 23, 0.5);
+  background-color: rgba(44, 168, 36, 0.5);
 }
 html.begrippen .index li:nth-of-type(24) a:not(:hover) {
-  background-color: rgba(38, 200, 154, 0.5);
+  background-color: rgba(18, 187, 166, 0.5);
 }
 html.begrippen .index li:nth-of-type(25) a:not(:hover) {
-  background-color: rgba(105, 132, 100, 0.5);
+  background-color: rgba(81, 154, 49, 0.5);
 }
 html.begrippen .index li:nth-of-type(26) a:not(:hover) {
-  background-color: rgba(73, 199, 135, 0.5);
+  background-color: rgba(59, 193, 94, 0.5);
 }
 html.begrippen .index li:nth-of-type(27) a:not(:hover) {
-  background-color: rgba(115, 151, 117, 0.5);
+  background-color: rgba(22, 202, 127, 0.5);
 }
 html.begrippen .index a {
-  background-color: rgb(68, 135, 137);
+  background-color: rgb(8, 199, 129);
   border: 0.25rem solid rgba(0, 0, 0, 0.875);
   color: #fff;
   display: block;
@@ -7106,13 +7100,13 @@ html.ontwerp[data-ontwerp=dutch] svg.circle {
   fill: #171611;
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.triangle {
-  fill: rgb(62, 218, 71);
+  fill: rgb(2, 205, 38);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.square {
-  fill: rgb(118, 149, 41);
+  fill: rgb(23, 227, 154);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.circle {
-  fill: rgb(82, 224, 59);
+  fill: rgb(42, 203, 84);
 }
 html.ontwerp[data-ontwerp=interactie] svg.triangle {
   fill: var(--dejade-demuis);
@@ -7403,7 +7397,7 @@ html.vragen .question {
 }
 
 [data-mode~=dev] {
-  background-image: repeating-linear-gradient(transparent, transparent calc(24px - var(--dp)), rgba(0, 255, 255, 0.5) calc(24px - var(--dp)), rgba(0, 255, 255, 0.5) 24px), inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M0 0h8v16h8V8H0z" opacity=".07"/></svg>');
+  background-image: repeating-linear-gradient(transparent, transparent calc(24px - var(--dp)), rgba(0, 255, 255, 0.5) calc(24px - var(--dp)), rgba(0, 255, 255, 0.5) 24px), url("data:image/svg+xml,url-encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path d=\"M0 0h8v16h8V8H0z\" opacity=\".07\"/></svg>')");
 }
 [data-mode~=dev] [class|=col] {
   background-color: rgba(255, 0, 0, 0.125);
