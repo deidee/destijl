@@ -1,18 +1,18 @@
 @charset "UTF-8";
 :root {
-  --dejade: rgb(62, 243, 172);
-  --dejade-deselectie: rgba(13, 191, 71, 0.5);
-  --dejade-degyro: rgb(62, 243, 172);
-  --dejade-deklik: rgb(62, 243, 172);
-  --dejade-demuis: rgb(62, 243, 172);
-  --dejade-deplek: rgb(62, 243, 172);
-  --dejade-depuls: rgb(62, 243, 172);
-  --dejade-derand: rgb(62, 243, 172);
-  --dejade-detijd: rgb(62, 243, 172);
+  --dejade: rgb(9, 227, 96);
+  --dejade-deselectie: rgba(62, 161, 105, 0.5);
+  --dejade-degyro: rgb(9, 227, 96);
+  --dejade-deklik: rgb(9, 227, 96);
+  --dejade-demuis: rgb(9, 227, 96);
+  --dejade-deplek: rgb(9, 227, 96);
+  --dejade-depuls: rgb(9, 227, 96);
+  --dejade-derand: rgb(9, 227, 96);
+  --dejade-detijd: rgb(9, 227, 96);
 }
 
 .bg-dejade {
-  background-color: rgb(62, 243, 172);
+  background-color: rgb(9, 227, 96);
   background-color: var(--dejade);
 }
 .bg-dejade.js-degyro, .bg-dejade[data-degyro] {
@@ -38,7 +38,7 @@
 }
 
 .border-dejade {
-  border-color: rgb(62, 243, 172);
+  border-color: rgb(9, 227, 96);
   border-color: var(--dejade);
 }
 .border-dejade.js-degyro, .border-dejade[data-degyro] {
@@ -64,7 +64,7 @@
 }
 
 .fill-dejade {
-  fill: rgb(62, 243, 172);
+  fill: rgb(9, 227, 96);
   fill: var(--dejade);
 }
 .fill-dejade.js-degyro, .fill-dejade[data-degyro] {
@@ -90,7 +90,7 @@
 }
 
 .stroke-dejade {
-  stroke: rgb(62, 243, 172);
+  stroke: rgb(9, 227, 96);
   stroke: var(--dejade);
 }
 .stroke-dejade.js-degyro, .stroke-dejade[data-degyro] {
@@ -116,7 +116,7 @@
 }
 
 .text-dejade {
-  color: rgb(62, 243, 172);
+  color: rgb(9, 227, 96);
   color: var(--dejade);
 }
 .text-dejade.js-degyro, .text-dejade[data-degyro] {
@@ -4689,8 +4689,8 @@
 }
 
 .alert {
-  background-color: rgba(93, 179, 155, 0.5);
-  border: 0.0625rem solid rgb(2, 131, 139);
+  background-color: rgba(60, 246, 94, 0.5);
+  border: 0.0625rem solid rgb(60, 198, 104);
   margin-bottom: 1.5rem;
   padding: 0.6875rem;
 }
@@ -4756,7 +4756,7 @@ html {
   background-color: rgba(0, 0, 0, 0.875);
 }
 .bg--dejade {
-  background-color: rgb(62, 243, 172);
+  background-color: rgb(9, 227, 96);
   background-color: var(--dejade);
   color: #fff;
 }
@@ -5507,12 +5507,12 @@ textarea {
 
 a {
   background-color: transparent;
-  color: rgb(62, 243, 172);
+  color: rgb(9, 227, 96);
   color: var(--dejade);
   position: relative;
 }
 a:hover {
-  color: rgb(118, 219, 23);
+  color: rgb(70, 225, 170);
 }
 a[aria-current] {
   color: var(--contrast);
@@ -6915,88 +6915,88 @@ html.begrippen .index li {
   text-align: center;
 }
 html.begrippen .index li:nth-of-type(1) a:not(:hover) {
-  background-color: rgba(45, 205, 124, 0.5);
+  background-color: rgba(71, 163, 54, 0.5);
 }
 html.begrippen .index li:nth-of-type(2) a:not(:hover) {
-  background-color: rgba(14, 184, 47, 0.5);
+  background-color: rgba(117, 203, 52, 0.5);
 }
 html.begrippen .index li:nth-of-type(3) a:not(:hover) {
-  background-color: rgba(101, 254, 39, 0.5);
+  background-color: rgba(33, 238, 104, 0.5);
 }
 html.begrippen .index li:nth-of-type(4) a:not(:hover) {
-  background-color: rgba(39, 222, 35, 0.5);
+  background-color: rgba(63, 179, 17, 0.5);
 }
 html.begrippen .index li:nth-of-type(5) a:not(:hover) {
-  background-color: rgba(51, 165, 24, 0.5);
+  background-color: rgba(84, 227, 178, 0.5);
 }
 html.begrippen .index li:nth-of-type(6) a:not(:hover) {
-  background-color: rgba(52, 128, 56, 0.5);
+  background-color: rgba(23, 168, 35, 0.5);
 }
 html.begrippen .index li:nth-of-type(7) a:not(:hover) {
-  background-color: rgba(91, 182, 91, 0.5);
+  background-color: rgba(54, 163, 130, 0.5);
 }
 html.begrippen .index li:nth-of-type(8) a:not(:hover) {
-  background-color: rgba(29, 210, 152, 0.5);
+  background-color: rgba(122, 197, 89, 0.5);
 }
 html.begrippen .index li:nth-of-type(9) a:not(:hover) {
-  background-color: rgba(96, 169, 191, 0.5);
+  background-color: rgba(107, 212, 20, 0.5);
 }
 html.begrippen .index li:nth-of-type(10) a:not(:hover) {
-  background-color: rgba(30, 227, 112, 0.5);
+  background-color: rgba(75, 165, 83, 0.5);
 }
 html.begrippen .index li:nth-of-type(11) a:not(:hover) {
-  background-color: rgba(68, 209, 142, 0.5);
+  background-color: rgba(123, 205, 2, 0.5);
 }
 html.begrippen .index li:nth-of-type(12) a:not(:hover) {
-  background-color: rgba(97, 214, 116, 0.5);
+  background-color: rgba(96, 248, 76, 0.5);
 }
 html.begrippen .index li:nth-of-type(13) a:not(:hover) {
-  background-color: rgba(56, 199, 86, 0.5);
+  background-color: rgba(89, 234, 107, 0.5);
 }
 html.begrippen .index li:nth-of-type(14) a:not(:hover) {
-  background-color: rgba(115, 204, 58, 0.5);
+  background-color: rgba(85, 177, 191, 0.5);
 }
 html.begrippen .index li:nth-of-type(15) a:not(:hover) {
-  background-color: rgba(12, 252, 51, 0.5);
+  background-color: rgba(115, 237, 3, 0.5);
 }
 html.begrippen .index li:nth-of-type(16) a:not(:hover) {
-  background-color: rgba(48, 186, 118, 0.5);
+  background-color: rgba(81, 131, 80, 0.5);
 }
 html.begrippen .index li:nth-of-type(17) a:not(:hover) {
-  background-color: rgba(107, 236, 70, 0.5);
+  background-color: rgba(119, 255, 163, 0.5);
 }
 html.begrippen .index li:nth-of-type(18) a:not(:hover) {
-  background-color: rgba(72, 196, 133, 0.5);
+  background-color: rgba(25, 142, 34, 0.5);
 }
 html.begrippen .index li:nth-of-type(19) a:not(:hover) {
-  background-color: rgba(15, 188, 182, 0.5);
+  background-color: rgba(94, 135, 31, 0.5);
 }
 html.begrippen .index li:nth-of-type(20) a:not(:hover) {
-  background-color: rgba(43, 175, 50, 0.5);
+  background-color: rgba(23, 170, 161, 0.5);
 }
 html.begrippen .index li:nth-of-type(21) a:not(:hover) {
-  background-color: rgba(81, 138, 96, 0.5);
+  background-color: rgba(82, 232, 170, 0.5);
 }
 html.begrippen .index li:nth-of-type(22) a:not(:hover) {
-  background-color: rgba(96, 231, 141, 0.5);
+  background-color: rgba(109, 162, 88, 0.5);
 }
 html.begrippen .index li:nth-of-type(23) a:not(:hover) {
-  background-color: rgba(120, 194, 178, 0.5);
+  background-color: rgba(56, 156, 65, 0.5);
 }
 html.begrippen .index li:nth-of-type(24) a:not(:hover) {
-  background-color: rgba(42, 179, 59, 0.5);
+  background-color: rgba(102, 237, 166, 0.5);
 }
 html.begrippen .index li:nth-of-type(25) a:not(:hover) {
-  background-color: rgba(49, 141, 27, 0.5);
+  background-color: rgba(34, 141, 89, 0.5);
 }
 html.begrippen .index li:nth-of-type(26) a:not(:hover) {
-  background-color: rgba(116, 144, 82, 0.5);
+  background-color: rgba(94, 223, 35, 0.5);
 }
 html.begrippen .index li:nth-of-type(27) a:not(:hover) {
-  background-color: rgba(69, 203, 103, 0.5);
+  background-color: rgba(17, 202, 143, 0.5);
 }
 html.begrippen .index a {
-  background-color: rgb(123, 175, 166);
+  background-color: rgb(77, 201, 110);
   border: 0.25rem solid rgba(0, 0, 0, 0.875);
   color: #fff;
   display: block;
@@ -7100,13 +7100,13 @@ html.ontwerp[data-ontwerp=dutch] svg.circle {
   fill: #171611;
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.triangle {
-  fill: rgb(61, 203, 91);
+  fill: rgb(16, 183, 108);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.square {
-  fill: rgb(3, 197, 135);
+  fill: rgb(10, 252, 106);
 }
 html.ontwerp[data-ontwerp=identiteiten] svg.circle {
-  fill: rgb(55, 215, 102);
+  fill: rgb(103, 143, 34);
 }
 html.ontwerp[data-ontwerp=interactie] svg.triangle {
   fill: var(--dejade-demuis);
@@ -7212,12 +7212,22 @@ html.vragen .question {
 }
 
 .deiris {
-  --deiris: conic-gradient(rgba(78, 214, 79, 0.5), rgba(24, 248, 106, 0.5), rgba(78, 186, 30, 0.5), rgba(78, 214, 79, 0.5));
+  --deiris: conic-gradient(rgba(87, 233, 25, 0.5), rgba(12, 189, 5, 0.5), rgba(56, 246, 93, 0.5), rgba(87, 233, 25, 0.5));
   background: var(--deiris);
   border: 0.25rem solid #000;
   border-radius: 50%;
   height: 100%;
   width: 100%;
+}
+
+.hetooglid {
+  transform-box: view-box;
+  transform-origin: 503.5px 387px;
+  cursor: pointer;
+}
+
+.depupil {
+  fill: #000;
 }
 
 .logo--galeriehelder {
