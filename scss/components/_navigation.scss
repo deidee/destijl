@@ -1,0 +1,38 @@
+@use "../desoep" as *;
+
+.page-nav {
+  --page-nav-gap: #{de-rem(12px)};
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--page-nav-gap);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: inline-block;
+    line-height: 1.5rem;
+  }
+
+  &[data-page-nav-layout="vertical"] {
+    ul {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &[data-page-nav-sticky] {
+    position: sticky;
+    inset-block-start: var(--page-nav-sticky-offset, 1.5rem);
+    align-self: start;
+  }
+}
