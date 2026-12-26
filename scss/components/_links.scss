@@ -14,55 +14,72 @@ a {
     //text-shadow: 0 de-rem(1) de-rem(1) color.adjust($black, $alpha: -.5);
   }
 
+  &:focus-visible {
+    color: var(--contrast);
+    outline: de-rem(2px) solid var(--contrast);
+    outline-offset: de-rem(2px);
+  }
+
   &[aria-current] {
     color: $contrast;
     font-weight: 600;
   }
 
-  &[href*="alexanderchristiaanjacob.com"] {
+  &[href*="//a22b.com"],
+  &[href*=".a22b.com"],
+  &[href*="//alexanderchristiaanjacob.com"],
+  &[href*=".alexanderchristiaanjacob.com"] {
     &:hover {
       color: $bc-alexander !important;
     }
   }
 
-  &[href*="anbi-collectief.nl"],
-  &[href*="anbicollectief.nl"] {
+  &[href*="//anbi-collectief.nl"],
+  &[href*=".anbi-collectief.nl"],
+  &[href*="//anbicollectief.nl"],
+  &[href*=".anbicollectief.nl"] {
     &:hover {
       color: $bc-anbicollectief-blue !important;
     }
   }
 
-  &[href*="behance.net"] {
+  &[href*="//behance.net"],
+  &[href*=".behance.net"] {
     &:hover {
       color: $bc-behance !important;
     }
   }
 
-  &[href*="dribbble.com"] {
+  &[href*="//dribbble.com"],
+  &[href*=".dribbble.com"] {
     &:hover {
       color: $bc-dribbble-2 !important;
     }
   }
 
-  &[href*="facebook.com"] {
+  &[href*="//facebook.com"],
+  &[href*=".facebook.com"] {
     &:hover {
       color: $bc-facebook !important;
     }
   }
 
-  &[href*="github.com"] {
+  &[href*="//github.com"],
+  &[href*=".github.com"] {
     &:hover {
       color: $bc-github-5 !important;
     }
   }
 
-  &[href*="gitlab.com"] {
+  &[href*="//gitlab.com"],
+  &[href*=".gitlab.com"] {
     &:hover {
       color: $bc-gitlab !important;
     }
   }
 
-  &[href*="instagram.com"] {
+  &[href*="//instagram.com"],
+  &[href*=".instagram.com"] {
     &:hover {
       color: $bc-instagram-4 !important;
     }
@@ -74,69 +91,59 @@ a {
     }
   }*/
 
-  &[href*="linkedin.com"] {
+  &[href*="//linkedin.com"],
+  &[href*=".linkedin.com"] {
     &:hover {
       color: $bc-linkedin !important;
     }
   }
 
-  &[href*="mimesia.biz"],
-  &[href*="mimesia.blue"],
-  &[href*="mimesia.church"],
-  &[href*="mimesia.com"],
-  &[href*="mimesia.community"],
-  &[href*="mimesia.company"],
-  &[href*="mimesia.info"],
-  &[href*="mimesia.gallery"],
-  &[href*="mimesia.link"],
-  &[href*="mimesia.name"],
-  &[href*="mimesia.nl"],
-  &[href*="mimesia.net"],
-  &[href*="mimesia.org"],
-  &[href*="mimesia.science"],
-  &[href*="mimesia.shop"],
-  &[href*="mimesia.us"],
-  &[href*="mimesia.work"],
-  &[href*="mimesia.xyz"] {
+  &[href*="//mimesia."],
+  &[href*=".mimesia."] {
     &:hover {
       color: $bc-mimesia-blue !important;
     }
   }
 
-  &[href*="npmjs.com"] {
+  &[href*="//npmjs.com"],
+  &[href*=".npmjs.com"] {
     &:hover {
       color: $bc-npm !important;
     }
   }
 
-  &[href*="packagist.org"] {
+  &[href*="//packagist.org"],
+  &[href*=".packagist.org"] {
     &:hover {
       color: #f28d1a !important;
     }
   }
 
-  &[href*="stackoverflow.com"] {
+  &[href*="//stackoverflow.com"],
+  &[href*=".stackoverflow.com"] {
     &:hover {
       color: $bc-stackoverflow !important;
     }
   }
 
-  &[href*="twitter.com"] {
+  &[href*="//twitter.com"],
+  &[href*=".twitter.com"] {
     &:hover {
       color: $bc-twitter !important;
     }
   }
 
-  &[href*="x.com"] {
+  &[href*="//x.com"],
+  &[href*=".x.com"] {
     &:hover {
-      color: $black !important;
+      color: var(--contrast) !important;
     }
   }
 }
 
 @media (hover: hover) {
   :root:not(:hover) {
-    a {
+    a:not(:focus-visible) {
       color: currentColor;
     }
   }
