@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deStijl / Data studies</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#f8f8f3;--ink:#131713;--muted:#60665e;--hair:rgb(19 23 19 / 17%);--surface:#fffdf8;
+  --lead:3px;--relief:.65px 1px 1.15px rgb(0 0 0 / 29%);
+  --glass:rgb(35 184 112 / .5);--unit:1.5rem;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#171b18;--ink:#edf0e9;--muted:#a9b5aa;--hair:rgb(224 242 225 / 18%);--surface:#232922}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--paper:#171b18;--ink:#edf0e9;--muted:#a9b5aa;--hair:rgb(224 242 225 / 18%);--surface:#232922}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:8rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}button,select{background:transparent;border:2px solid currentColor;border-radius:0;padding:5px 12px;min-height:36px}
+button{cursor:pointer;transition:background-color .25s ease,filter .25s ease}button:hover,button[aria-pressed=true]{background:var(--glass);filter:drop-shadow(var(--relief))}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+input[type=range]{accent-color:#24945b;max-width:120px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(3.2rem,7.8vw,7.25rem);font-weight:500;line-height:.98;letter-spacing:-.075em}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:500;line-height:1.15;letter-spacing:-.045em}
+h3{font-size:1.1rem;line-height:1.5;font-weight:600}
+small,.small{font-size:14px;line-height:1.5;color:var(--muted)}code{font: .85em/1.5 Consolas,monospace}
+.wrap{width:min(100% - 2*clamp(16px,4vw,48px),1376px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--hair)}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:12px}
+.brand{font-size:20px;font-weight:650;letter-spacing:-.065em;white-space:nowrap}.brand span{font-weight:400}
+nav{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tools label{display:flex;align-items:center;gap:6px;font-size:13px}
+.tools select,.tools button{font-size:13px}
+.hero{padding-block:clamp(36px,6.5vw,96px) 48px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 48px;align-items:end}
+.hero p{max-width:55ch;margin-top:24px}.hero h1 span{display:block;color:var(--muted)}
+.hero aside{position:relative;isolation:isolate;padding:24px 28px 30px;min-height:180px;display:grid;align-content:center}
+.hero aside::before,.hero aside::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero aside::before{background:var(--glass);backdrop-filter:blur(4px)}
+.hero aside::after{border:var(--lead) solid var(--ink);filter:drop-shadow(var(--relief))}
+.hero aside{color:var(--hero-text,var(--ink))}.hero aside small{color:inherit}.big{font-size:clamp(3rem,5vw,5rem);line-height:1;font-weight:350;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.hero aside p{margin:8px 0 0}
+.palette{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin:12px 0 0;flex-wrap:wrap}
+.swatch{width:24px;height:24px;display:inline-block;position:relative}.swatch::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:inherit;filter:drop-shadow(var(--relief));pointer-events:none}
+.study-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 36px;padding:12px 0 72px}
+.study{min-width:0;border-top:3px solid currentColor;padding-top:18px;scroll-margin-top:12px}
+.study.full{grid-column:span 12}.study.seven{grid-column:span 7}.study.five{grid-column:span 5}.study.six{grid-column:span 6}
+.study-head{display:flex;justify-content:space-between;align-items:start;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.study-head p{max-width:65ch;color:var(--muted);margin:7px 0 0;font-size:14px}
+.chart{width:100%;position:relative;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:12px Arial,Helvetica,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.chart .axis-label{fill:var(--muted);font-size:11px}
+.chart .value-label{font-size:11px;font-weight:600;pointer-events:none}
+.chart .guide{stroke:var(--hair);stroke-width:1;vector-effect:non-scaling-stroke}
+.chart .axis{stroke:var(--ink);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.chart .glass{stroke:none;transition:fill .25s ease,opacity .18s ease}
+.chart .lead{fill:none;stroke:var(--ink);stroke-width:var(--lead);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(var(--relief));pointer-events:none}
+.chart .fine{stroke-width:1.15px;filter:none}
+.chart .mark{cursor:pointer;outline:none}
+.chart .mark:hover .lead,.chart .mark:focus-visible .lead,.chart .mark.selected .lead{stroke-width:4px}
+.chart .mark:hover .glass,.chart .mark:focus-visible .glass,.chart .mark.selected .glass{opacity:1}
+.chart .mark:focus-visible .lead{stroke-dasharray:3 2}
+.chart .mark:focus-visible .fine{stroke-width:2px}
+.chart .data-label{pointer-events:none}
+.legend{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:12px 0;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend .swatch{width:15px;height:15px}.legend .swatch::after{filter:none}
+.readout{border-top:1px solid var(--hair);min-height:48px;padding:9px 0;color:var(--muted);font-size:14px}
+.readout strong{color:var(--ink)}
+.chart-actions{display:flex;gap:6px;flex-wrap:wrap}.chart-actions button{font-size:13px;padding:4px 10px;min-height:32px}
+details{border-top:1px solid var(--hair);padding:10px 0;font-size:14px}summary{cursor:pointer;color:var(--muted)}
+.table-scroll{overflow:auto;max-height:300px}table{border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:start;white-space:nowrap;padding:5px 9px;border-bottom:1px solid var(--hair)}th{border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper)}td.num{text-align:end}
+.tooltip{position:fixed;z-index:20;pointer-events:none;background:var(--surface);color:var(--ink);border:2px solid currentColor;filter:drop-shadow(var(--relief));padding:6px 10px;font-size:13px;max-width:min(280px,90vw);opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s}
+.tooltip.visible{opacity:1;transform:translateY(0)}.tooltip[hidden]{display:none}
+footer{padding:24px 0 48px;border-top:3px solid currentColor;font-size:14px;color:var(--muted)}
+@media(max-width:980px){.hero{grid-template-columns:7fr 5fr}.study-grid{gap:36px 24px}.study.seven,.study.five{grid-column:span 6}.header-inner{padding-block:8px;gap:8px 16px}nav{display:none}}
+@media(max-width:720px){html{scroll-padding-top:12rem}.hero{grid-template-columns:1fr;padding-block:40px 36px}.hero aside{min-height:140px}.study-grid{display:block}.study{margin-bottom:36px}.header-inner{align-items:flex-start}.tools{gap:6px}.tools button,.tools select{min-height:32px}.tools label{font-size:12px}.tools input{max-width:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media print{header,.tools,.chart-actions,details,.tooltip{display:none!important}.hero{padding-block:12px}.study{break-inside:avoid}.study-grid{gap:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top">deStijl<span> / data</span></a>
+  <nav aria-label="Studies"><a href="#trend">Trend</a><a href="#allocation">Allocation</a><a href="#hierarchy">Hierarchy</a><a href="#distribution">Distribution</a><a href="#density">Density</a><a href="#network">Network</a></nav>
+  <div class="tools">
+    <select id="theme" aria-label="Colour mode"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <button id="palette" type="button">New deJade palette</button>
+    <label>Glass <input id="opacity" type="range" min="20" max="90" value="50" aria-label="Glass opacity"><output id="opacity-value">50%</output></label>
+  </div>
+</div></header>
+<main id="top" class="wrap">
+  <noscript><p>This standalone study uses JavaScript to draw the charts and their data tables. Enable it to view the examples.</p></noscript>
+  <section class="hero">
+    <div><h1>Data <span>in glass.</span></h1><p>Studies in the visual language of <i>hetGlas</i> and <i>hetLood</i>. Colour relates data; contour defines geometry. A single palette persists across each study, rather than assigning a random colour to every observation.</p><div class="palette" id="palette-legend"></div></div>
+    <aside><small>Illustrative studio dataset · annual workload</small><span class="big" id="total">—</span><p>hours across three disciplines</p></aside>
+  </section>
+  <div class="study-grid">
+    <section class="study full" id="trend">
+      <div class="study-head"><div><h2>Workload over time</h2><p>Monthly design and technology hours. Transparent fields intersect; distinct contours preserve the two series.</p></div><div class="chart-actions" aria-label="Trend rendering"><button id="area" aria-pressed="true">Glass area</button><button id="line" aria-pressed="false">Line only</button></div></div>
+      <div class="legend" id="legend-trend"></div><div id="chart-trend" class="chart"></div><div class="readout" id="readout-trend" aria-live="polite">Select a point for its value.</div>
+      <details><summary>Data table (all three disciplines)</summary><div class="table-scroll" id="table-trend"></div></details>
+    </section>
+    <section class="study seven" id="allocation">
+      <div class="study-head"><div><h2>Allocation</h2><p>Hours by workstream and discipline. Switch between absolute and proportional views.</p></div><div class="chart-actions"><button id="absolute" aria-pressed="true">Hours</button><button id="relative" aria-pressed="false">%</button></div></div>
+      <div class="legend" id="legend-allocation"></div><div id="chart-allocation" class="chart"></div><div class="readout" id="readout-allocation" aria-live="polite">Select a segment to inspect its contribution.</div>
+      <details><summary>Data table</summary><div class="table-scroll" id="table-allocation"></div></details>
+    </section>
+    <section class="study five" id="hierarchy">
+      <div class="study-head"><div><h2>Hierarchy</h2><p>Area is proportional to the hours assigned to each kind of work. Colour identifies its largest discipline.</p></div></div>
+      <div class="legend" id="legend-hierarchy"></div><div id="chart-hierarchy" class="chart"></div><div class="readout" id="readout-hierarchy" aria-live="polite">Select a field for its share of total work.</div>
+      <details><summary>Data table</summary><div class="table-scroll" id="table-hierarchy"></div></details>
+    </section>
+    <section class="study seven" id="distribution">
+      <div class="study-head"><div><h2>Distribution</h2><p>Seventy-two fictional projects, plotted by effort and outcome. Shapes distinguish disciplines independently of colour.</p></div><div class="chart-actions"><button id="all-points" aria-pressed="true">All</button><button id="design-points" aria-pressed="false">Design</button><button id="tech-points" aria-pressed="false">Technology</button><button id="research-points" aria-pressed="false">Research</button></div></div>
+      <div id="legend-distribution" class="legend"></div><div id="chart-distribution" class="chart"></div><div class="readout" id="readout-distribution" aria-live="polite">Select a project to inspect its coordinates.</div>
+      <details><summary>Data table</summary><div class="table-scroll" id="table-distribution"></div></details>
+    </section>
+    <section class="study five" id="density">
+      <div class="study-head"><div><h2>Density</h2><p>Illustrative weekly activity in three-hour intervals. One hue; transparency encodes magnitude.</p></div></div>
+      <div id="chart-density" class="chart"></div><div id="legend-density" class="legend"></div><div class="readout" id="readout-density" aria-live="polite">Select a cell for its activity count.</div>
+      <details><summary>Data table</summary><div class="table-scroll" id="table-density"></div></details>
+    </section>
+    <section class="study full" id="network">
+      <div class="study-head"><div><h2>Relationships</h2><p>An algorithmic network of fictional collaborations. Each node represents one project; an edge denotes a shared collaborator.</p></div><div class="chart-actions"><button id="network-toggle" aria-pressed="true">Cross-discipline links</button></div></div>
+      <div class="legend" id="legend-network"></div><div id="chart-network" class="chart"></div><div class="readout" id="readout-network" aria-live="polite">Select a node to highlight its connections. Use arrow keys to explore.</div>
+      <details><summary>Data table</summary><div class="table-scroll" id="table-network"></div></details>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">All data are fictional and the studies are independent examples, rather than one reconciled dataset. deJade colours are sampled deterministically from the original RGB ranges. The opacity of density cells encodes magnitude. No external libraries, fonts or images are required.</div></footer>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const labels=['Design','Technology','Research'];
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const trend=[[32,46,59,48,70,62,81,73,56,86,73,92],[51,38,44,65,57,79,66,74,89,82,96,83],[13,21,17,28,22,32,28,24,37,29,39,42]];
+const allocation=[['Identities',58,25,18],['Web applications',36,94,15],['Data visualisation',42,68,31],['Art & experiments',55,29,49],['Documentation',16,31,20]];
+const sum=a=>a.reduce((s,v)=>s+v,0);
+const format=n=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:1});
+const darkMode=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+function labelInk(i,a=opacity){
+ const bg=darkMode()?[23,27,24]:[248,248,243];
+ const rgb=colors[i].map((v,j)=>(a*v+(1-a)*bg[j])/255);
+ const linear=rgb.map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ const l=linear[0]*.2126+linear[1]*.7152+linear[2]*.0722;
+ return l>.179?'#101310':'#ffffff';
+}
+let seed=2026,opacity=.5,area=true,relative=false,pointFilter=-1,crossLinks=true,selectedNode=null,networkFocus=0;
+const rnd=(initial)=>{let v=initial>>>0;return()=>{v=(Math.imul(v,1664525)+1013904223)>>>0;return v/4294967296}};
+const rand=rnd(91834);
+const points=Array.from({length:72},(_,i)=>{const g=i%3,x=4+rand()*74,y=Math.max(2,Math.min(9.8,3.8+.055*x+(rand()-.5)*3.2+(g-1)*.52));return {id:i+1,g,x:Math.round(x),y:Math.round(y*10)/10}});
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const heat=days.map((d,i)=>Array.from({length:8},(_,j)=>Math.round(Math.max(0,Math.sin((j-1)/7*Math.PI)*(.65+.25*rand())*70+(i<5?22:0)+rand()*12-10))));
+const networks=Array.from({length:66},(_,i)=>({id:i+1,g:i%3}));
+const edges=[];
+for(let i=0;i<networks.length;i++)for(let j=i+1;j<networks.length;j++){let same=networks[i].g===networks[j].g;if(rand()<(same?.13:.018))edges.push([i,j]);}
+const byNode=networks.map((_,i)=>edges.filter(e=>e.includes(i)).map(e=>e[0]===i?e[1]:e[0]));
+let colors=[];
+function recolor(){
+ const r=rnd(seed);colors=Array.from({length:3},()=>[Math.round(r()*127.5),Math.round(127.5+r()*127.5),Math.round(r()*191.25)]);
+ // Maintain distinguishable categorical samples; all candidates remain within deJade ranges.
+ for(let i=1;i<colors.length;i++){let tries=0;while(colors.slice(0,i).some(c=>Math.hypot(...c.map((v,j)=>v-colors[i][j]))<65)&&tries++<50)colors[i]=[Math.round(r()*127.5),Math.round(127.5+r()*127.5),Math.round(r()*191.25)];}
+ document.documentElement.style.setProperty('--glass',rgba(0));
+ document.documentElement.style.setProperty('--hero-text',labelInk(0));
+}
+function rgba(i,a=opacity){return 'rgb('+colors[i%colors.length].join(' ')+' / '+a.toFixed(3)+')'}
+function S(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e}
+function add(parent,tag,attrs,text){const e=S(tag,attrs,text);parent.append(e);return e}
+function chart(id,h){const el=$('chart-'+id);const w=Math.max(260,Math.floor(el.clientWidth||480));const svg=S('svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':document.querySelector('#'+({trend:'trend',allocation:'allocation',hierarchy:'hierarchy',distribution:'distribution',density:'density',network:'network'}[id])+' h2').textContent});el.replaceChildren(svg);return {svg,w,h}}
+const text=(svg,x,y,t,attrs={})=>add(svg,'text',{x,y,...attrs},t);
+const line=(svg,x1,y1,x2,y2,cls='guide',extra={})=>add(svg,'line',{x1,y1,x2,y2,class:cls,...extra});
+function showTip(evt,t){const tip=$('tooltip');tip.textContent=t;tip.hidden=false;tip.classList.add('visible');const x=Math.min(evt.clientX+12,innerWidth-tip.offsetWidth-8);const y=Math.max(8,Math.min(evt.clientY+12,innerHeight-tip.offsetHeight-8));tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px'}
+function hideTip(){const tip=$('tooltip');tip.classList.remove('visible');tip.hidden=true}
+function detail(id,label){$('readout-'+id).textContent=label}
+function mark(svg,id,label,select=null,tab=true){
+ const g=add(svg,'g',{class:'mark',role:'button','aria-label':label,tabindex:tab?0:-1});
+ add(g,'title',{},label);
+ g.addEventListener('pointerenter',e=>showTip(e,label));g.addEventListener('pointermove',e=>showTip(e,label));g.addEventListener('pointerleave',hideTip);
+ const act=()=>{svg.querySelectorAll('.mark.selected').forEach(m=>m.classList.remove('selected'));g.classList.add('selected');detail(id,label);if(select)select()};
+ g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}});
+ return g
+}
+function pane(parent,tag,attrs,fill,fine=false){add(parent,tag,{...attrs,class:'glass',fill,style:'fill:'+fill});add(parent,tag,{...attrs,class:'lead'+(fine?' fine':''),'aria-hidden':'true'})}
+function legend(id,items){const el=$(id);el.replaceChildren(...items.map(([name,color,shape])=>{const span=document.createElement('span');const sw=document.createElement('i');sw.className='swatch';sw.style.background=color;if(shape==='circle')sw.style.borderRadius='50%';if(shape==='diamond'){sw.style.transform='rotate(45deg) scale(.8)'}span.append(sw,document.createTextNode(name));return span}))}
+function table(id,headers,rows){const el=$('table-'+id);const table=document.createElement('table');const tr=table.createTHead().insertRow();headers.forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;tr.append(th)});const body=table.createTBody();rows.forEach(row=>{const tr=body.insertRow();row.forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(typeof v==='number')td.className='num'})});el.replaceChildren(table)}
+function renderTrend(){
+ const {svg,w,h}=chart('trend',wTrend());const m={l:42,r:22,t:20,b:36},pw=w-m.l-m.r,ph=h-m.t-m.b;
+ const x=i=>m.l+i*pw/11,y=v=>m.t+ph*(1-v/110);const base=y(0);
+ for(let v=0;v<=100;v+=20){line(svg,m.l,y(v),w-m.r,y(v));text(svg,m.l-9,y(v)+4,v,{'text-anchor':'end',class:'axis-label'})}
+ line(svg,m.l,base,w-m.r,base,'axis');
+ months.forEach((v,i)=>{if(w>480||i%2===0||i===11)text(svg,x(i),h-12,v,{'text-anchor':'middle',class:'axis-label'})});
+ // Two outlined, overlapping fields. Draw fills first to keep lead contours distinct.
+ const lines=trend.slice(0,2).map(arr=>arr.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' '));
+ if(area)lines.forEach((d,i)=>add(svg,'path',{d:d+' L'+x(11)+' '+base+' L'+x(0)+' '+base+' Z',class:'glass',style:'fill:'+rgba(i,opacity*.72)}));
+ lines.forEach((d,i)=>{add(svg,'path',{d,class:'lead',...(i?{'stroke-dasharray':'7 4'}:{})});if(!area)add(svg,'path',{d,fill:'none',stroke:rgba(i,.92),'stroke-width':'1.1','vector-effect':'non-scaling-stroke','pointer-events':'none'})});
+ trend.slice(0,2).forEach((a,g)=>a.forEach((v,i)=>{const label=months[i]+' · '+labels[g]+' · '+v+' hours';const el=mark(svg,'trend',label);if(g===0)pane(el,'circle',{cx:x(i),cy:y(v),r:5.1},rgba(g));else pane(el,'rect',{x:x(i)-4.5,y:y(v)-4.5,width:9,height:9},rgba(g))}));
+ legend('legend-trend',[[labels[0],rgba(0),'circle'],[labels[1],rgba(1),'square']]);
+}
+function wTrend(){return $('chart-trend').clientWidth<560?270:330}
+function renderAllocation(){
+ const {svg,w,h}=chart('allocation',294),left=w<460?103:139,right=19,top=15,pw=w-left-right,step=47,bh=29,max=relative?100:Math.ceil(Math.max(...allocation.map(r=>sum(r.slice(1))))/50)*50;
+ const tx=v=>left+pw*v/max;
+ const ticks=relative?[0,25,50,75,100]:[0,max/4,max/2,max*.75,max];
+ ticks.forEach(v=>{line(svg,tx(v),3,tx(v),top+step*5-15);text(svg,tx(v),h-14,format(v)+(relative?'%':''),{'text-anchor':'middle',class:'axis-label'})});
+ allocation.forEach((r,i)=>{let y=top+i*step,acc=0,total=sum(r.slice(1));text(svg,0,y+19,r[0],{style:'font-size:'+(w<460?10:12)+'px'});r.slice(1).forEach((v,g)=>{const value=relative?100*v/total:v,ww=pw*value/max;const el=mark(svg,'allocation',r[0]+' · '+labels[g]+' · '+v+' h · '+format(v/total*100)+'%');pane(el,'rect',{x:tx(acc),y,width:ww,height:bh},rgba(g));if(ww>31)text(el,tx(acc)+ww/2,y+19,relative?Math.round(value)+'%':v,{'text-anchor':'middle',class:'value-label',style:'fill:'+labelInk(g)});acc+=value})});
+ legend('legend-allocation',labels.map((v,i)=>[v,rgba(i)]));
+}
+const tree=allocation.map(r=>({name:r[0],value:sum(r.slice(1)),g:r.slice(1).indexOf(Math.max(...r.slice(1)))})).sort((a,b)=>b.value-a.value);
+function partition(items,x,y,w,h,out){
+ if(items.length===1){out.push({...items[0],x,y,w,h});return}
+ const total=sum(items.map(v=>v.value));let cut=1,acc=items[0].value;while(cut<items.length-1&&acc+items[cut].value/2<total/2){acc+=items[cut].value;cut++}
+ const z=acc/total;
+ if(w>=h){partition(items.slice(0,cut),x,y,w*z,h,out);partition(items.slice(cut),x+w*z,y,w*(1-z),h,out)}
+ else{partition(items.slice(0,cut),x,y,w,h*z,out);partition(items.slice(cut),x,y+h*z,w,h*(1-z),out)}
+}
+function renderHierarchy(){
+ const {svg,w,h}=chart('hierarchy',294),items=[],total=sum(tree.map(v=>v.value));
+ partition(tree,2,2,w-4,h-4,items);
+ items.forEach((r,i)=>{
+  const el=mark(svg,'hierarchy',r.name+' · '+r.value+' hours · '+format(100*r.value/total)+'% of allocation · largest discipline: '+labels[r.g]);
+  const alpha=opacity*(.56+.44*(r.value/tree[0].value)),fill=rgba(r.g,alpha),ink='fill:'+labelInk(r.g,alpha);
+  pane(el,'rect',{x:r.x,y:r.y,width:r.w,height:r.h},fill);
+  if(r.w>65&&r.h>45){
+   const capacity=Math.max(5,Math.floor((r.w-18)/6.7));
+   const words=r.name.split(' '),lines=[];let current='';
+   for(const word of words){if((current+' '+word).trim().length>capacity&&current){lines.push(current);current=word}else current=(current+' '+word).trim()}
+   if(current)lines.push(current);
+   lines.slice(0,2).forEach((v,j)=>text(el,r.x+10,r.y+21+j*15,v.length>capacity?v.slice(0,capacity-1)+'…':v,{class:'data-label',style:ink}));
+   if(r.h>55)text(el,r.x+10,r.y+21+Math.min(lines.length,2)*15,format(r.value)+' h',{class:'value-label',style:ink});
+  }
+ });
+ legend('legend-hierarchy',labels.map((v,i)=>[v,rgba(i)]));
+}
+function renderDistribution(){
+ const {svg,w,h}=chart('distribution',320),m={l:38,r:14,t:18,b:42},pw=w-m.l-m.r,ph=h-m.t-m.b,x=v=>m.l+v/80*pw,y=v=>m.t+(10-v)/10*ph;
+ for(let v=0;v<=10;v+=2){line(svg,m.l,y(v),w-m.r,y(v));text(svg,m.l-8,y(v)+4,v,{'text-anchor':'end',class:'axis-label'})}
+ for(let v=0;v<=80;v+=20){line(svg,x(v),m.t,x(v),h-m.b);text(svg,x(v),h-21,v,{'text-anchor':'middle',class:'axis-label'})}
+ line(svg,m.l,h-m.b,w-m.r,h-m.b,'axis');line(svg,m.l,m.t,m.l,h-m.b,'axis');text(svg,w/2,h-4,'Effort · hours',{'text-anchor':'middle',class:'axis-label'});text(svg,m.l,m.t-5,'Outcome / 10',{class:'axis-label'});
+ points.filter(p=>pointFilter<0||p.g===pointFilter).forEach(p=>{const el=mark(svg,'distribution','Project '+String(p.id).padStart(2,'0')+' · '+labels[p.g]+' · '+p.x+' h · '+p.y+'/10');const a=x(p.x),b=y(p.y),r=5.1;if(p.g===0)pane(el,'circle',{cx:a,cy:b,r},rgba(p.g));else if(p.g===1)pane(el,'rect',{x:a-r,y:b-r,width:r*2,height:r*2},rgba(p.g));else pane(el,'path',{d:'M'+a+' '+(b-r*1.35)+'L'+(a+r*1.35)+' '+b+'L'+a+' '+(b+r*1.35)+'L'+(a-r*1.35)+' '+b+'Z'},rgba(p.g))});
+ legend('legend-distribution',labels.map((v,i)=>[v,rgba(i),['circle','square','diamond'][i]]));
+}
+function heatAlpha(v){return .04+Math.min(.92,opacity*1.6)*v/100}
+function renderDensity(){
+ const {svg,w,h}=chart('density',320),left=38,top=23,right=3,bottom=6,cw=(w-left-right)/8,ch=(h-top-bottom)/7;
+ for(let j=0;j<8;j++)text(svg,left+cw*(j+.5),14,String(j*3).padStart(2,'0'),{'text-anchor':'middle',class:'axis-label'});
+ days.forEach((day,i)=>{text(svg,0,top+ch*(i+.5)+4,day,{class:'axis-label'});for(let j=0;j<8;j++){const v=heat[i][j],lx=left+cw*j,ly=top+ch*i;const el=mark(svg,'density',day+' · '+String(j*3).padStart(2,'0')+':00–'+String((j+1)*3).padStart(2,'0')+':00 · '+v+' events',null,true);pane(el,'rect',{x:lx+1,y:ly+1,width:cw-2,height:ch-2},rgba(0,heatAlpha(v)),true);if(cw>29&&ch>17)text(el,lx+cw/2,ly+ch/2+4,v,{'text-anchor':'middle',class:'value-label',style:'fill:'+labelInk(0,heatAlpha(v))})}});
+ legend('legend-density',[0,25,50,75,100].map(v=>[String(v),rgba(0,heatAlpha(v))]));
+}
+function renderNetwork(){
+ const mobile=$('chart-network').clientWidth<540,{svg,w,h}=chart('network',mobile?520:430);
+ const centers=mobile?[[w*.5,h*.18],[w*.31,h*.56],[w*.72,h*.8]]:[[w*.21,h*.44],[w*.53,h*.24],[w*.79,h*.67]];
+ const rng=rnd(2526);const per=[0,0,0],radius=Math.min(w*(mobile?.19:.115),h*.26);
+ const pos=networks.map(p=>{const i=per[p.g]++,a=i*Math.PI*(3-Math.sqrt(5))+(rng()-.5)*.24,r=radius*Math.sqrt((i+.5)/22);return {x:centers[p.g][0]+Math.cos(a)*r,y:centers[p.g][1]+Math.sin(a)*r}});
+ edges.forEach(([a,b])=>{const same=networks[a].g===networks[b].g;if(!same&&!crossLinks)return;const emph=selectedNode===a||selectedNode===b;const active=selectedNode===null||emph;add(svg,'line',{x1:pos[a].x,y1:pos[a].y,x2:pos[b].x,y2:pos[b].y,stroke:'var(--ink)','stroke-opacity':selectedNode===null?(same?.22:.32):(active?.85:.06),'stroke-width':emph?1.8:.7,'vector-effect':'non-scaling-stroke',...(same?{}:{'stroke-dasharray':'3 3'})})});
+ networks.forEach((p,i)=>{const active=selectedNode===null||selectedNode===i||byNode[selectedNode].includes(i),el=mark(svg,'network','Project '+String(p.id).padStart(2,'0')+' · '+labels[p.g]+' · '+byNode[i].length+' connected projects',()=>{selectedNode=selectedNode===i?null:i;networkFocus=i;hideTip();renderNetwork();$('chart-network').querySelector('[data-project="'+i+'"]')?.focus()},i===networkFocus);el.setAttribute('opacity',active?1:.22);el.setAttribute('data-project',i);el.addEventListener('keydown',e=>{let next=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(i+1)%networks.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(i+networks.length-1)%networks.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=networks.length-1;else return;e.preventDefault();networkFocus=next;svg.querySelectorAll('[data-project]').forEach(n=>n.setAttribute('tabindex',+n.getAttribute('data-project')===next?0:-1));svg.querySelector('[data-project="'+next+'"]')?.focus()});const a=pos[i],r=mobile?4.7:6;if(p.g===0)pane(el,'circle',{cx:a.x,cy:a.y,r},rgba(p.g));else if(p.g===1)pane(el,'rect',{x:a.x-r,y:a.y-r,width:2*r,height:2*r},rgba(p.g));else pane(el,'path',{d:'M'+a.x+' '+(a.y-r*1.3)+'L'+(a.x+r*1.3)+' '+a.y+'L'+a.x+' '+(a.y+r*1.3)+'L'+(a.x-r*1.3)+' '+a.y+'Z'},rgba(p.g))});
+ centers.forEach((c,i)=>text(svg,c[0],Math.max(14,c[1]-radius-16),labels[i],{'text-anchor':'middle',class:'data-label','font-weight':'600'}));
+ legend('legend-network',labels.map((v,i)=>[v,rgba(i),['circle','square','diamond'][i]]));
+}
+function renderAll(){
+ recolor();legend('palette-legend',labels.map((v,i)=>[v,rgba(i)]));$('total').textContent=format(sum(trend.flat()));
+ renderTrend();renderAllocation();renderHierarchy();renderDistribution();renderDensity();renderNetwork();
+}
+function pressed(ids,i){ids.forEach((id,j)=>$(id).setAttribute('aria-pressed',String(j===i)))}
+$('theme').addEventListener('change',e=>{document.documentElement.dataset.theme=e.target.value;renderAll()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if($('theme').value==='auto')renderAll()});
+$('palette').addEventListener('click',()=>{seed=(seed+7919)>>>0;renderAll()});
+$('opacity').addEventListener('input',e=>{opacity=Number(e.target.value)/100;$('opacity-value').value=e.target.value+'%';renderAll()});
+$('area').addEventListener('click',()=>{area=true;pressed(['area','line'],0);renderTrend()});
+$('line').addEventListener('click',()=>{area=false;pressed(['area','line'],1);renderTrend()});
+$('absolute').addEventListener('click',()=>{relative=false;pressed(['absolute','relative'],0);renderAllocation()});
+$('relative').addEventListener('click',()=>{relative=true;pressed(['absolute','relative'],1);renderAllocation()});
+['all-points','design-points','tech-points','research-points'].forEach((id,i)=>$(id).addEventListener('click',()=>{pointFilter=i-1;pressed(['all-points','design-points','tech-points','research-points'],i);renderDistribution()}));
+$('network-toggle').addEventListener('click',()=>{crossLinks=!crossLinks;$('network-toggle').setAttribute('aria-pressed',String(crossLinks));renderNetwork()});
+table('trend',['Month',...labels],months.map((m,i)=>[m,...trend.map(a=>a[i])]));
+table('allocation',['Workstream',...labels,'Total'],allocation.map(r=>[...r,sum(r.slice(1))]));
+table('hierarchy',['Workstream','Hours','Share'],tree.map(r=>[r.name,r.value,format(r.value/sum(tree.map(v=>v.value))*100)+'%']));
+table('distribution',['Project','Discipline','Hours','Outcome / 10'],points.map(p=>[p.id,labels[p.g],p.x,p.y]));
+table('density',['Day',...Array.from({length:8},(_,i)=>String(i*3).padStart(2,'0')+':00')],days.map((d,i)=>[d,...heat[i]]));
+table('network',['Project','Discipline','Connected projects'],networks.map((p,i)=>[p.id,labels[p.g],byNode[i].map(j=>j+1).join(', ')||'—']));
+let queued=false;const dimensions=new Map();const observer=new ResizeObserver(entries=>{let changed=false;for(const e of entries){const w=Math.floor(e.contentRect.width);if(dimensions.get(e.target)!==w){dimensions.set(e.target,w);changed=true}}if(changed&&!queued){queued=true;requestAnimationFrame(()=>{queued=false;renderAll()})}});
+document.querySelectorAll('.chart').forEach(el=>observer.observe(el));renderAll();
+</script>
+</body>
+</html>
