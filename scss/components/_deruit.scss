@@ -14,7 +14,7 @@ $demelk-diffusion: 8px !default;
 $derook-color: rgb(0 0 0 / 25%) !default;
 $derook-diffusion: 4px !default;
 
-$hetlood-color: currentColor !default;
+$hetlood-color: var(--contrast) !default;
 $hetlood-thickness: 3px !default;
 $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 

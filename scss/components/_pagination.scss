@@ -1,0 +1,35 @@
+@use "../desoep" as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .375rem;
+
+  margin-block: 1.5rem;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+  }
+
+  > li > :is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+
+    padding-inline: .375rem;
+    box-sizing: border-box;
+    line-height: 1.5rem;
+
+    text-decoration: none;
+  }
+
+  [aria-disabled="true"] {
+    opacity: .4;
+  }
+}
