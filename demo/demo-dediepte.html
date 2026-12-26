@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="de2023.css">
     <link rel="stylesheet" href="detype.css">
     <script defer src="https://pro.fontawesome.com/releases/v5.2.0/js/all.js" integrity="sha384-yBZ34R8uZDBb7pIwm+whKmsCiRDZXCW1vPPn/3Gz0xm4E95frfRNrOmAUfGbSGqN" crossorigin="anonymous"></script>
-        <script defer src="js/dediepte.js"></script>
+        <script defer src="js/descene.js"></script>
     <style>
         .dediepte-demo .depth-intro,
         .dediepte-demo .depth-lab {
@@ -42,7 +42,7 @@
         }
     </style>
 </head>
-<body id="top">
+<body id="top" data-descene>
     
 <header class="py-12">
     <div class="container">
@@ -134,7 +134,7 @@
                 <p>Beweeg de aanwijzer en scrol door de pagina. De geometrie reageert op de omgeving; de typografie en bediening blijven op hun plaats.</p>
                 <p><a href="#depth-lab">Naar het dieptelaboratorium</a></p>
             </div>
-            <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+            <div class="depth-scene" data-descene aria-hidden="true">
     <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
                     <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(0 250 250)"/>
                     <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(1.8 250 250)"/>
@@ -271,7 +271,7 @@
                 <section class="depth-study">
                     <h2>Gelaagdheid</h2>
                     <p>Vlakken op verschillende dieptes bewegen op verschillende snelheden.</p>
-                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+                    <div class="depth-scene" data-descene aria-hidden="true">
     <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
                     <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(0 250 250)"/>
                     <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(1.8 250 250)"/>
@@ -383,7 +383,7 @@
                 <section class="depth-study">
                     <h2>Materie</h2>
                     <p>Glasschermen verstrooien het beeld erachter. De contouren behouden hun dikte.</p>
-                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+                    <div class="depth-scene" data-descene aria-hidden="true">
     <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
                     <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(0 250 250)"/>
                     <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(1.8 250 250)"/>
@@ -495,7 +495,7 @@
                 <section class="depth-study">
                     <h2>Continuïteit</h2>
                     <p>Ook tijdens het scrollen verloopt de beweging geleidelijk.</p>
-                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+                    <div class="depth-scene" data-descene aria-hidden="true">
     <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
                     <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(0 250 250)"/>
                     <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(1.8 250 250)"/>
@@ -604,7 +604,7 @@
     <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="16" data-depth-demo-glass></div>
 </div>
                 </section>
-                <section class="depth-static" data-dediepte-scene>
+                <section class="depth-static" data-descene>
                     <h2>Stilstaande bediening</h2>
                     <div class="deruit hetpaneel" data-dediepte="1" data-dediepte-parallax="none" data-dediepte-diffusion="none" data-hetglas-material="milk">
                         <p>Het paneel reageert op het licht zonder dat de inhoud beweegt.</p>
