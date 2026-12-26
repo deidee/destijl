@@ -1,0 +1,29 @@
+// deDiepte.
+// De waarden komen uit dediepte.js; zonder script blijft de oorspronkelijke
+// vormgeving intact. Translate staat los van de bestaande transform/rotatie.
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+
+  [data-dediepte][data-dediepte-active]:not([data-dediepte-parallax="none"]) {
+    translate: var(--dediepte-x, 0px) var(--dediepte-y, 0px);
+  }
+
+  [data-dediepte][data-dediepte-active]:not([data-dediepte-diffusion="none"]) {
+    --hetglas-depth-scale: var(--dediepte-material-depth, 1);
+  }
+
+  // Het reliëf blijft een eigenschap van hetLood. De diepte bepaalt de
+  // afstand en richting van de schaduw, niet de lijndikte.
+
+  [data-dediepte][data-dediepte-active]:not([data-hetlood-relief="none"]):not([data-dediepte-shadow="none"]) {
+    --hetlood-dynamic-shadow: var(--dediepte-sx, 0px) var(--dediepte-sy, 0px) 1.15px rgb(0 0 0 / 29%);
+
+    &[data-hetlood-relief="low"] {
+      --hetlood-dynamic-shadow: calc(var(--dediepte-sx, 0px) * .5) calc(var(--dediepte-sy, 0px) * .5) .6px rgb(0 0 0 / 20%);
+    }
+
+    &[data-hetlood-relief="high"] {
+      --hetlood-dynamic-shadow: calc(var(--dediepte-sx, 0px) * 2.5) calc(var(--dediepte-sy, 0px) * 2.5) 2px rgb(0 0 0 / 35%);
+    }
+  }
+}

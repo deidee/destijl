@@ -1,0 +1,11 @@
+<div class="depth-scene" data-dediepte-scene aria-hidden="true">
+    <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
+        {% for k in 0..99 %}
+            <ellipse cx="250" cy="250" rx="{{ 220 - variant * 12 }}" ry="{{ 55 + variant * 17 }}" transform="rotate({{ k * 1.8 }} 250 250)"/>
+        {% endfor %}
+    </svg>
+    <div class="deruit depth-field depth-a" data-dediepte=".35" data-deruit-shape="circle" data-hetglas-jade="{{ 1 + variant * 4 }}" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-b" data-dediepte=".8" data-deruit-shape="diamond" data-hetglas-jade="{{ 2 + variant * 4 }}" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-c" data-dediepte="1.3" data-hetglas-jade="{{ 3 + variant * 4 }}" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="{{ 4 + variant * 4 }}" data-depth-demo-glass></div>
+</div>

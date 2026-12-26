@@ -70,6 +70,20 @@ gulp.task('icons:watch', function () {
     return gulp.watch('./icons/**/*.svg', gulp.series('icons', 'twig'));
 });
 
+// Optionele JavaScript-componenten.
+gulp.task('js:demo', function () {
+    return gulp.src('./js/**/*.js').pipe(gulp.dest('./demo/js'));
+});
+
+gulp.task('js:dist', function () {
+    return gulp.src('./js/**/*.js').pipe(gulp.dest('./dist/js'));
+});
+
+gulp.task('js', gulp.parallel('js:demo', 'js:dist'));
+gulp.task('js:watch', function () {
+    return gulp.watch('./js/**/*.js', gulp.series('js'));
+});
+
 gulp.task('twig', function () {
     return gulp.src(['./templates/[^_]*.twig', '!templates'])
         .pipe(twig({extname: false, data: {
@@ -198,4 +212,4 @@ gulp.task('twig', function () {
         .pipe(gulp.dest('demo'));
 });
 
-gulp.task('default', gulp.series(gulp.parallel('sass', 'icons'), 'twig'));
+gulp.task('default', gulp.series(gulp.parallel('sass', 'icons', 'js'), 'twig'));

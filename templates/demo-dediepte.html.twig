@@ -1,0 +1,169 @@
+{% extends 'layout/default.html.twig' %}
+{% block title %}de demo van diepte{% endblock %}
+{% block header %}
+    {% include '_header.html.twig' %}
+    {% include '_page-title.html.twig' with {site: 'dedemo', page: 'Diepte'} %}
+{% endblock %}
+{% block head %}
+    <script defer src="js/dediepte.js"></script>
+    <style>
+        .dediepte-demo .depth-intro,
+        .dediepte-demo .depth-lab {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 3rem;
+            align-items: start;
+        }
+        .dediepte-demo .depth-intro { align-items: center; min-height: 65vh; }
+        .dediepte-demo .depth-lab { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); margin-block: 4.5rem; }
+        .dediepte-demo .depth-controls { position: sticky; top: 6rem; }
+        .dediepte-demo .depth-controls label { display: flex; justify-content: space-between; padding-block: .375rem; }
+        .dediepte-demo .depth-controls input[type=range] { width: 100%; }
+        .dediepte-demo .depth-controls output { font-variant-numeric: tabular-nums; }
+        .dediepte-demo .depth-controls button { margin-block: .375rem; }
+        .dediepte-demo .depth-study { min-height: 32rem; margin-block: 1.5rem 4.5rem; }
+        .dediepte-demo .depth-scene { position: relative; isolation: isolate; min-height: 27rem; margin-block: 1.5rem 3rem; }
+        .dediepte-demo .depth-art { position: absolute; inset: -5%; width: 110%; height: 110%; opacity: .3; pointer-events: none; }
+        .dediepte-demo .depth-field { position: absolute; pointer-events: none; }
+        .dediepte-demo .depth-a { left: 10%; top: 12%; width: 58%; }
+        .dediepte-demo .depth-b { left: 40%; top: 20%; width: 43%; }
+        .dediepte-demo .depth-c { left: 5%; top: 53%; width: 88%; height: 23%; }
+        .dediepte-demo .depth-d { left: 65%; top: 62%; width: 27%; }
+        .dediepte-demo .depth-static { margin-block: 3rem; }
+        @media (max-width: 750px) {
+            .dediepte-demo .depth-intro, .dediepte-demo .depth-lab { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+            .dediepte-demo .depth-controls { position: static; }
+            .dediepte-demo .depth-scene { min-height: 20rem; overflow: clip; }
+            .dediepte-demo .depth-study { min-height: 25rem; }
+        }
+    </style>
+{% endblock %}
+{% block main %}
+<main id="content" class="dediepte-demo">
+    <div class="container">
+        <section class="depth-intro">
+            <div>
+                <h2>Vlak. Toch diep.</h2>
+                <p>Beweeg de aanwijzer en scrol door de pagina. De geometrie reageert op de omgeving; de typografie en bediening blijven op hun plaats.</p>
+                <p><a href="#depth-lab">Naar het dieptelaboratorium</a></p>
+            </div>
+            {% include '_dediepte-scene.html.twig' with {variant: 0} %}
+        </section>
+
+        <div class="depth-lab" id="depth-lab">
+            <aside class="depth-controls" aria-label="Instellingen voor diepte">
+                <h2>Instellingen</h2>
+                {% for control in [
+                    {id: 'pointer', label: 'Aanwijzerparallax', value: 12, max: 60, step: 1},
+                    {id: 'scroll', label: 'Scrollparallax', value: 32, max: 120, step: 1},
+                    {id: 'tilt', label: 'Apparaatkanteling', value: 12, max: 60, step: 1},
+                    {id: 'inertia', label: 'Inertie', value: 65, max: 95, step: 1},
+                    {id: 'shadow', label: 'Schaduwintensiteit', value: 2, max: 12, step: 0.5},
+                    {id: 'diffusion', label: 'Diffusie', value: 4, max: 12, step: 0.5}
+                ] %}
+                    <label for="depth-{{ control.id }}">{{ control.label }} <output id="depth-value-{{ control.id }}" for="depth-{{ control.id }}">{{ control.value }}</output></label>
+                    <input id="depth-{{ control.id }}" data-depth-control="{{ control.id }}" type="range" min="0" max="{{ control.max }}" step="{{ control.step }}" value="{{ control.value }}">
+                {% endfor %}
+                <label for="depth-light"><span><input id="depth-light" type="checkbox" checked> Dynamisch licht</span></label>
+                <label for="depth-motion"><span><input id="depth-motion" type="checkbox" checked> Beweging</span></label>
+                <button id="depth-sensor" type="button">Apparaatkanteling inschakelen</button>
+                <button id="depth-calibrate" type="button" disabled>Opnieuw kalibreren</button>
+                <p id="depth-status" role="status">Apparaatkanteling uit.</p>
+                <button id="depth-reset" type="button">Herstellen</button>
+            </aside>
+
+            <div>
+                <section class="depth-study">
+                    <h2>Gelaagdheid</h2>
+                    <p>Vlakken op verschillende dieptes bewegen op verschillende snelheden.</p>
+                    {% include '_dediepte-scene.html.twig' with {variant: 1} %}
+                </section>
+                <section class="depth-study">
+                    <h2>Materie</h2>
+                    <p>Glasschermen verstrooien het beeld erachter. De contouren behouden hun dikte.</p>
+                    {% include '_dediepte-scene.html.twig' with {variant: 2} %}
+                </section>
+                <section class="depth-study">
+                    <h2>Continuïteit</h2>
+                    <p>Ook tijdens het scrollen verloopt de beweging geleidelijk.</p>
+                    {% include '_dediepte-scene.html.twig' with {variant: 3} %}
+                </section>
+                <section class="depth-static" data-dediepte-scene>
+                    <h2>Stilstaande bediening</h2>
+                    <div class="deruit hetpaneel" data-dediepte="1" data-dediepte-parallax="none" data-dediepte-diffusion="none" data-hetglas-material="milk">
+                        <p>Het paneel reageert op het licht zonder dat de inhoud beweegt.</p>
+                        <label for="depth-test">Naam</label>
+                        <input id="depth-test" type="text" autocomplete="off">
+                        <button type="button" id="depth-confirm">Voorbeeldknop</button>
+                        <p id="depth-confirmation" role="status"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+{% block footer %}{% include '_footer-complex.html.twig' %}{% endblock %}
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const engine = window.deDiepte;
+        if (!engine) return;
+        const byId = id => document.getElementById(id);
+        const controls = Array.from(document.querySelectorAll('[data-depth-control]'));
+        const sensor = byId('depth-sensor');
+        const calibrate = byId('depth-calibrate');
+        const statuses = {
+            off: 'Apparaatkanteling uit.',
+            requesting: 'Toestemming wordt gevraagd.',
+            waiting: 'Wachten op sensorgegevens…',
+            active: 'Apparaatkanteling actief.',
+            denied: 'Geen toestemming. Scrollparallax blijft beschikbaar.',
+            unavailable: 'Geen sensor beschikbaar. Probeer een mobiele browser via HTTPS.',
+            'no-readings': 'Geen sensorgegevens ontvangen.',
+            disabled: 'Beweging is uitgeschakeld.',
+            error: 'De sensor kon niet worden ingeschakeld.'
+        };
+        function update() {
+            const values = {};
+            controls.forEach(control => {
+                const key = control.dataset.depthControl;
+                byId('depth-value-' + key).value = control.value;
+                if (key !== 'diffusion') values[key] = Number(control.value);
+            });
+            values.dynamicLight = byId('depth-light').checked;
+            values.motion = byId('depth-motion').checked;
+            const diffusion = byId('depth-diffusion').value + 'px';
+            document.querySelectorAll('[data-depth-demo-glass]').forEach(element => {
+                element.style.setProperty('--hetglas-diffusion', diffusion);
+            });
+            engine.configure(values);
+        }
+        function sensorState(status) {
+            byId('depth-status').textContent = statuses[status] || statuses.off;
+            sensor.textContent = ['requesting', 'waiting', 'active'].includes(status)
+                ? 'Apparaatkanteling uitschakelen' : 'Apparaatkanteling inschakelen';
+            calibrate.disabled = status !== 'active';
+        }
+        document.addEventListener('dediepte:sensor', event => sensorState(event.detail.status));
+        controls.forEach(control => control.addEventListener('input', update));
+        byId('depth-light').addEventListener('change', update);
+        byId('depth-motion').addEventListener('change', update);
+        sensor.addEventListener('click', () => {
+            if (['requesting', 'waiting', 'active'].includes(engine.getState().sensorStatus)) engine.disableTilt();
+            else engine.enableTilt();
+        });
+        calibrate.addEventListener('click', engine.calibrate);
+        byId('depth-reset').addEventListener('click', () => {
+            controls.forEach(control => { control.value = control.defaultValue; });
+            byId('depth-light').checked = byId('depth-motion').checked = true;
+            engine.reset();
+            update();
+        });
+        byId('depth-confirm').addEventListener('click', () => {
+            byId('depth-confirmation').textContent = 'De knop werkt zonder te bewegen.';
+        });
+        update();
+    });
+</script>
+{% endblock %}

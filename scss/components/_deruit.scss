@@ -50,6 +50,7 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 @mixin hetglas {
   --hetglas-color: #{$hetglas-color};
   --hetglas-diffusion: #{$hetglas-diffusion};
+  --hetglas-depth-scale: 1;
 
   &::before {
     @include deruit-geometry;
@@ -58,8 +59,8 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 
     background-color: var(--hetglas-color);
 
-    -webkit-backdrop-filter: blur(var(--hetglas-diffusion));
-    backdrop-filter: blur(var(--hetglas-diffusion));
+    -webkit-backdrop-filter: blur(calc(var(--hetglas-diffusion) * var(--hetglas-depth-scale, 1)));
+    backdrop-filter: blur(calc(var(--hetglas-diffusion) * var(--hetglas-depth-scale, 1)));
   }
 }
 
@@ -71,6 +72,7 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
   --hetlood-color: #{$hetlood-color};
   --hetlood-thickness: #{$hetlood-thickness};
   --hetlood-shadow: #{$hetlood-shadow};
+  --hetlood-dynamic-shadow: initial;
 
   &::after {
     @include deruit-geometry;
@@ -78,7 +80,7 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
     z-index: -1;
 
     border: var(--hetlood-thickness) solid var(--hetlood-color);
-    filter: drop-shadow(var(--hetlood-shadow));
+    filter: drop-shadow(var(--hetlood-dynamic-shadow, var(--hetlood-shadow)));
   }
 }
 
