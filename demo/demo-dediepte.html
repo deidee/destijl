@@ -1,0 +1,752 @@
+<!doctype html>
+<html class="page" data-mode="device" dir="ltr" lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>de demo van diepte</title>
+    <link rel="publisher" href="https://deidee.nl/">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" integrity="sha512-mIs9kKbaw6JZFfSuo+MovjU+Ntggfoj8RwAmJbVXQ5mkAX5LlgETQEweFPI18humSPHymTb5iikEOKWF7I8ncQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="de2023.css">
+    <link rel="stylesheet" href="detype.css">
+    <script defer src="https://pro.fontawesome.com/releases/v5.2.0/js/all.js" integrity="sha384-yBZ34R8uZDBb7pIwm+whKmsCiRDZXCW1vPPn/3Gz0xm4E95frfRNrOmAUfGbSGqN" crossorigin="anonymous"></script>
+        <script defer src="js/dediepte.js"></script>
+    <style>
+        .dediepte-demo .depth-intro,
+        .dediepte-demo .depth-lab {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 3rem;
+            align-items: start;
+        }
+        .dediepte-demo .depth-intro { align-items: center; min-height: 65vh; }
+        .dediepte-demo .depth-lab { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); margin-block: 4.5rem; }
+        .dediepte-demo .depth-controls { position: sticky; top: 6rem; }
+        .dediepte-demo .depth-controls label { display: flex; justify-content: space-between; padding-block: .375rem; }
+        .dediepte-demo .depth-controls input[type=range] { width: 100%; }
+        .dediepte-demo .depth-controls output { font-variant-numeric: tabular-nums; }
+        .dediepte-demo .depth-controls button { margin-block: .375rem; }
+        .dediepte-demo .depth-study { min-height: 32rem; margin-block: 1.5rem 4.5rem; }
+        .dediepte-demo .depth-scene { position: relative; isolation: isolate; min-height: 27rem; margin-block: 1.5rem 3rem; }
+        .dediepte-demo .depth-art { position: absolute; inset: -5%; width: 110%; height: 110%; opacity: .3; pointer-events: none; }
+        .dediepte-demo .depth-field { position: absolute; pointer-events: none; }
+        .dediepte-demo .depth-a { left: 10%; top: 12%; width: 58%; }
+        .dediepte-demo .depth-b { left: 40%; top: 20%; width: 43%; }
+        .dediepte-demo .depth-c { left: 5%; top: 53%; width: 88%; height: 23%; }
+        .dediepte-demo .depth-d { left: 65%; top: 62%; width: 27%; }
+        .dediepte-demo .depth-static { margin-block: 3rem; }
+        @media (max-width: 750px) {
+            .dediepte-demo .depth-intro, .dediepte-demo .depth-lab { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+            .dediepte-demo .depth-controls { position: static; }
+            .dediepte-demo .depth-scene { min-height: 20rem; overflow: clip; }
+            .dediepte-demo .depth-study { min-height: 25rem; }
+        }
+    </style>
+</head>
+<body id="top">
+    
+<header class="py-12">
+    <div class="container">
+        <div class="row py-12">
+            <div class="col-s-3o4">
+                <nav>
+                                            <ul>
+                                                            <li><a class="mr-12" href="./demo-web.html">Web</a></li>
+                                                            <li><a class="mr-12" href="./demo-beeldmerken.html">beeldmerken</a></li>
+                                                            <li><a class="mr-12" href="./demo-diensten.html">diensten</a></li>
+                                                            <li><a class="mr-12" href="./demo-products.html">producten</a></li>
+                                                            <li><a class="mr-12" href="./demo-vragen.html">vragen</a></li>
+                                                            <li><a class="mr-12" href="./demo-clients.html">opdrachtgevers</a></li>
+                                                            <li><a class="mr-12" href="./demo-contact.html">contact</a></li>
+                                                    </ul>
+                                    </nav>
+            </div>
+            <div class="col-s-1o4">
+                <div class="text-right">
+                    <a href="https://deidee.com/" hreflang="en" title="English" lang="en"><abbr>en</abbr></a>
+                    <a class="network-link"
+                       href="https://deidee.net/"
+                       aria-label="Het deidee-netwerk"
+                       title="Het deidee-netwerk">
+                        <svg class="icon icon-network"
+                             viewBox="0 0 24 24"
+                             aria-hidden="true"
+                             focusable="false">
+
+                                                                                                <rect x="2"
+                                          y="2"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="9"
+                                          y="2"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="16"
+                                          y="2"
+                                          width="6"
+                                          height="6"/>
+                                                                                                                                <rect x="2"
+                                          y="9"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="9"
+                                          y="9"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="16"
+                                          y="9"
+                                          width="6"
+                                          height="6"/>
+                                                                                                                                <rect x="2"
+                                          y="16"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="9"
+                                          y="16"
+                                          width="6"
+                                          height="6"/>
+                                                                    <rect x="16"
+                                          y="16"
+                                          width="6"
+                                          height="6"/>
+                                                            
+                        </svg>
+                    </a>
+                    <div class="quicksearch">
+                        <label><input type="search" name="q"></label>
+                        <a href="#"><i class="fas fa-search"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    <div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1><a href="./demo-homer.html">dedemo</a><abbr title="van">/</abbr><wbr>Diepte</h1>
+        </div>
+    </div>
+</div><main id="content" class="dediepte-demo">
+    <div class="container">
+        <section class="depth-intro">
+            <div>
+                <h2>Vlak. Toch diep.</h2>
+                <p>Beweeg de aanwijzer en scrol door de pagina. De geometrie reageert op de omgeving; de typografie en bediening blijven op hun plaats.</p>
+                <p><a href="#depth-lab">Naar het dieptelaboratorium</a></p>
+            </div>
+            <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+    <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(0 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(1.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(3.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(5.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(7.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(9 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(10.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(12.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(14.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(16.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(18 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(19.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(21.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(23.400000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(25.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(27 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(28.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(30.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(32.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(34.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(36 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(37.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(39.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(41.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(43.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(45 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(46.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(48.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(50.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(52.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(54 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(55.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(57.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(59.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(61.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(63 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(64.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(66.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(68.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(70.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(72 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(73.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(75.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(77.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(79.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(81 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(82.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(84.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(86.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(88.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(90 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(91.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(93.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(95.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(97.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(99 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(100.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(102.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(104.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(106.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(108 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(109.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(111.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(113.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(115.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(117 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(118.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(120.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(122.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(124.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(126 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(127.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(129.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(131.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(133.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(135 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(136.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(138.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(140.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(142.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(144 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(145.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(147.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(149.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(151.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(153 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(154.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(156.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(158.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(160.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(162 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(163.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(165.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(167.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(169.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(171 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(172.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(174.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(176.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="220" ry="55" transform="rotate(178.20000000000002 250 250)"/>
+            </svg>
+    <div class="deruit depth-field depth-a" data-dediepte=".35" data-deruit-shape="circle" data-hetglas-jade="1" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-b" data-dediepte=".8" data-deruit-shape="diamond" data-hetglas-jade="2" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-c" data-dediepte="1.3" data-hetglas-jade="3" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="4" data-depth-demo-glass></div>
+</div>
+        </section>
+
+        <div class="depth-lab" id="depth-lab">
+            <aside class="depth-controls" aria-label="Instellingen voor diepte">
+                <h2>Instellingen</h2>
+                                    <label for="depth-pointer">Aanwijzerparallax <output id="depth-value-pointer" for="depth-pointer">12</output></label>
+                    <input id="depth-pointer" data-depth-control="pointer" type="range" min="0" max="60" step="1" value="12">
+                                    <label for="depth-scroll">Scrollparallax <output id="depth-value-scroll" for="depth-scroll">32</output></label>
+                    <input id="depth-scroll" data-depth-control="scroll" type="range" min="0" max="120" step="1" value="32">
+                                    <label for="depth-tilt">Apparaatkanteling <output id="depth-value-tilt" for="depth-tilt">12</output></label>
+                    <input id="depth-tilt" data-depth-control="tilt" type="range" min="0" max="60" step="1" value="12">
+                                    <label for="depth-inertia">Inertie <output id="depth-value-inertia" for="depth-inertia">65</output></label>
+                    <input id="depth-inertia" data-depth-control="inertia" type="range" min="0" max="95" step="1" value="65">
+                                    <label for="depth-shadow">Schaduwintensiteit <output id="depth-value-shadow" for="depth-shadow">2</output></label>
+                    <input id="depth-shadow" data-depth-control="shadow" type="range" min="0" max="12" step="0.5" value="2">
+                                    <label for="depth-diffusion">Diffusie <output id="depth-value-diffusion" for="depth-diffusion">4</output></label>
+                    <input id="depth-diffusion" data-depth-control="diffusion" type="range" min="0" max="12" step="0.5" value="4">
+                                <label for="depth-light"><span><input id="depth-light" type="checkbox" checked> Dynamisch licht</span></label>
+                <label for="depth-motion"><span><input id="depth-motion" type="checkbox" checked> Beweging</span></label>
+                <button id="depth-sensor" type="button">Apparaatkanteling inschakelen</button>
+                <button id="depth-calibrate" type="button" disabled>Opnieuw kalibreren</button>
+                <p id="depth-status" role="status">Apparaatkanteling uit.</p>
+                <button id="depth-reset" type="button">Herstellen</button>
+            </aside>
+
+            <div>
+                <section class="depth-study">
+                    <h2>Gelaagdheid</h2>
+                    <p>Vlakken op verschillende dieptes bewegen op verschillende snelheden.</p>
+                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+    <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(0 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(1.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(3.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(5.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(7.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(9 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(10.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(12.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(14.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(16.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(18 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(19.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(21.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(23.400000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(25.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(27 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(28.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(30.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(32.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(34.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(36 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(37.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(39.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(41.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(43.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(45 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(46.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(48.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(50.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(52.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(54 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(55.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(57.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(59.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(61.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(63 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(64.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(66.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(68.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(70.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(72 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(73.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(75.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(77.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(79.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(81 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(82.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(84.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(86.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(88.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(90 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(91.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(93.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(95.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(97.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(99 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(100.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(102.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(104.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(106.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(108 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(109.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(111.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(113.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(115.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(117 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(118.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(120.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(122.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(124.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(126 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(127.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(129.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(131.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(133.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(135 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(136.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(138.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(140.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(142.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(144 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(145.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(147.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(149.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(151.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(153 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(154.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(156.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(158.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(160.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(162 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(163.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(165.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(167.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(169.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(171 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(172.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(174.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(176.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="208" ry="72" transform="rotate(178.20000000000002 250 250)"/>
+            </svg>
+    <div class="deruit depth-field depth-a" data-dediepte=".35" data-deruit-shape="circle" data-hetglas-jade="5" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-b" data-dediepte=".8" data-deruit-shape="diamond" data-hetglas-jade="6" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-c" data-dediepte="1.3" data-hetglas-jade="7" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="8" data-depth-demo-glass></div>
+</div>
+                </section>
+                <section class="depth-study">
+                    <h2>Materie</h2>
+                    <p>Glasschermen verstrooien het beeld erachter. De contouren behouden hun dikte.</p>
+                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+    <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(0 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(1.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(3.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(5.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(7.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(9 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(10.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(12.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(14.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(16.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(18 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(19.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(21.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(23.400000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(25.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(27 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(28.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(30.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(32.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(34.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(36 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(37.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(39.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(41.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(43.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(45 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(46.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(48.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(50.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(52.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(54 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(55.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(57.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(59.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(61.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(63 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(64.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(66.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(68.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(70.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(72 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(73.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(75.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(77.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(79.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(81 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(82.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(84.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(86.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(88.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(90 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(91.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(93.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(95.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(97.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(99 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(100.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(102.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(104.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(106.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(108 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(109.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(111.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(113.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(115.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(117 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(118.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(120.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(122.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(124.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(126 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(127.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(129.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(131.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(133.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(135 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(136.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(138.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(140.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(142.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(144 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(145.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(147.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(149.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(151.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(153 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(154.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(156.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(158.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(160.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(162 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(163.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(165.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(167.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(169.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(171 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(172.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(174.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(176.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="196" ry="89" transform="rotate(178.20000000000002 250 250)"/>
+            </svg>
+    <div class="deruit depth-field depth-a" data-dediepte=".35" data-deruit-shape="circle" data-hetglas-jade="9" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-b" data-dediepte=".8" data-deruit-shape="diamond" data-hetglas-jade="10" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-c" data-dediepte="1.3" data-hetglas-jade="11" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="12" data-depth-demo-glass></div>
+</div>
+                </section>
+                <section class="depth-study">
+                    <h2>Continuïteit</h2>
+                    <p>Ook tijdens het scrollen verloopt de beweging geleidelijk.</p>
+                    <div class="depth-scene" data-dediepte-scene aria-hidden="true">
+    <svg class="depth-art" data-dediepte="-.45" viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".45" focusable="false">
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(0 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(1.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(3.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(5.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(7.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(9 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(10.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(12.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(14.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(16.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(18 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(19.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(21.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(23.400000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(25.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(27 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(28.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(30.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(32.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(34.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(36 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(37.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(39.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(41.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(43.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(45 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(46.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(48.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(50.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(52.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(54 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(55.800000000000004 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(57.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(59.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(61.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(63 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(64.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(66.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(68.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(70.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(72 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(73.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(75.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(77.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(79.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(81 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(82.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(84.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(86.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(88.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(90 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(91.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(93.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(95.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(97.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(99 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(100.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(102.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(104.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(106.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(108 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(109.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(111.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(113.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(115.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(117 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(118.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(120.60000000000001 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(122.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(124.2 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(126 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(127.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(129.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(131.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(133.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(135 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(136.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(138.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(140.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(142.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(144 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(145.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(147.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(149.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(151.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(153 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(154.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(156.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(158.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(160.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(162 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(163.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(165.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(167.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(169.20000000000002 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(171 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(172.8 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(174.6 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(176.4 250 250)"/>
+                    <ellipse cx="250" cy="250" rx="184" ry="106" transform="rotate(178.20000000000002 250 250)"/>
+            </svg>
+    <div class="deruit depth-field depth-a" data-dediepte=".35" data-deruit-shape="circle" data-hetglas-jade="13" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-b" data-dediepte=".8" data-deruit-shape="diamond" data-hetglas-jade="14" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-c" data-dediepte="1.3" data-hetglas-jade="15" data-depth-demo-glass></div>
+    <div class="deruit depth-field depth-d" data-dediepte="1.7" data-deruit-shape="circle" data-hetglas-jade="16" data-depth-demo-glass></div>
+</div>
+                </section>
+                <section class="depth-static" data-dediepte-scene>
+                    <h2>Stilstaande bediening</h2>
+                    <div class="deruit hetpaneel" data-dediepte="1" data-dediepte-parallax="none" data-dediepte-diffusion="none" data-hetglas-material="milk">
+                        <p>Het paneel reageert op het licht zonder dat de inhoud beweegt.</p>
+                        <label for="depth-test">Naam</label>
+                        <input id="depth-test" type="text" autocomplete="off">
+                        <button type="button" id="depth-confirm">Voorbeeldknop</button>
+                        <p id="depth-confirmation" role="status"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="footer-complex">
+    <a href="#top" class="top">▲</a>
+    <div class="container">
+        <div class="row">
+            <div class="col-m-1o2 col-l-1o4">
+                <div><a href="#">Privacy</a></div>
+                <div><a href="#">Voorwaarden</a></div>
+                <div><a href="#">Cookies</a></div>
+                <!--<div class="mt-24">☺ 2026 <a href="https://deidee.nl/">deidee</a></div>-->
+            </div>
+            <div class="col-m-1o2 col-l-1o4">
+                <div>tel: <a href="tel:+31624699186"><data value="0624699186">06 246 99 186</data></a></div>
+                <div>mailto: <a href="mailto:info@deidee.nl">info@deidee.nl</a></div>
+                <div>https: <a href="https://deidee.nl/">//deidee.nl/</a></div>
+            </div>
+            <div class="col-m-1o2 col-l-3o8 col-xl-1o4">
+                <dl>
+                    <dt><abbr title="Kamer van Koophandel">kvk</abbr></dt>
+                    <dd><a href="https://www.kvk.nl/orderstraat/product-kiezen/?kvknummer=273132690000">27313269</a></dd>
+                </dl>
+                <dl>
+                    <dt><abbr lang="en" title="International Bank Account Number">iban</abbr></dt>
+                    <dd><data value="NL14ABNA0413695026">NL14 ABNA0413 6950 26</data></dd>
+                </dl>
+                <dl>
+                    <dt><abbr>btw</abbr></dt>
+                    <dd>NL144413784B01</dd>
+                </dl>
+            </div>
+            <div class="col-m-1o2 col-l-1o8 col-xl-1o4">
+                <div><a href="https://www.linkedin.com/company/deidee">LinkedIn</a></div>
+                <div><a href="https://twitter.com/deideenl">Twitter</a></div>
+                <div><a href="https://www.facebook.com/deideecom">Facebook</a></div>
+            </div>
+        </div>
+    </div>
+</footer><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-SkmBfuA2hqjzEVpmnMt/LINrjop3GKWqsuLSSB3e7iBmYK7JuWw4ldmmxwD9mdm2IRTTi0OxSAfEGvgEi0i2Kw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.8.0/gsap.min.js" integrity="sha512-eP6ippJojIKXKO8EPLtsUMS+/sAGHGo1UN/38swqZa1ypfcD4I0V/ac5G3VzaHfDaklFmQLEs51lhkkVaqg60Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    "use strict";
+
+    const html = document.documentElement;
+    html.style.setProperty("--dejade", "green");
+
+    const devicePixelRatio = window.devicePixelRatio || 1;
+    html.style.setProperty("--dppx", devicePixelRatio.toString());
+    html.style.setProperty("--dp", 1 / devicePixelRatio + 'px');
+
+    document.addEventListener("DOMContentLoaded", function() {
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        window.addEventListener('resize', function() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+        });
+
+        document.onmousemove = function(e) {
+            let r = Math.round(127 * e.clientY / height);
+            let g = Math.round(((e.clientY / height) + (e.clientX / width)) / 2 * 128 + 127);
+            let b = Math.round(191 * e.clientX / width);
+            let rgb = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+
+            html.style.setProperty("--dejade", rgb);
+        };
+    });
+
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const engine = window.deDiepte;
+        if (!engine) return;
+        const byId = id => document.getElementById(id);
+        const controls = Array.from(document.querySelectorAll('[data-depth-control]'));
+        const sensor = byId('depth-sensor');
+        const calibrate = byId('depth-calibrate');
+        const statuses = {
+            off: 'Apparaatkanteling uit.',
+            requesting: 'Toestemming wordt gevraagd.',
+            waiting: 'Wachten op sensorgegevens…',
+            active: 'Apparaatkanteling actief.',
+            denied: 'Geen toestemming. Scrollparallax blijft beschikbaar.',
+            unavailable: 'Geen sensor beschikbaar. Probeer een mobiele browser via HTTPS.',
+            'no-readings': 'Geen sensorgegevens ontvangen.',
+            disabled: 'Beweging is uitgeschakeld.',
+            error: 'De sensor kon niet worden ingeschakeld.'
+        };
+        function update() {
+            const values = {};
+            controls.forEach(control => {
+                const key = control.dataset.depthControl;
+                byId('depth-value-' + key).value = control.value;
+                if (key !== 'diffusion') values[key] = Number(control.value);
+            });
+            values.dynamicLight = byId('depth-light').checked;
+            values.motion = byId('depth-motion').checked;
+            const diffusion = byId('depth-diffusion').value + 'px';
+            document.querySelectorAll('[data-depth-demo-glass]').forEach(element => {
+                element.style.setProperty('--hetglas-diffusion', diffusion);
+            });
+            engine.configure(values);
+        }
+        function sensorState(status) {
+            byId('depth-status').textContent = statuses[status] || statuses.off;
+            sensor.textContent = ['requesting', 'waiting', 'active'].includes(status)
+                ? 'Apparaatkanteling uitschakelen' : 'Apparaatkanteling inschakelen';
+            calibrate.disabled = status !== 'active';
+        }
+        document.addEventListener('dediepte:sensor', event => sensorState(event.detail.status));
+        controls.forEach(control => control.addEventListener('input', update));
+        byId('depth-light').addEventListener('change', update);
+        byId('depth-motion').addEventListener('change', update);
+        sensor.addEventListener('click', () => {
+            if (['requesting', 'waiting', 'active'].includes(engine.getState().sensorStatus)) engine.disableTilt();
+            else engine.enableTilt();
+        });
+        calibrate.addEventListener('click', engine.calibrate);
+        byId('depth-reset').addEventListener('click', () => {
+            controls.forEach(control => { control.value = control.defaultValue; });
+            byId('depth-light').checked = byId('depth-motion').checked = true;
+            engine.reset();
+            update();
+        });
+        byId('depth-confirm').addEventListener('click', () => {
+            byId('depth-confirmation').textContent = 'De knop werkt zonder te bewegen.';
+        });
+        update();
+    });
+</script>
+</body>
+</html>
