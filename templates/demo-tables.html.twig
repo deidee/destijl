@@ -1,108 +1,836 @@
+
 {% extends 'layout/default.html.twig' %}
+
 {% block title %}Demo tables{% endblock %}
+
 {% block header %}
     {% include '_header.html.twig' with {current: 'diensten'} %}
     {% include '_page-title.html.twig' with {page: 'diensten'} %}
 {% endblock %}
+
 {% block main %}
-<main>
-    <div class="container">
-        <div class="row">
-            <div class="col">
+
+    {% set products = [
+        {id: 1, name: 'deLogo', domain: 'delogo.nl', count: 128, status: 'Actief'},
+        {id: 2, name: 'deType', domain: 'detype.nl', count: 64, status: 'Actief'},
+        {id: 3, name: 'deVlag', domain: 'devlag.nl', count: 256, status: 'Actief'},
+        {id: 4, name: 'deApis', domain: 'deapis.nl', count: 16, status: 'Ontwikkeling'},
+        {id: 5, name: 'hetPortfolio', domain: 'hetportfolio.nl', count: 32, status: 'Actief'}
+    ] %}
+
+    <main>
+        <div class="container">
+
+            <section>
+                <h2>Standaardtabel</h2>
+
+                <p>
+                    Een tabel zonder aanvullende klassen of attributen.
+                </p>
+
                 <table>
-                    <colgroup>
-                        <col>
-                        <col>
-                        <col>
-                        <col>
-                        <col>
-                    </colgroup>
                     <thead>
                     <tr>
-                        <th>Naam</th>
-                        <th>Aanbieder</th>
-                        <th>Doel</th>
-                        <th>Vervaldatum</th>
-                        <th>Type</th>
+                        <th scope="col">ID</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Domein</th>
+                        <th scope="col">Aantal</th>
+                        <th scope="col">Status</th>
                     </tr>
                     </thead>
-                    <tbody id="noodzakelijk">
-                    <tr>
-                        <td><code>__cfduid</code></td>
-                        <td>
-                            <ul class="unstyled" lang="en" translate="no">
-                                <li><code>allrgb.com</code></li>
-                                <li><code>deidee.com</code></li>
-                                <li><code>netplasticism.com</code></li>
-                            </ul>
-                        </td>
-                        <td><p>Gebruikt door het inhoudsnetwerk, <cite lang="en" translate="no">Cloudflare</cite>, om vertrouwd webverkeer te identificeren.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-
-                    <tr>
-                        <td><code>CAKEPHP</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Houdt gebruikersstatussen over paginabezoeken bij.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-
-                    <tr>
-                        <td><code>csrfToken</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Helpt <dfn lang="en" translate="no">Cross-Site Request Forgery</dfn> (<abbr>csrf</abbr>)-aanvallen te voorkomen.</p></td>
-                        <td>1 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    </tbody>
-
-                    <tbody id="statistieken">
-                    <tr>
-                        <td><code>_ga</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Registreert een uniek <abbr>id</abbr> die wordt gebruikt om statistische gegevens te genereren over hoe de bezoeker de website gebruikt.</p></td>
-                        <td>2 jaar</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>_gat</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Gebruikt door <cite lang="en" translate="no">Google Analytics</cite> om verzoeksnelheid te vertragen.</p></td>
-                        <td>Sessie</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>_gid</code></td>
-                        <td><code>deidee.nl</code></td>
-                        <td><p>Registreert een uniek <abbr>id</abbr> die wordt gebruikt om statistische gegevens te genereren over hoe de bezoeker de website gebruikt.</p></td>
-                        <td>Sessie</td>
-                        <td><abbr>http</abbr></td>
-                    </tr>
-                    <tr>
-                        <td><code>collect</code></td>
-                        <td><code>google-analytics.com</code></td>
-                        <td><p>Gebruikt om gegevens naar <cite lang="en" translate="no">Google Analytics</cite> te verzenden over het apparaat en het gedrag van de bezoeker. Traceert de bezoeker op verschillende apparaten en marketingkanalen.</p></td>
-                        <td>Sessie</td>
-                        <td>Pixel</td>
-                    </tr>
-
-                    <tr>
-                        <td><code>p.gif</code></td>
-                        <td><code>typekit.net</code></td>
-                        <td><p>Gebruikt om gegevens naar <cite lang="en" translate="no">Adobe</cite> te verzenden over het gebruik van lettertypes op onze websites.</p></td>
-                        <td>Sessie</td>
-                        <td>Pixel</td>
-                    </tr>
-
+                    <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <th scope="row">{{ product.name }}</th>
+                            <td>{{ product.domain }}</td>
+                            <td>{{ product.count }}</td>
+                            <td>{{ product.status }}</td>
+                        </tr>
+                    {% endfor %}
                     </tbody>
                 </table>
-            </div>
+            </section>
+
+
+            <section>
+                <h2>Dichtheid</h2>
+
+                {% for density, label in {
+                    compact: 'Compact',
+                    normal: 'Normaal',
+                    spacious: 'Ruim'
+                } %}
+
+                    <h3>{{ label }}</h3>
+
+                    <table data-table-density="{{ density }}">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for product in products|slice(0, 3) %}
+                            <tr>
+                                <th scope="row">{{ product.name }}</th>
+                                <td>{{ product.domain }}</td>
+                                <td data-table-align="numeric">
+                                    {{ product.count }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                {% endfor %}
+            </section>
+
+
+            <section>
+                <h2>Scheidingslijnen</h2>
+
+                {% for lines, label in {
+                    none: 'Geen',
+                    subtle: 'Subtiel',
+                    normal: 'Normaal',
+                    strong: 'Sterk'
+                } %}
+
+                    <h3>{{ label }}</h3>
+
+                    <table data-table-lines="{{ lines }}">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                            <th scope="col"
+                                data-table-align="numeric">Aantal</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for product in products|slice(0, 3) %}
+                            <tr>
+                                <th scope="row">{{ product.name }}</th>
+                                <td>{{ product.domain }}</td>
+                                <td data-table-align="numeric">
+                                    {{ product.count }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                {% endfor %}
+            </section>
+
+
+            <section>
+                <h2>Ritme</h2>
+
+                <p>
+                    Cellen met verschillende hoeveelheden tekst.
+                    De scheidingslijnen nemen geen ruimte in.
+                </p>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Regels</th>
+                        <th scope="col">Inhoud</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for lines in 1..5 %}
+                        <tr>
+                            <th scope="row">{{ lines }}</th>
+                            <td>
+                                {% for line in 1..lines %}
+                                    Regel {{ line }}{% if not loop.last %}<br>{% endif %}
+                                {% endfor %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                <p>
+                    Deze alinea volgt direct op de tabel.
+                    Ook hier moet het verticale ritme behouden blijven.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Uitlijning</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Begin</th>
+                        <th scope="col"
+                            data-table-align="center">Midden</th>
+                        <th scope="col"
+                            data-table-align="end">Einde</th>
+                        <th scope="col"
+                            data-table-align="numeric">Numeriek</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for number in ['1', '12', '123', '1.234', '12.345'] %}
+                        <tr>
+                            <td>{{ number }}</td>
+                            <td data-table-align="center">{{ number }}</td>
+                            <td data-table-align="end">{{ number }}</td>
+                            <td data-table-align="numeric">{{ number }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Samengevoegde cellen</h2>
+
+                <h3>Rowspan</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Categorie</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Domein</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr>
+                        <th scope="rowgroup" rowspan="3">
+                            Vormgeving
+                        </th>
+                        <td>deLogo</td>
+                        <td>delogo.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deType</td>
+                        <td>detype.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deVlag</td>
+                        <td>devlag.nl</td>
+                    </tr>
+                    </tbody>
+
+                    <tbody>
+                    <tr>
+                        <th scope="rowgroup" rowspan="2">
+                            Techniek
+                        </th>
+                        <td>deApis</td>
+                        <td>deapis.nl</td>
+                    </tr>
+                    <tr>
+                        <td>deApps</td>
+                        <td>deapps.nl</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+
+                <h3>Colspan</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col" rowspan="2">Product</th>
+                        <th scope="colgroup" colspan="2"
+                            data-table-align="center">
+                            Bezoekers
+                        </th>
+                    </tr>
+                    <tr>
+                        <th scope="col"
+                            data-table-align="numeric">2025</th>
+                        <th scope="col"
+                            data-table-align="numeric">2026</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">deLogo</th>
+                        <td data-table-align="numeric">1.024</td>
+                        <td data-table-align="numeric">2.048</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deType</th>
+                        <td data-table-align="numeric">512</td>
+                        <td data-table-align="numeric">1.024</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">
+                            De bovenstaande gegevens zijn fictief.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+
+                <h3>Rowspan en colspan</h3>
+
+                <table>
+                    <tbody>
+                    <tr>
+                        <td rowspan="2" colspan="2">A</td>
+                        <td>B</td>
+                        <td>C</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">D</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>F</td>
+                        <td rowspan="2">G</td>
+                        <td>H</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">I</td>
+                        <td>J</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Lege cellen</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Ontwerp</th>
+                        <th scope="col">Ontwikkeling</th>
+                        <th scope="col">Publicatie</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <th scope="row">deLogo</th>
+                        <td>Gereed</td>
+                        <td>Gereed</td>
+                        <td>Gereed</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deType</th>
+                        <td>Gereed</td>
+                        <td></td>
+                        <td>Gepland</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deVlag</th>
+                        <td></td>
+                        <td>Gereed</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">deApis</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Tabelvoet</h2>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col"
+                            data-table-align="numeric">Aantal</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% set total = 0 %}
+
+                    {% for product in products %}
+                        {% set total = total + product.count %}
+
+                        <tr>
+                            <th scope="row">{{ product.name }}</th>
+                            <td data-table-align="numeric">
+                                {{ product.count }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th scope="row">Totaal</th>
+                        <td data-table-align="numeric">
+                            {{ total }}
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Semantische kleuren</h2>
+
+                <p>
+                    Semantische eigenschappen toegepast op individuele
+                    cellen en volledige rijen.
+                </p>
+
+                <h3>Cellen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for status, label in {
+                        neutral: 'Onbekend',
+                        info: 'In ontwikkeling',
+                        success: 'Actief',
+                        warning: 'Onderhoud',
+                        error: 'Niet beschikbaar'
+                    } %}
+                        <tr>
+                            <th scope="row">Product {{ loop.index }}</th>
+                            <td data-status="{{ status }}"
+                                style="background-color: var(--status-glass);">
+                                {{ label }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+
+                <h3>Rijen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for status, label in {
+                        neutral: 'Onbekend',
+                        info: 'In ontwikkeling',
+                        success: 'Actief',
+                        warning: 'Onderhoud',
+                        error: 'Niet beschikbaar'
+                    } %}
+                        <tr data-status="{{ status }}"
+                            style="background-color: var(--status-glass);">
+                            <td>{{ loop.index }}</td>
+                            <th scope="row">Product {{ loop.index }}</th>
+                            <td>{{ label }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+
+            <section>
+                <h2>Interactieve elementen</h2>
+
+                <h3>Compact</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Selectie</th>
+                        <th scope="col">Product</th>
+                        <th scope="col">Actief</th>
+                        <th scope="col">Domein</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>
+                                <input type="checkbox"
+                                       aria-label="{{ product.name }} selecteren">
+                            </td>
+                            <th scope="row">{{ product.name }}</th>
+                            <td>
+                                <input type="checkbox"
+                                       role="switch"
+                                       aria-label="{{ product.name }} activeren"
+                                       checked>
+                            </td>
+                            <td>
+                                <a href="https://{{ product.domain }}">
+                                    {{ product.domain }}
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+
+                <h3>Formulierelementen</h3>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">Naam</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actie</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for product in products|slice(0, 3) %}
+                        <tr>
+                            <th scope="row">{{ product.name }}</th>
+                            <td>
+                                <input type="text"
+                                       aria-label="Naam van {{ product.name }}"
+                                       value="{{ product.name }}">
+                            </td>
+                            <td>
+                                <select aria-label="Status van {{ product.name }}">
+                                    <option>Actief</option>
+                                    <option>Onderhoud</option>
+                                    <option>Inactief</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button">Opslaan</button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+                <p>
+                    De bedieningselementen zijn uitsluitend bedoeld
+                    als demonstratie en slaan geen gegevens op.
+                </p>
+            </section>
+
+
+            <section>
+                <h2>Materie</h2>
+
+                <h3>Helder glas</h3>
+
+                <div class="deruit hetpaneel"
+                     data-hetglas-material="clear">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Domein</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for product in products|slice(0, 3) %}
+                            <tr>
+                                <th scope="row">{{ product.name }}</th>
+                                <td>{{ product.domain }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <h3>Jade, melk en rook</h3>
+
+                <div class="hetloodnet"
+                     data-hetloodnet-layout="auto"
+                     data-hetloodnet-padding="normal"
+                     style="--hetloodnet-min-width: 16rem;">
+
+                    {% for material, label in {
+                        jade: 'Jade',
+                        milk: 'Melk',
+                        smoke: 'Rook'
+                    } %}
+
+                        <div class="hetglas"
+                             data-hetglas-material="{{ material }}">
+
+                            <h4>{{ label }}</h4>
+
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th scope="col">Product</th>
+                                    <th scope="col"
+                                        data-table-align="numeric">Aantal</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for product in products|slice(0, 3) %}
+                                    <tr>
+                                        <th scope="row">{{ product.name }}</th>
+                                        <td data-table-align="numeric">
+                                            {{ product.count }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            </section>
+
+
+            <section>
+                <h2>Horizontale overloop</h2>
+
+                <p>
+                    Een brede tabel binnen een horizontaal
+                    scrollbare container.
+                </p>
+
+                <div class="table-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Maandelijkse bezoekersaantallen">
+
+                    <table style="min-inline-size: 64rem;">
+                        <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+
+                            {% for month in [
+                                'Jan', 'Feb', 'Mrt', 'Apr',
+                                'Mei', 'Jun', 'Jul', 'Aug',
+                                'Sep', 'Okt', 'Nov', 'Dec'
+                            ] %}
+                                <th scope="col"
+                                    data-table-align="numeric">
+                                    {{ month }}
+                                </th>
+                            {% endfor %}
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for product in products %}
+                            <tr>
+                                <th scope="row">{{ product.name }}</th>
+
+                                {% for month in 1..12 %}
+                                    <td data-table-align="numeric">
+                                        {{ product.count * month }}
+                                    </td>
+                                {% endfor %}
+
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
+
+            <section>
+                <h2>Complexe inhoud</h2>
+
+                <p>
+                    Een historische cookietabel als demonstratie
+                    van realistische, uiteenlopende celinhoud.
+                    De gegevens zijn niet bedoeld als actuele cookieverklaring.
+                </p>
+
+                <div class="table-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Voorbeeld van een cookietabel">
+
+                    <table>
+                        <colgroup>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                            <col>
+                        </colgroup>
+
+                        <thead>
+                        <tr>
+                            <th scope="col">Naam</th>
+                            <th scope="col">Aanbieder</th>
+                            <th scope="col">Doel</th>
+                            <th scope="col">Vervaldatum</th>
+                            <th scope="col">Type</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="noodzakelijk">
+                        <tr>
+                            <th scope="rowgroup" colspan="5">
+                                Noodzakelijk
+                            </th>
+                        </tr>
+                        <tr>
+                            <td><code>__cfduid</code></td>
+                            <td>
+                                <ul class="unstyled" lang="en" translate="no">
+                                    <li><code>allrgb.com</code></li>
+                                    <li><code>deidee.com</code></li>
+                                    <li><code>netplasticism.com</code></li>
+                                </ul>
+                            </td>
+                            <td>
+                                <p>
+                                    Gebruikt door het inhoudsnetwerk,
+                                    <cite lang="en" translate="no">Cloudflare</cite>,
+                                    om vertrouwd webverkeer te identificeren.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>CAKEPHP</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Houdt gebruikersstatussen over
+                                    paginabezoeken bij.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>csrfToken</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Helpt
+                                    <dfn lang="en" translate="no">Cross-Site Request Forgery</dfn>
+                                    (<abbr>csrf</abbr>)-aanvallen te voorkomen.
+                                </p>
+                            </td>
+                            <td>1 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        </tbody>
+
+                        <tbody id="statistieken">
+                        <tr>
+                            <th scope="rowgroup" colspan="5">
+                                Statistieken
+                            </th>
+                        </tr>
+                        <tr>
+                            <td><code>_ga</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Registreert een uniek <abbr>id</abbr>
+                                    dat wordt gebruikt om statistische
+                                    gegevens te genereren over hoe de
+                                    bezoeker de website gebruikt.
+                                </p>
+                            </td>
+                            <td>2 jaar</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>_gat</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt door
+                                    <cite lang="en" translate="no">Google Analytics</cite>
+                                    om de verzoeksnelheid te beperken.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>_gid</code></td>
+                            <td><code>deidee.nl</code></td>
+                            <td>
+                                <p>
+                                    Registreert een uniek <abbr>id</abbr>
+                                    dat wordt gebruikt om statistische
+                                    gegevens te genereren over hoe de
+                                    bezoeker de website gebruikt.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td><abbr>http</abbr></td>
+                        </tr>
+                        <tr>
+                            <td><code>collect</code></td>
+                            <td><code>google-analytics.com</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt om gegevens naar
+                                    <cite lang="en" translate="no">Google Analytics</cite>
+                                    te verzenden over het apparaat en
+                                    het gedrag van de bezoeker.
+                                    Traceert de bezoeker op verschillende
+                                    apparaten en marketingkanalen.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td>Pixel</td>
+                        </tr>
+                        <tr>
+                            <td><code>p.gif</code></td>
+                            <td><code>typekit.net</code></td>
+                            <td>
+                                <p>
+                                    Gebruikt om gegevens naar
+                                    <cite lang="en" translate="no">Adobe</cite>
+                                    te verzenden over het gebruik van
+                                    lettertypen op onze websites.
+                                </p>
+                            </td>
+                            <td>Sessie</td>
+                            <td>Pixel</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+
         </div>
-    </div>
-</main>
+    </main>
+
 {% endblock %}
+
 {% block footer %}
     {% include '_footer-complex.html.twig' %}
 {% endblock %}

@@ -52,3 +52,4 @@ editie wordt niet automatisch naar hetCDN gepubliceerd.
 - [deJade](https://github.com/deidee/dejade)
 - [hetPalet](https://github.com/deidee/hetpalet)
 - [Default.style](https://github.com/acjbizar/default.style)
+- [deHalo](https://github.com/deidee/dehalo)

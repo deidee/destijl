@@ -1,0 +1,209 @@
+{% extends 'layout/default.html.twig' %}
+
+{% block title %}Demo pagination{% endblock %}
+
+{% block header %}
+    {% include '_header.html.twig' with {current: 'diensten'} %}
+    {% include '_page-title.html.twig' with {
+        site: 'deStijl',
+        page: 'pagination'
+    } %}
+{% endblock %}
+
+{% block main %}
+    <main>
+        <div class="container">
+
+            <div class="row">
+                <div class="col">
+
+                    <h2>Standaard</h2>
+
+                    <nav aria-label="Paginering">
+                        <ul class="pagination">
+                            {% for i in 1..5 %}
+                                <li>
+                                    <a class="deruit"
+                                       href="#"
+                                       {% if i == 3 %}aria-current="page"{% endif %}>
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </nav>
+
+
+                    <h2>Met navigatie</h2>
+
+                    <nav aria-label="Paginering met navigatie">
+                        <ul class="pagination">
+                            <li>
+                                <a class="deruit" href="#" aria-label="Eerste pagina">«</a>
+                            </li>
+                            <li>
+                                <a class="deruit" href="#" rel="prev" aria-label="Vorige pagina">‹</a>
+                            </li>
+
+                            {% for i in 1..5 %}
+                                <li>
+                                    <a class="deruit"
+                                       href="#"
+                                       {% if i == 3 %}aria-current="page"{% endif %}>
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                            <li>
+                                <a class="deruit" href="#" rel="next" aria-label="Volgende pagina">›</a>
+                            </li>
+                            <li>
+                                <a class="deruit" href="#" aria-label="Laatste pagina">»</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+
+                    <h2>Veel pagina’s</h2>
+
+                    <nav aria-label="Uitgebreide paginering">
+                        <ul class="pagination">
+
+                            {% for i in [1, 2, null, 47, 48, 49, null, 99, 100] %}
+                                <li>
+                                    {% if i is null %}
+                                        <span aria-hidden="true">…</span>
+                                    {% else %}
+                                        <a class="deruit"
+                                           href="#"
+                                           {% if i == 48 %}aria-current="page"{% endif %}>
+                                            {{ i }}
+                                        </a>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </nav>
+
+
+                    <h2>Eerste pagina</h2>
+
+                    <nav aria-label="Paginering vanaf de eerste pagina">
+                        <ul class="pagination">
+                            <li><span aria-disabled="true">«</span></li>
+                            <li><span aria-disabled="true">‹</span></li>
+
+                            {% for i in 1..5 %}
+                                <li>
+                                    <a class="deruit"
+                                       href="#"
+                                       {% if i == 1 %}aria-current="page"{% endif %}>
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                            <li>
+                                <a class="deruit" href="#" rel="next" aria-label="Volgende pagina">›</a>
+                            </li>
+                            <li>
+                                <a class="deruit" href="#" aria-label="Laatste pagina">»</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+
+                    <h2>Laatste pagina</h2>
+
+                    <nav aria-label="Paginering op de laatste pagina">
+                        <ul class="pagination">
+                            <li>
+                                <a class="deruit" href="#" aria-label="Eerste pagina">«</a>
+                            </li>
+                            <li>
+                                <a class="deruit" href="#" rel="prev" aria-label="Vorige pagina">‹</a>
+                            </li>
+
+                            {% for i in 96..100 %}
+                                <li>
+                                    <a class="deruit"
+                                       href="#"
+                                       {% if i == 100 %}aria-current="page"{% endif %}>
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                            <li><span aria-disabled="true">›</span></li>
+                            <li><span aria-disabled="true">»</span></li>
+                        </ul>
+                    </nav>
+
+
+                    <h2>Materialen</h2>
+
+                    {% for material in ['melk', 'rook'] %}
+
+                        <h3>{{ material|capitalize }}glas</h3>
+
+                        <nav aria-label="Paginering van {{ material }}glas">
+                            <ul class="pagination">
+                                {% for i in 1..5 %}
+                                    <li>
+                                        <a class="deruit"
+                                           data-hetglas-material="{{ material }}"
+                                           href="#"
+                                           {% if i == 3 %}aria-current="page"{% endif %}>
+                                            {{ i }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </nav>
+
+                    {% endfor %}
+
+
+                    <h2>Verschillende kleuren</h2>
+
+                    <nav aria-label="Veelkleurige paginering">
+                        <ul class="pagination">
+                            {% for i in 1..12 %}
+                                <li>
+                                    <a class="deruit"
+                                       data-hetglas-jade="{{ i }}"
+                                       href="#"
+                                       {% if i == 6 %}aria-current="page"{% endif %}>
+                                        {{ i }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </nav>
+
+
+                    <h2>Uitsluitend vorige en volgende</h2>
+
+                    <nav aria-label="Vorige en volgende pagina">
+                        <ul class="pagination">
+                            <li>
+                                <a class="deruit" href="#" rel="prev">‹ Vorige</a>
+                            </li>
+                            <li>
+                                <a class="deruit" href="#" rel="next">Volgende ›</a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+{% endblock %}
+
+{% block footer %}
+    {% include '_footer-complex.html.twig' %}
+{% endblock %}

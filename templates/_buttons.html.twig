@@ -1,0 +1,245 @@
+
+<section>
+    <h2>Knoppen</h2>
+
+    <h3>Materie en structuur</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button">
+            Standaard
+        </button>
+
+        <button type="button" class="hetglas">
+            hetGlas
+        </button>
+
+        <button type="button" class="hetlood">
+            hetLood
+        </button>
+
+        <button type="button" class="deruit">
+            deRuit
+        </button>
+
+    </div>
+
+    <h3>Kleurvariaties</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button"
+                class="deruit"
+                data-hetglas-jade="1">
+            deJade 01
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetglas-jade="2">
+            deJade 02
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetglas-jade="3">
+            deJade 03
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetglas-jade="4">
+            deJade 04
+        </button>
+
+    </div>
+
+    <h3>Glassoorten</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button"
+                class="deruit"
+                style="--hetglas-color: transparent;">
+            Helder glas
+        </button>
+
+        <button type="button"
+                class="deruit"
+                style="--hetglas-color: rgb(255 255 255 / 25%);">
+            deMelk
+        </button>
+
+        <button type="button"
+                class="deruit"
+                style="--hetglas-color: rgb(0 0 0 / 25%);">
+            deRook
+        </button>
+
+    </div>
+
+    <h3>Reliëf</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button"
+                class="deruit"
+                data-hetlood-relief="none">
+            Geen
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetlood-relief="low">
+            Laag
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetlood-relief="normal">
+            Normaal
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-hetlood-relief="high">
+            Hoog
+        </button>
+
+    </div>
+
+    <h3>Geometrie</h3>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px;">
+
+        <button type="button"
+                class="deruit"
+                data-deruit-shape="rectangle">
+            Rechthoek
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-deruit-shape="capsule">
+            Capsule
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-deruit-shape="square"
+                aria-label="Toevoegen"
+                style="width: 3rem; padding: 0;">
+            +
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-deruit-shape="circle"
+                aria-label="Toevoegen"
+                style="width: 3rem; padding: 0;">
+            +
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-deruit-shape="diamond"
+                aria-label="Toevoegen"
+                style="width: 3rem; padding: 0;">
+            +
+        </button>
+
+    </div>
+
+    <h3>Afmetingen</h3>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 24px;">
+
+        <button type="button"
+                class="deruit"
+                data-button-size="compact">
+            Compact
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-button-size="normal">
+            Normaal
+        </button>
+
+        <button type="button"
+                class="deruit"
+                data-button-size="large">
+            Groot
+        </button>
+
+    </div>
+
+    <h3>Disabled</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button" disabled>
+            Standaard
+        </button>
+
+        <button type="button" class="hetglas" disabled>
+            hetGlas
+        </button>
+
+        <button type="button" class="hetlood" disabled>
+            hetLood
+        </button>
+
+        <button type="button" class="deruit" disabled>
+            deRuit
+        </button>
+
+    </div>
+
+    <h3>Semantische elementen</h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+
+        <button type="button">
+            Button
+        </button>
+
+        <input type="button" value="Input">
+
+        <a href="/diensten" class="button">
+            Hyperlink
+        </a>
+
+        <a href="/contact" class="button deruit">
+            Hyperlink met deRuit
+        </a>
+
+    </div>
+
+    <h3>Formulier</h3>
+
+    <form class="hetglas" style="padding: 24px;">
+
+        <label for="button-demo-name">Naam</label>
+        <input id="button-demo-name" name="name">
+
+        <label for="button-demo-message">Bericht</label>
+        <textarea id="button-demo-message"
+                  name="message"
+                  rows="4"></textarea>
+
+        <div class="form-actions">
+
+            <button type="button">
+                Versturen
+            </button>
+
+            <button type="reset" class="hetlood">
+                Wissen
+            </button>
+
+        </div>
+
+    </form>
+
+</section>

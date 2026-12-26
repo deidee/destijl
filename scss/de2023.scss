@@ -6,6 +6,7 @@
 //@use "view-transition";
 
 @use "components/alerts";
+@use "components/status";
 @use "components/avatar";
 @use "components/base";
 @use "components/bg";
@@ -14,6 +15,7 @@
 @use "components/canvas";
 @use "components/clients";
 @use "components/code";
+@use "components/collections";
 @use "components/colors";
 @use "components/cols";
 @use "components/denaam";
@@ -39,6 +41,8 @@
 @use "components/logos";
 @use "components/main";
 @use "components/meter";
+@use "components/navigation";
+@use "components/pagination";
 @use "components/panel";
 @use "components/portfolio";
 @use "components/private";
@@ -63,6 +67,9 @@
 @use "components/top";
 @use "transitions";
 @use "components/type";
+@use "components/deruit";
+@use "components/hetloodnet";
+@use "components/hetpaneel";
 @use "components/workspace";
 
 @use "brands/a22b";
@@ -84,6 +91,8 @@
 
 @use "sections/cv";
 @use "sections/personalia";
+
+@use "figures/hetoog";
 
 @use "logos/galeriehelder";
 

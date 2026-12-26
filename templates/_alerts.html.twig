@@ -1,0 +1,193 @@
+
+<section>
+    <h2>Alerts</h2>
+
+    <h3>Standaard</h3>
+
+    <div class="alert">
+        Dit is een standaardmelding.
+    </div>
+
+
+    <h3>Semantische varianten</h3>
+
+    <div class="alert alert-neutral">
+        <strong>Geen resultaten.</strong>
+        Er zijn nog geen gegevens beschikbaar.
+    </div>
+
+    <div class="alert alert-info">
+        <strong>Informatie.</strong>
+        Er is een nieuwe versie beschikbaar.
+    </div>
+
+    <div class="alert alert-success">
+        <strong>Geslaagd.</strong>
+        Uw wijzigingen zijn opgeslagen.
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>Let op.</strong>
+        Uw wijzigingen zijn nog niet opgeslagen.
+    </div>
+
+    <div class="alert alert-error">
+        <strong>Fout.</strong>
+        Het opgegeven e-mailadres is ongeldig.
+    </div>
+
+
+    <h3>Bijzondere varianten</h3>
+
+    <div class="alert alert-bikeshed">
+        <strong>Bikeshedding.</strong>
+        Welke kleur moet deze knop eigenlijk krijgen?
+    </div>
+
+    <div class="alert alert-dogfood">
+        <strong>Dogfooding.</strong>
+        Deze website maakt gebruik van onze eigen producten.
+    </div>
+
+
+    <h3>Semantische attributen</h3>
+
+    <div class="alert" data-status="neutral">
+        Geen resultaten.
+    </div>
+
+    <div class="alert" data-status="info">
+        Er is een nieuwe versie beschikbaar.
+    </div>
+
+    <div class="alert" data-status="success">
+        Uw wijzigingen zijn opgeslagen.
+    </div>
+
+    <div class="alert" data-status="warning">
+        Uw wijzigingen zijn nog niet opgeslagen.
+    </div>
+
+    <div class="alert" data-status="error">
+        Het opslaan is mislukt.
+    </div>
+
+
+    <h3>Uitgebreide meldingen</h3>
+
+    <div class="alert alert-info">
+
+        <h4>Een nieuwe versie van deStijl</h4>
+
+        <p>
+            Deze versie introduceert nieuwe mogelijkheden
+            voor materie, structuur en semantische kleuren.
+        </p>
+
+        <a href="/documentatie">
+            Bekijk de documentatie
+        </a>
+
+    </div>
+
+    <div class="alert alert-error">
+
+        <h4>Het formulier bevat fouten</h4>
+
+        <p>
+            Controleer de volgende gegevens:
+        </p>
+
+        <ul>
+            <li>Het e-mailadres is ongeldig.</li>
+            <li>Het wachtwoord is te kort.</li>
+        </ul>
+
+        <button type="button">
+            Opnieuw proberen
+        </button>
+
+    </div>
+
+
+    <h3>Binnenruimte</h3>
+
+    <div class="alert alert-info"
+         style="--hetpaneel-inset: 0;">
+        Geen binnenruimte.
+    </div>
+
+    <div class="alert alert-info">
+        Standaardbinnenruimte.
+    </div>
+
+    <div class="alert alert-info"
+         style="--hetpaneel-inset: 1.5rem;">
+        Ruime binnenruimte.
+    </div>
+
+    <div class="alert alert-info"
+         style="--hetpaneel-inset: 3rem;">
+        Extra ruime binnenruimte.
+    </div>
+
+
+    <h3>Reliëf</h3>
+
+    <div class="alert alert-warning"
+         style="--hetlood-shadow: 0 0 0 transparent;">
+        Zonder reliëf.
+    </div>
+
+    <div class="alert alert-warning">
+        Standaardreliëf.
+    </div>
+
+    <div class="alert alert-warning"
+         style="--hetlood-shadow: 1.5px 2.5px 2px rgb(0 0 0 / 35%);">
+        Hoog reliëf.
+    </div>
+
+
+    <h3>Semantische kleuren in hetLoodnet</h3>
+
+    <div class="hetloodnet"
+         data-hetloodnet-columns="2"
+         data-hetloodnet-padding="none">
+
+        <header class="hetpaneel hetglas"
+                data-hetglas-material="milk"
+                data-hetloodnet-span="full">
+            <h4>Statusoverzicht</h4>
+        </header>
+
+        <div class="hetpaneel hetglas"
+             data-status="success"
+             style="--hetglas-color: var(--status-glass);">
+            <strong>128</strong>
+            <p>Geslaagd</p>
+        </div>
+
+        <div class="hetpaneel hetglas"
+             data-status="info"
+             style="--hetglas-color: var(--status-glass);">
+            <strong>32</strong>
+            <p>In behandeling</p>
+        </div>
+
+        <div class="hetpaneel hetglas"
+             data-status="warning"
+             style="--hetglas-color: var(--status-glass);">
+            <strong>8</strong>
+            <p>Waarschuwingen</p>
+        </div>
+
+        <div class="hetpaneel hetglas"
+             data-status="error"
+             style="--hetglas-color: var(--status-glass);">
+            <strong>2</strong>
+            <p>Fouten</p>
+        </div>
+
+    </div>
+</section>

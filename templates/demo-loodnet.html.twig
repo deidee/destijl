@@ -1,0 +1,298 @@
+{% extends 'layout/default.html.twig' %}
+{% block title %}Demo forms{% endblock %}
+{% block header %}
+    {% include '_header.html.twig' %}
+    {% include '_page-title.html.twig' with {site: 'dedemo', 'page': 'buttons'} %}
+{% endblock %}
+{% block main %}
+    <main id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+
+                    <section>
+                        <h2>hetLoodnet</h2>
+
+                        <h3>Regelmatige compositie</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="3">
+
+                            <div class="deruit" data-hetglas-jade="1">01</div>
+                            <div class="deruit" data-hetglas-jade="2">02</div>
+                            <div class="deruit" data-hetglas-jade="3">03</div>
+                            <div class="deruit" data-hetglas-jade="4">04</div>
+                            <div class="deruit" data-hetglas-jade="5">05</div>
+                            <div class="deruit" data-hetglas-jade="6">06</div>
+
+                        </div>
+
+
+                        <h3>Kolom- en rijoverspanning</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="4"
+                             style="grid-auto-rows: minmax(6rem, auto);">
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="7"
+                                 data-hetloodnet-span="2"
+                                 data-hetloodnet-rows="2">
+                                A
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="8"
+                                 data-hetloodnet-span="2">
+                                B
+                            </div>
+
+                            <div class="hetglas" data-hetglas-jade="9">
+                                C
+                            </div>
+
+                            <div class="hetglas" data-hetglas-jade="10">
+                                D
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="11"
+                                 data-hetloodnet-span="full">
+                                E
+                            </div>
+
+                        </div>
+
+
+                        <h3>Neoplastische compositie</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="8"
+                             data-hetloodnet-padding="none"
+                             style="
+            aspect-ratio: 4 / 3;
+            grid-template-rows: repeat(6, minmax(0, 1fr));
+         ">
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="12"
+                                 style="grid-area: 1 / 1 / 4 / 4;">
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="13"
+                                 style="grid-area: 1 / 4 / 3 / 9;">
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="14"
+                                 style="grid-area: 3 / 4 / 6 / 7;">
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="15"
+                                 style="grid-area: 3 / 7 / 7 / 9;">
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="16"
+                                 style="grid-area: 4 / 1 / 7 / 4;">
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="17"
+                                 style="grid-area: 6 / 4 / 7 / 7;">
+                            </div>
+
+                        </div>
+
+
+                        <h3>Materiaalstudie</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="2"
+                             style="
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent 0 15px,
+                currentColor 15px 16px
+            );
+         ">
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="18">
+                                deJade
+                            </div>
+
+                            <div class="hetglas"
+                                 style="--hetglas-color: transparent;">
+                                Helder glas
+                            </div>
+
+                            <div class="hetglas"
+                                 style="--hetglas-color: rgb(255 255 255 / 25%);">
+                                deMelk
+                            </div>
+
+                            <div class="hetglas"
+                                 style="--hetglas-color: rgb(0 0 0 / 25%);">
+                                deRook
+                            </div>
+
+                        </div>
+
+
+                        <h3>Zonder glas</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="3">
+
+                            <div>A</div>
+                            <div>B</div>
+                            <div>C</div>
+
+                            <div data-hetloodnet-span="2">D</div>
+                            <div>E</div>
+
+                        </div>
+
+
+                        <h3>Automatische compositie</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-layout="auto"
+                             style="--hetloodnet-min-width: 9rem;">
+
+                            <div class="hetglas" data-hetglas-jade="19">01</div>
+                            <div class="hetglas" data-hetglas-jade="20">02</div>
+                            <div class="hetglas" data-hetglas-jade="21">03</div>
+                            <div class="hetglas" data-hetglas-jade="22">04</div>
+                            <div class="hetglas" data-hetglas-jade="23">05</div>
+                            <div class="hetglas" data-hetglas-jade="24">06</div>
+
+                        </div>
+
+
+                        <h3>Goudkleurig lood</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="3"
+                             style="--hetlood-color: #b49a56;">
+
+                            <div class="hetglas" data-hetglas-jade="25">01</div>
+                            <div class="hetglas" data-hetglas-jade="26">02</div>
+                            <div class="hetglas" data-hetglas-jade="27">03</div>
+
+                        </div>
+
+
+                        <h3>Productoverzicht</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-layout="auto"
+                             style="--hetloodnet-min-width: 16rem;">
+
+                            <article class="hetglas" data-hetglas-jade="28">
+                                <h4>deLogo</h4>
+                                <p>Dynamische beeldmerken.</p>
+                                <a class="button hetlood" href="https://delogo.nl/">
+                                    Bekijken
+                                </a>
+                            </article>
+
+                            <article class="hetglas" data-hetglas-jade="29">
+                                <h4>deType</h4>
+                                <p>Typografische toepassingen.</p>
+                                <a class="button hetlood" href="https://detype.nl/">
+                                    Bekijken
+                                </a>
+                            </article>
+
+                            <article class="hetglas" data-hetglas-jade="30">
+                                <h4>deVlag</h4>
+                                <p>Vlaggen en vexillologie.</p>
+                                <a class="button hetlood" href="https://devlag.nl/">
+                                    Bekijken
+                                </a>
+                            </article>
+
+                            <article class="hetglas" data-hetglas-jade="31">
+                                <h4>hetPortfolio</h4>
+                                <p>Werk en projecten presenteren.</p>
+                                <a class="button hetlood" href="https://hetportfolio.nl/">
+                                    Bekijken
+                                </a>
+                            </article>
+
+                        </div>
+
+
+                        <h3>Dashboard</h3>
+
+                        <div class="hetloodnet"
+                             data-hetloodnet-columns="3">
+
+                            <header class="hetglas"
+                                    data-hetglas-jade="1"
+                                    data-hetloodnet-span="full">
+                                <h4>Overzicht</h4>
+                            </header>
+
+                            <div class="hetglas" data-hetglas-jade="2">
+                                <p>Websites</p>
+                                <h3>128</h3>
+                            </div>
+
+                            <div class="hetglas" data-hetglas-jade="3">
+                                <p>Projecten</p>
+                                <h3>256</h3>
+                            </div>
+
+                            <div class="hetglas" data-hetglas-jade="4">
+                                <p>Gebruikers</p>
+                                <h3>512</h3>
+                            </div>
+
+                            <div class="hetglas"
+                                 data-hetglas-jade="5"
+                                 data-hetloodnet-span="full">
+
+                                <h4>Instellingen</h4>
+
+                                <form>
+
+                                    <label for="loodnet-name">Naam</label>
+                                    <input id="loodnet-name" value="hetLoodnet">
+
+                                    <label for="loodnet-columns">Kolommen</label>
+                                    <input id="loodnet-columns"
+                                           type="number"
+                                           min="1"
+                                           max="12"
+                                           value="3">
+
+                                    <label>
+                                        <input type="checkbox" role="switch" checked>
+                                        Toon hetGlas
+                                    </label>
+
+                                    <div class="form-actions">
+                                        <button type="button">Opslaan</button>
+                                        <button type="reset" class="hetlood">
+                                            Herstellen
+                                        </button>
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+{% block footer %}{% include '_footer-complex.html.twig' %}{% endblock %}

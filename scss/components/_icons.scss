@@ -1,8 +1,69 @@
-
 @use "../desoep" as *;
 
-[class|=icon] {}
+$icon-size: de-rem(24px) !default;
+$icon-thickness: 3px !default;
 
-.icon-append {}
+.icon {
+  --icon-size: #{$icon-size};
+  --icon-thickness: #{$icon-thickness};
+  display: inline-block;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  flex: 0 0 auto;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-thickness);
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2;
+  overflow: visible;
+  :where(path, line, polyline, polygon, rect, circle, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+  &[data-icon-size="small"] {
+    --icon-size: #{de-rem(12px)};
+    --icon-thickness: 1.5px;
+  }
+  &[data-icon-size="large"] { --icon-size: #{de-rem(48px)}; }
+  &[data-icon-state="loading"] { animation: icon-spin 1s linear infinite; }
+}
+@keyframes icon-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .icon[data-icon-state="loading"] { animation: none; }
+}
 
-.icon-prepend {}
+// Netwerk.
+
+.icon-network {
+  fill: currentColor;
+  stroke: none;
+
+  rect {
+    transition:
+            fill $transition-duration $transition-timing-function;
+  }
+}
+
+@for $i from 1 through 9 {
+  $color: deJade();
+
+  a:is(:hover, :focus-visible) .icon-network {
+    rect:nth-of-type(#{$i}) {
+      fill: $color;
+      transition-delay: ($i - 1) * 12ms;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-network rect {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  a:is(:hover, :focus-visible) .icon-network rect {
+    fill: currentColor;
+  }
+}

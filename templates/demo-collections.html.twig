@@ -1,0 +1,299 @@
+
+{% extends 'layout/default.html.twig' %}
+
+{% block title %}Demo collections{% endblock %}
+
+{% block header %}
+    {% include '_header.html.twig' %}
+    {% include '_page-title.html.twig' with {
+        site: 'dedemo',
+        page: 'collections'
+    } %}
+{% endblock %}
+
+{% block main %}
+
+    {% set products = [
+        {name: 'deLogo', description: 'Beeldmerken', domain: 'delogo.nl'},
+        {name: 'deType', description: 'Typografie', domain: 'detype.nl'},
+        {name: 'deVlag', description: 'Vlaggen', domain: 'devlag.nl'},
+        {name: 'deApis', description: 'Interfaces', domain: 'deapis.nl'},
+        {name: 'hetPortfolio', description: 'Portfolio’s', domain: 'hetportfolio.nl'},
+        {name: 'deTint', description: 'Kleuren', domain: 'detint.nl'}
+    ] %}
+
+    <main id="content">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+
+                    <section>
+                        <h2>Standaardlijst</h2>
+
+                        <ul class="collection" role="list">
+                            {% for product in products %}
+                                <li>
+                                    <h3>{{ product.name }}</h3>
+                                    <p>{{ product.description }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Compacte lijst</h2>
+
+                        <ul class="collection"
+                            role="list"
+                            data-collection-layout="compact">
+
+                            {% for product in products %}
+                                <li class="collection-item">
+                                    <span>{{ loop.index }}</span>
+
+                                    <div class="collection-item-content">
+                                        <strong>{{ product.name }}</strong>
+                                    </div>
+
+                                    <a href="https://{{ product.domain }}">
+                                        {{ product.domain }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Redactionele lijst</h2>
+
+                        <ol class="collection"
+                            role="list"
+                            data-collection-layout="list">
+
+                            {% for product in products %}
+                                <li class="collection-item">
+                                    <span>0{{ loop.index }}</span>
+
+                                    <div class="collection-item-content">
+                                        <h3>{{ product.name }}</h3>
+                                        <p>{{ product.description }}</p>
+                                    </div>
+
+                                    <a href="https://{{ product.domain }}">
+                                        Bezoeken
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ol>
+                    </section>
+
+
+                    <section>
+                        <h2>Raster</h2>
+
+                        <ul class="collection"
+                            role="list"
+                            data-collection-layout="grid">
+
+                            {% for product in products %}
+                                <li class="hetpaneel">
+                                    <h3>{{ product.name }}</h3>
+                                    <p>{{ product.description }}</p>
+
+                                    <a href="https://{{ product.domain }}">
+                                        {{ product.domain }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Ruiten</h2>
+
+                        <ul class="collection"
+                            role="list"
+                            data-collection-layout="grid">
+
+                            {% for product in products %}
+                                <li class="deruit hetpaneel"
+                                    data-hetglas-jade="{{ loop.index }}">
+
+                                    <h3>{{ product.name }}</h3>
+                                    <p>{{ product.description }}</p>
+
+                                    <a href="https://{{ product.domain }}">
+                                        {{ product.domain }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Materialen</h2>
+
+                        <ul class="collection"
+                            role="list"
+                            data-collection-layout="grid">
+
+                            {% for material, label in {
+                                clear: 'Helder',
+                                jade: 'Jade',
+                                milk: 'Melk',
+                                smoke: 'Rook'
+                            } %}
+
+                                <li class="deruit hetpaneel"
+                                    data-hetglas-material="{{ material }}">
+
+                                    <h3>{{ label }}</h3>
+                                    <p>Materiaal: {{ material }}</p>
+
+                                    <button type="button"
+                                            class="deruit"
+                                            data-hetglas-material="{{ material }}">
+                                        Voorbeeld
+                                    </button>
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Loodnet</h2>
+
+                        <ul class="collection hetloodnet"
+                            role="list"
+                            data-hetloodnet-layout="auto"
+                            style="--hetloodnet-min-width: 16rem;">
+
+                            {% for product in products %}
+                                <li class="hetglas hetpaneel"
+                                    data-hetglas-jade="{{ loop.index }}">
+
+                                    <h3>{{ product.name }}</h3>
+                                    <p>{{ product.description }}</p>
+
+                                    <a href="https://{{ product.domain }}">
+                                        {{ product.domain }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Tussenruimte</h2>
+
+                        {% for gap, label in {
+                            none: 'Geen',
+                            compact: 'Compact',
+                            normal: 'Normaal',
+                            large: 'Ruim'
+                        } %}
+
+                            <h3>{{ label }}</h3>
+
+                            <ul class="collection"
+                                role="list"
+                                data-collection-layout="grid"
+                                data-collection-gap="{{ gap }}">
+
+                                {% for product in products|slice(0, 3) %}
+                                    <li class="deruit hetpaneel"
+                                        data-hetglas-jade="{{ loop.index }}">
+
+                                        <h4>{{ product.name }}</h4>
+                                        <p>{{ product.description }}</p>
+                                    </li>
+                                {% endfor %}
+
+                            </ul>
+
+                        {% endfor %}
+                    </section>
+
+
+                    <section>
+                        <h2>Beheerinterface</h2>
+
+                        <ul class="collection"
+                            role="list"
+                            data-collection-layout="compact">
+
+                            {% for product in products %}
+                                <li class="collection-item">
+
+                                    <input type="checkbox"
+                                           aria-label="{{ product.name }} selecteren">
+
+                                    <div class="collection-item-content">
+                                        <strong>{{ product.name }}</strong>
+                                        <div>{{ product.domain }}</div>
+                                    </div>
+
+                                    <div class="collection-item-actions">
+                                        <button type="button">
+                                            Bewerken
+                                        </button>
+
+                                        <button type="button"
+                                                class="deruit"
+                                                data-hetglas-material="clear">
+                                            Verwijderen
+                                        </button>
+                                    </div>
+
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+
+                    <section>
+                        <h2>Contourcompositie</h2>
+
+                        <ul class="collection hetloodnet"
+                            role="list"
+                            data-hetloodnet-columns="4"
+                            data-hetloodnet-padding="none">
+
+                            {% for product in products %}
+                                <li class="hetglas hetpaneel"
+                                    data-hetglas-jade="{{ loop.index }}"
+                                    data-hetloodnet-span="{{ loop.index is odd ? 3 : 1 }}">
+
+                                    <h3>{{ product.name }}</h3>
+                                    <p>{{ product.description }}</p>
+
+                                </li>
+                            {% endfor %}
+
+                        </ul>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+{% endblock %}
+
+{% block footer %}
+    {% include '_footer-complex.html.twig' %}
+{% endblock %}
