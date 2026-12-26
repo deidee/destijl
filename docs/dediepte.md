@@ -2,10 +2,10 @@
 
 Progressieve uitbreiding van deStijl, gebaseerd op de Diepte II-experimenten.
 De Sass is opgenomen in de2023 en daarmee ook in de2026. De JavaScript is
-optioneel: laad `dist/js/dediepte.js` met `defer` op pagina's met diepte.
+optioneel: laad `dist/js/descene.js` met `defer` op pagina's met diepte.
 
 ```html
-<div data-dediepte-scene>
+<div data-descene>
   <div class="hetlood" data-dediepte="-.45"></div>
   <div class="deruit" data-dediepte=".35" data-deruit-shape="circle"></div>
   <div class="deruit" data-dediepte=".8" data-deruit-shape="diamond"></div>
@@ -13,15 +13,19 @@ optioneel: laad `dist/js/dediepte.js` met `defer` op pagina's met diepte.
     Stilstaande inhoud, bewegende schaduw.
   </div>
 </div>
-<script defer src="/js/dediepte.js"></script>
+<script defer src="/js/descene.js"></script>
 ```
+
+De pagina kan een standaardscène hebben (`<body data-descene>`). Geneste scènes
+vormen een eigen scrollreferentie; per element geldt alleen de dichtstbijzijnde
+scène. De diepte-API blijft `window.deDiepte`.
 
 De scène heeft gewone CSS-geometrie; deDiepte positioneert of ordent de
 elementen niet automatisch. Kies de compositie zelf met deGrid of eigen
 positionering. Gebruik bij voorkeur parallax voor decoratieve elementen en
 schakel deze uit voor bedieningselementen.
 
-- `data-dediepte-scene`: referentievlak voor scrollparallax.
+- `data-descene`: referentievlak voor scrollparallax.
 - `data-dediepte`: relatieve, eindige numerieke diepte (ook negatief en nul).
   De verplaatsing gebruikt het teken; schaduwafstand en diffusie gebruiken
   de absolute waarde, zodat de blur nooit negatief wordt.

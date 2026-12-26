@@ -5,7 +5,7 @@
     {% include '_page-title.html.twig' with {site: 'dedemo', page: 'Diepte'} %}
 {% endblock %}
 {% block head %}
-    <script defer src="js/dediepte.js"></script>
+    <script defer src="js/descene.js"></script>
     <style>
         .dediepte-demo .depth-intro,
         .dediepte-demo .depth-lab {
@@ -88,7 +88,7 @@
                     <p>Ook tijdens het scrollen verloopt de beweging geleidelijk.</p>
                     {% include '_dediepte-scene.html.twig' with {variant: 3} %}
                 </section>
-                <section class="depth-static" data-dediepte-scene>
+                <section class="depth-static" data-descene>
                     <h2>Stilstaande bediening</h2>
                     <div class="deruit hetpaneel" data-dediepte="1" data-dediepte-parallax="none" data-dediepte-diffusion="none" data-hetglas-material="milk">
                         <p>Het paneel reageert op het licht zonder dat de inhoud beweegt.</p>

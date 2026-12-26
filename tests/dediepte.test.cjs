@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const source = fs.readFileSync('js/dediepte.js', 'utf8');
+const source = fs.readFileSync('js/descene.js', 'utf8');
 
 function eventTarget() {
     const listeners = new Map();
@@ -32,7 +32,7 @@ function fixture() {
             setAttribute: (name, value) => attrs.set(name, value),
             hasAttribute: name => attrs.has(name),
             removeAttribute: name => attrs.delete(name),
-            closest: () => scene,
+            closest: selector => { assert.equal(selector, '[data-descene]'); return scene; },
             style: { setProperty: (name, value) => values.set(name, value), removeProperty: name => values.delete(name) }
         };
         scene.layers.push(element);
@@ -48,7 +48,7 @@ function fixture() {
     const document = {
         ...eventTarget(), readyState: 'complete',
         documentElement: eventTarget(),
-        querySelectorAll: () => [scene]
+        querySelectorAll: selector => { assert.equal(selector, '[data-descene]'); return [scene]; }
     };
     let id = 0, time = 0;
     const queue = new Map(), timers = new Map();
@@ -176,4 +176,29 @@ test('reduced motion blocks sensor permission and clamps settings', async () => 
     assert.equal(f.engine.configure({ pointer: 999, scroll: -1 }).pointer, 60);
     assert.equal(f.engine.getState().scroll, 0);
     assert.equal(f.engine.reset().scroll, 32);
+});
+
+test('nested deScene uses only its closest scroll reference', () => {
+    const f = fixture();
+    f.settle();
+    const nested = {
+        querySelectorAll: () => [f.b],
+        getBoundingClientRect: () => ({ top: -400, height: 400 })
+    };
+    f.b.closest = selector => {
+        assert.equal(selector, '[data-descene]');
+        return nested;
+    };
+    f.document.querySelectorAll = selector => {
+        assert.equal(selector, '[data-descene]');
+        return [f.scene, nested];
+    };
+    let writes = 0;
+    const set = f.b.style.setProperty;
+    f.b.style.setProperty = (name, value) => { writes++; set(name, value); };
+    f.engine.refresh();
+    f.settle();
+    assert.equal(value(f.a, 'y'), 0);
+    assert.equal(value(f.b, 'y'), -25.6);
+    assert.equal(writes, 5);
 });

@@ -1,5 +1,5 @@
 /*
- * deDiepte — extracted from the Diepte II experiment.
+ * deScene — scene infrastructure; deDiepte from the Diepte II experiment.
  * No dependencies; load with defer, only on pages that use scenes.
  */
 (function () {
@@ -15,7 +15,7 @@
     const clamp = (v, min = -1, max = 1) => Math.max(min, Math.min(max, v));
     const mq = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
     const enabled = () => settings.motion && !mq.matches;
-    const sceneSelector = '[data-dediepte-scene]';
+    const sceneSelector = '[data-descene]';
     const layerSelector = '[data-dediepte]';
     const variables = ['--dediepte-x', '--dediepte-y', '--dediepte-sx', '--dediepte-sy', '--dediepte-material-depth'];
 
