@@ -1,21 +1,29 @@
-
 @use "../desoep" as *;
 
 .align-items-center {
   align-items: center;
-  display: flex;
 }
 
 .flex-column {
-  display: flex;
   flex-direction: column;
 }
 
 .flex-row {
-  display: flex;
   flex-direction: row;
 }
 
 .flex-wrap {
   flex-wrap: wrap;
+}
+
+// Establish a flex container, unless the element
+// is already part of the deGrid layout mechanism.
+
+:is(.align-items-center, .flex-column, .flex-row):not(
+  :where(
+    .row,
+    .row > :is([class|="col"], [class*=" col-"], .col):has(> .row)
+  )
+) {
+  display: flex;
 }
