@@ -1,6 +1,6 @@
 {
   "name": "@deidee/destijl",
-  "version": "1.8.9",
+  "version": "2.0.0",
   "description": "destijl is het digitale stijlblad van deidee voor websites van deidee. Het is de implementatie van de huisstijl van deidee voor online media.",
   "main": "index.js",
   "scripts": {
@@ -26,7 +26,7 @@
   "homepage": "https://github.com/deidee/destijl#readme",
   "private": true,
   "devDependencies": {
-    "@deidee/deflex": "*",
+    "@deidee/degrid": "github:deidee/degrid",
     "@deidee/dehalo": "github:deidee/dehalo",
     "@deidee/dejade": "*",
     "@deidee/desass": "*",

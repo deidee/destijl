@@ -6,9 +6,9 @@
 @forward "@deidee/desass/src/sass/mixins";
 @forward "@deidee/desass/src/sass/style" as de-*;
 @forward "@deidee/hetpalet/scss/hetpalet";
-@forward "@deidee/deflex/scss/functions";
-@forward "@deidee/deflex/scss/mixins";
-@forward "@deidee/deflex/scss/deflex"; // TODO: Phase out (and replace with deGrid via hetCDN)?
+@forward "@deidee/degrid/scss/functions";
+@forward "@deidee/degrid/scss/mixins";
+@forward "@deidee/degrid/scss/degrid";
 @forward "brand-colors/dist/latest/scss/brand-colors.latest";
 
 @forward "variables";
