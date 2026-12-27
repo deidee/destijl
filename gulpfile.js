@@ -22,7 +22,7 @@ gulp.task('sass:demo', function () {
             ...sassOptions,
             style: 'expanded'
         }).on('error', gulpSass.logError))
-        .pipe(gulp.dest('./demo'));
+        .pipe(gulp.dest('./demo/css'));
 });
 
 gulp.task('sass:dist', function () {
@@ -33,7 +33,7 @@ gulp.task('sass:dist', function () {
             style: 'compressed'
         }).on('error', gulpSass.logError))
         .pipe(rename({ suffix: '.min' }))
-        .pipe(gulp.dest('./dist'));
+        .pipe(gulp.dest('./dist/css'));
 });
 
 gulp.task('sass', gulp.parallel('sass:demo', 'sass:dist'));
