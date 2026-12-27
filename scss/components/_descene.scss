@@ -1,0 +1,58 @@
+// deScene — deLens viewport overlay.
+// Enable on html or body with [data-delens]; the script creates the layer.
+// No deDiepte styles or selectors are changed by this component.
+
+[data-delens-overlay] {
+    // Read by descene.js so a missing stylesheet fails closed.
+    --delens-styles: 1;
+
+    position: fixed;
+    inset: 0;
+    z-index: var(--delens-z-index, 9999);
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+
+    > canvas,
+    > [data-delens-softness] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        pointer-events: none;
+        opacity: var(--delens-strength, .88);
+    }
+
+    > canvas {
+        display: block;
+    }
+
+    > [data-delens-softness] {
+        display: none;
+
+        // Optional: the overlay otherwise needs no live backdrop filtering.
+        -webkit-backdrop-filter: blur(var(--delens-blur, 1.7px)) saturate(.86);
+        backdrop-filter: blur(var(--delens-blur, 1.7px)) saturate(.86);
+        -webkit-mask-image: radial-gradient(ellipse at 48% 45%, transparent 40%, #0005 72%, #000 100%);
+        mask-image: radial-gradient(ellipse at 48% 45%, transparent 40%, #0005 72%, #000 100%);
+    }
+
+    &[data-delens-soft] > [data-delens-softness] {
+        display: block;
+    }
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    // A decorative overlay must not impair high-contrast or print output.
+    @media print, (forced-colors: active), (prefers-reduced-transparency: reduce) {
+        display: none !important;
+    }
+}
