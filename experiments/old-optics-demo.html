@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old optics — a fixed overlay study</title>
+<style>
+/* === THE OPTICAL EFFECT ================================================ */
+/* Nothing in this layer participates in layout, focus, or hit testing. */
+.optics {
+  --strength: .83;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  opacity: var(--strength);
+}
+.optics::before, .optics::after, .optics canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.optics::before, .optics::after { content: ""; }
+/* Uneven transmission, off-axis falloff, browned glass and a slight leak. */
+.optics::before {
+  background:
+    radial-gradient(ellipse at 47% 44%,
+      transparent 24%, #3920170b 48%, #35232b39 72%, #1f1016ad 100%),
+    radial-gradient(ellipse at 100% 0%, #c24d2936, transparent 38%),
+    radial-gradient(ellipse at 0% 100%, #d89e432f, transparent 42%),
+    linear-gradient(113deg, #ab793317, #d29d3520 48%, #294b5630);
+}
+.optics canvas { display: block; }
+/* A soft, off-centre reflection, like flare inside an uncoated old lens. */
+.optics::after {
+  background:
+    radial-gradient(ellipse at 21% 13%, #ffe1af28, transparent 27%),
+    radial-gradient(ellipse at 77% 87%, #be769916, transparent 31%);
+}
+.optics[hidden] { display: none; }
+@media print { .optics { display: none; } }
+
+/* === DEMONSTRATION ONLY ================================================ */
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172019;
+  background: #e8e9df;
+  --line: #17201938;
+  --paper: #eeefe7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button, a, input { touch-action: manipulation; }
+a { color: inherit; text-underline-offset: .2em; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1856d6; outline-offset: 4px; }
+.shell { width: min(1120px, 100% - 64px); margin-inline: auto; }
+header { display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 18px; min-height: 84px; border-bottom: 1px solid var(--line); }
+.brand { font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
+.controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.control { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+input[type=range] { width: 100px; accent-color: #222b23; margin: 0; }
+.toggle { padding: .6em .9em; border: 1px solid currentColor; background: transparent;
+  color: inherit; font-size: 13px; font-weight: 700; min-width: 108px; }
+.toggle[aria-pressed=true] { background: #242d23; color: white; }
+.intro { display: grid; grid-template-columns: 2fr 1fr; gap: 32px;
+  align-items: end; padding: 70px 0 42px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(58px, 10.2vw, 144px); line-height: .80;
+  letter-spacing: -.09em; font-weight: 700; }
+.intro p { font-size: 17px; line-height: 1.55; max-width: 30ch; }
+.intro p a { display: inline-block; margin-top: 12px; font-weight: 700; }
+.specimen { display: grid; grid-template-columns: 1.9fr 1fr; gap: 12px; }
+.frame { position: relative; overflow: hidden; min-height: 430px; }
+.main-frame { background: #0c4340; }
+.main-frame::before { content: ""; position: absolute; width: 75%; aspect-ratio: 1; border-radius: 50%;
+  background: #fb803b; top: -17%; left: 23%; }
+.main-frame::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(153deg, transparent 52%, #1748c0 52.1% 72%, #eeeee4 72.1%); }
+.frame-caption { position: absolute; z-index: 1; color: #fff; top: 24px; left: 24px;
+  font-size: 12px; letter-spacing: .04em; font-weight: 700; }
+.side-frames { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+.side { position: relative; overflow: hidden; min-height: 208px; }
+.side:nth-child(1) { background: #cecfef; }
+.side:nth-child(2) { background: #dfc148; }
+.rings { position: absolute; width: 210px; height: 210px; border-radius: 50%; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); background: repeating-radial-gradient(circle, #2331a6 0 6px, transparent 6px 12px); }
+.lines { position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, transparent 0 11%, #202c29 11% 11.6%, transparent 11.6% 22%); transform: rotate(-35deg) scale(1.7); }
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+.specimen + section { margin-top: 64px; }
+.section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px; align-items: end; }
+h2 { font-size: clamp(32px, 5vw, 66px); line-height: .95; letter-spacing: -.06em; }
+p { line-height: 1.55; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); min-height: 190px; }
+.swatch { padding: 12px; font: 12px/1.3 monospace; }
+.dark { color: white; }
+.sample { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.sample > div { background: #f7f7ef; padding: 32px; min-height: 160px; }
+.sample > div:nth-child(2) { background: #15241d; color: #f7f7ef; }
+.sample strong { font-size: clamp(36px, 5vw, 72px); letter-spacing: -.05em; }
+.test { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.test input { border: 1px solid currentColor; padding: .7em; color: inherit; background: transparent;
+  flex: 1 1 160px; max-width: 290px; min-width: 0; }
+.test button { border: 1px solid #242d23; background: #242d23; color: white; padding: .7em 1em; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 80px; display: flex; gap: 16px;
+  justify-content: space-between; font-size: 13px; }
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 32px); }
+  header { padding: 18px 0; }
+  .intro, .section-head { grid-template-columns: 1fr; gap: 24px; }
+  .intro { padding: 48px 0 32px; }
+  .specimen { grid-template-columns: 1fr; }
+  .frame { min-height: 340px; }
+  .side-frames { grid-template: auto / 1fr 1fr; }
+  .side { min-height: 168px; }
+  .swatches { grid-template-columns: repeat(3, 1fr); min-height: 220px; }
+  .sample { grid-template-columns: 1fr; }
+  section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+<!-- Drop this element anywhere directly under the body. -->
+<div class="optics" aria-hidden="true" inert><canvas></canvas></div>
+
+<div class="shell" id="top">
+  <header>
+    <div class="brand">Optical studies — 01</div>
+    <div class="controls">
+      <label class="control">Intensity <input id="strength" type="range" min="0" max="1" step=".01" value=".83"></label>
+      <button class="toggle" type="button" aria-pressed="true" id="switch">Optics on</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Old<br>optics.</h1>
+      <p>A view through weathered glass and a slightly dusty colour slide. Scroll to see the film stay in place while the page moves behind it.<br><a href="#check">Try the interaction test ↓</a></p>
+    </div>
+    <div class="specimen" aria-label="Coloured geometric specimens for viewing the optical effect">
+      <div class="frame main-frame"><span class="frame-caption">Chromatic field</span></div>
+      <div class="side-frames">
+        <div class="side"><div class="rings"></div></div>
+        <div class="side"><div class="lines"></div></div>
+      </div>
+    </div>
+    <section>
+      <div class="section-head">
+        <h2>Colour &amp; contrast</h2>
+        <p>These are solid colours and crisp typography. Switch the optics off to compare the original with the filtered view.</p>
+      </div>
+      <div class="swatches">
+        <div class="swatch dark" style="background:#172019">#172019</div>
+        <div class="swatch dark" style="background:#1748c0">#1748C0</div>
+        <div class="swatch dark" style="background:#0c4340">#0C4340</div>
+        <div class="swatch" style="background:#fb803b">#FB803B</div>
+        <div class="swatch" style="background:#dfc148">#DFC148</div>
+        <div class="swatch" style="background:#f7f7ef">#F7F7EF</div>
+      </div>
+      <div class="sample">
+        <div><strong>Aa / 012</strong><p>Fine detail on a light surface.</p></div>
+        <div><strong>Aa / 012</strong><p>Fine detail on a dark surface.</p></div>
+      </div>
+    </section>
+    <section id="check">
+      <div class="section-head">
+        <h2>Interaction test</h2>
+        <p>The layer is visually above everything, but never receives mouse or touch events and is hidden from assistive technology.</p>
+      </div>
+      <form class="test" id="test">
+        <input aria-label="Text to echo" placeholder="Type something…" required>
+        <button type="submit">Test</button>
+        <output id="result" aria-live="polite"></output>
+      </form>
+    </section>
+  </main>
+  <footer><span>Procedural texture · no image assets</span><a href="#top">Back to top ↑</a></footer>
+</div>
+
+<script>
+/* === THE OPTICAL EFFECT ================================================ */
+(() => {
+  const canvas = document.querySelector('.optics canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return; // The CSS lens effect still works without canvas.
+
+  // A tiny, repeatable grain tile. No downloaded image or animation.
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 192;
+  const tc = tile.getContext('2d');
+  const im = tc.createImageData(tile.width, tile.height);
+  function rng(seed) {
+    return () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  const grain = rng(241120);
+  for (let i = 0; i < im.data.length; i += 4) {
+    const tone = grain() < .52 ? 0 : 255;
+    im.data[i] = im.data[i+1] = im.data[i+2] = tone;
+    im.data[i+3] = 5 + grain() ** 2 * 53;
+  }
+  tc.putImageData(im, 0, 0);
+
+  function draw() {
+    // Limit buffer size regardless of screen DPR; CSS pixels are sufficient.
+    const w = Math.max(1, canvas.clientWidth);
+    const h = Math.max(1, canvas.clientHeight);
+    canvas.width = w;
+    canvas.height = h;
+    ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+    ctx.fillRect(0, 0, w, h);
+    const r = rng(19740512);
+    // Fine dark/bright dust with a few irregular, out-of-focus particles.
+    const count = Math.min(300, Math.round(w * h / 6500));
+    for (let i = 0; i < count; i++) {
+      const x = r() * w, y = r() * h;
+      const a = r();
+      const radius = .32 + a ** 5 * 2.4;
+      ctx.fillStyle = i % 4 === 0
+        ? 'rgba(255,239,205,' + (.18 + r() * .30) + ')'
+        : 'rgba(33,22,18,' + (.12 + r() * .43) + ')';
+      ctx.beginPath();
+      ctx.ellipse(x, y, radius, radius * (.45 + r() * .65), r() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // A couple of curled fibres: very thin, faint and fixed in screen space.
+    for (let i = 0; i < 6; i++) {
+      const x = r() * w, y = r() * h;
+      const l = 8 + r() * 35, d = (r() - .5) * 24;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + d, y - l * .25, x - d, y - l * .7, x + d * .45, y - l);
+      ctx.strokeStyle = i % 2 ? '#f5e8ce66' : '#31232155';
+      ctx.lineWidth = .4 + r() * .55;
+      ctx.stroke();
+    }
+  }
+
+  draw();
+  let pending = false;
+  window.addEventListener('resize', () => {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(() => { pending = false; if (!canvas.closest('.optics').hidden) draw(); });
+    }
+  }, {passive: true});
+  // A demo-only event: redraw after showing a previously hidden layer.
+  canvas.closest('.optics').addEventListener('showoptics', draw);
+})();
+
+/* === DEMONSTRATION CONTROLS ONLY ======================================= */
+const optics = document.querySelector('.optics');
+const toggle = document.querySelector('#switch');
+const strength = document.querySelector('#strength');
+toggle.addEventListener('click', () => {
+  optics.hidden = !optics.hidden;
+  toggle.setAttribute('aria-pressed', String(!optics.hidden));
+  toggle.textContent = optics.hidden ? 'Optics off' : 'Optics on';
+  if (!optics.hidden) optics.dispatchEvent(new Event('showoptics'));
+});
+strength.addEventListener('input', () => optics.style.setProperty('--strength', strength.value));
+document.querySelector('#test').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#result').textContent = 'Received: ' + event.currentTarget.querySelector('input').value;
+});
+</script>
+</body>
+</html>
