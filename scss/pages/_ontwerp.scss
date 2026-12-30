@@ -41,29 +41,29 @@ html.ontwerp {
 
   &[data-ontwerp="identiteiten"] {
     svg.triangle {
-      fill: deJade();
+      fill: brand-color();
     }
 
     svg.square {
-      fill: deJade();
+      fill: brand-color();
     }
 
     svg.circle {
-      fill: deJade();
+      fill: brand-color();
     }
   }
 
   &[data-ontwerp="interactie"] {
     svg.triangle {
-      fill: var(--dejade-demuis);
+      fill: brand-token(demuis, var(--dejade-demuis));
     }
 
     svg.square {
-      fill: var(--dejade-deklik);
+      fill: brand-token(deklik, var(--dejade-deklik));
     }
 
     svg.circle {
-      fill: var(--dejade-detijd);
+      fill: brand-token(detijd, var(--dejade-detijd));
     }
   }
 

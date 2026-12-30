@@ -1,3 +1,5 @@
+@use "theme";
+
 // The brand is selected on the document element, independently of its domain.
 // Keep the original named palettes intact, even when another brand is active.
 
@@ -13,7 +15,12 @@
   // Raw deHalo is too light for text on white or off-white.
   --brand-color-ink: #493800;
   --brand-color-text: var(--brand-color-ink);
+  --brand-color-link-hover: var(--brand-color-text);
   --brand-color-surface: color-mix(in srgb, var(--brand-color) 35%, white);
+  @each $interaction in (degyro, deklik, demuis, deplek, depuls, derand, detijd) {
+    --brand-color-#{$interaction}: var(--dehalo-#{$interaction}, var(--dehalo));
+  }
+  @include theme.halo-samples;
   --brand-color-on: #222;
   accent-color: var(--brand-color-text);
 }
@@ -35,12 +42,7 @@
 }
 
 // Use a low-specificity scope so component-level and external brand rules work
-// as before. The existing aria-current and non-hover rules remain effective.
-:where(:root[data-brand="denous"]) a,
-:where(:root[data-brand="denous"]) a:hover {
-  color: var(--brand-color-text);
-}
-
+// as before. The links component selects the active palette.
 :where(:root[data-brand="denous"]) a:hover {
   text-decoration: underline;
 }
@@ -50,16 +52,22 @@
   background-color: var(--brand-color);
 }
 
-:where(:root[data-brand="denous"]) .alert {
-  background-color: var(--brand-color-surface);
-  border-color: var(--brand-color);
-  color: var(--brand-color-on);
-  --brand-color-text: var(--brand-color-ink);
-}
-
 :where(:root[data-brand="denous"]) :focus-visible {
   outline: .125rem solid var(--brand-color-text);
   outline-offset: .125rem;
+}
+
+// Destination-specific hover color, regardless of the current website's brand.
+// Match the actual root or www hostname, not a substring of a path or query.
+@each $scheme in ("https://", "http://", "//") {
+  @each $host in ("denous.nl", "www.denous.nl") {
+    $url: "#{$scheme}#{$host}";
+
+    a:is([href="#{$url}" i], [href^="#{$url}/" i], [href^="#{$url}?" i],
+      [href^="#{$url}#" i], [href^="#{$url}:" i]):hover {
+      color: var(--dehalo) !important;
+    }
+  }
 }
 
 // Semantic utilities. The named deJade and deHalo utilities remain available.
@@ -89,9 +97,11 @@
   background-color: var(--dehalo);
   color: #222;
   --brand-color-text: #493800;
+  --brand-color-link-hover: var(--brand-color-text);
 }
 
 :where(:root[data-brand="denous"]) .bg-brand {
   color: var(--brand-color-on);
   --brand-color-text: var(--brand-color-ink);
+  --brand-color-link-hover: var(--brand-color-text);
 }

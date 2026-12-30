@@ -5,7 +5,7 @@
 // Instellingen.
 
 $hetglas-variations: 32 !default;
-$hetglas-color: deJade(.5) !default;
+$hetglas-color: brand-color(.5) !default;
 $hetglas-diffusion: 4px !default;
 
 $demelk-color: rgb(255 255 255 / 50%) !default;
@@ -161,7 +161,7 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 .hetglas,
 .deruit {
 
-  // deJade.
+  // Historische materiaalnaam voor de actieve huisstijl.
 
   &[data-hetglas-material="jade"] {
     --hetglas-color: #{$hetglas-color};
@@ -239,11 +239,11 @@ $hetlood-shadow: .65px 1px 1.15px rgb(0 0 0 / 29%) !default;
 
 
 // Kleurvariaties.
-// Uitsluitend voor deJade, impliciet of expliciet.
+// De historische jade-indexen behouden hun variatie binnen de actieve huisstijl.
 
 @for $i from 1 through $hetglas-variations {
 
-  $color: deJade(.5);
+  $color: brand-color(.5);
 
   .hetglas,
   .deruit {

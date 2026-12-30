@@ -12,8 +12,8 @@
 }
 
 .deiris {
-  $start: deJade(.5);
-  --deiris: #{conic-gradient($start, deJade(.5), deJade(.5), $start)};
+  $start: brand-color(.5);
+  --deiris: #{conic-gradient($start, brand-color(.5), brand-color(.5), $start)};
   background: var(--deiris);
   border: de-rem(4px) solid $black;
   border-radius: 50%;

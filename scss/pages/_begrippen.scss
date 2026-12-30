@@ -12,15 +12,15 @@ html.begrippen {
 
       @for $i from 1 through 27 {
         &:nth-of-type(#{$i}) a:not(:hover) {
-          background-color: deJade(.5);
+          background-color: brand-color(.5);
         }
       }
     }
 
     a {
-      background-color: deJade();
+      background-color: brand-color();
       border: de-rem(4) solid $darken;
-      color: $white;
+      color: brand-token(on, $white);
       display: block;
       height: de-rem(32);
       line-height: 1.5;

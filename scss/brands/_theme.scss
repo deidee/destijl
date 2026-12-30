@@ -1,0 +1,37 @@
+// The shared components use literal deJade in de2023 and palette-aware
+// colors in de2026. A separate sample preserves each pseudo-random draw.
+@use "sass:list";
+@use "@deidee/dejade/scss/variables" as jade;
+@use "@deidee/dehalo/scss/variables" as halo;
+
+$brand-aware: false !default;
+$_samples: ();
+
+@function brand-color($alpha: 1) {
+  $green: jade.deJade($alpha);
+
+  @if not $brand-aware {
+    @return $green;
+  }
+
+  $_samples: list.append($_samples, halo.deHalo($alpha)) !global;
+  @return var(--brand-sample-#{list.length($_samples)}, #{$green});
+}
+
+// Use for semantic colors that are not independent random samples.
+@function brand-token($name, $legacy) {
+  @if not $brand-aware {
+    @return $legacy;
+  }
+
+  @return var(--brand-color-#{$name}, #{$legacy});
+}
+
+// Only the selected palette needs to override the green fallback values.
+@mixin halo-samples {
+  @if list.length($_samples) > 0 {
+    @for $i from 1 through list.length($_samples) {
+      --brand-sample-#{$i}: #{list.nth($_samples, $i)};
+    }
+  }
+}

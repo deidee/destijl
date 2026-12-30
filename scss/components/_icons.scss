@@ -46,7 +46,7 @@ $icon-thickness: 3px !default;
 }
 
 @for $i from 1 through 9 {
-  $color: deJade();
+  $color: brand-color();
 
   a:is(:hover, :focus-visible) .icon-network {
     rect:nth-of-type(#{$i}) {
